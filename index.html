@@ -98,7 +98,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=8df5f62dd2" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=bb7af94548" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -154,7 +154,7 @@
 		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
 	</button>
 	<img class="search-dialog-logo" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
-	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=24143b9996">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=27ef8d64fc">
 		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
 		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
 			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -246,8 +246,8 @@
 
 	<main id="main" tabindex="-1" class="container main">
 
-		<!-- The introduction, with a photo from Purdue beside it on laptops and wider (hidden on phones
-     and tablets, where it would push the research pictures down); the photo links to its post -->
+		<!-- The introduction, with a photo from Purdue beside it on laptops and wider, and under it, as a
+     wide strip, on phones and tablets; the photo links to its post -->
 <div class="row home-intro">
 	<div class="col-lg-8 col-12">
 		<h1 class="intro-text">
@@ -282,7 +282,7 @@
 	
 	
 	
-	<source type="image/webp" srcset="/images/news/2026-11-02-first-day-at-purdue-voss-sun-800w.webp 800w, /images/news/2026-11-02-first-day-at-purdue-voss-sun-1200w.webp 1200w, /images/news/2026-11-02-first-day-at-purdue-voss-sun.webp 1600w" sizes="(min-width: 1200px) 610px, 660px">
+	<source type="image/webp" srcset="/images/news/2026-11-02-first-day-at-purdue-voss-sun-800w.webp 800w, /images/news/2026-11-02-first-day-at-purdue-voss-sun-1200w.webp 1200w, /images/news/2026-11-02-first-day-at-purdue-voss-sun.webp 1600w" sizes="(min-width: 1200px) 610px, (min-width: 992px) 660px, 100vw">
 	
 	<img src="/images/news/2026-11-02-first-day-at-purdue-voss-sun.jpg" class="home-photo-img" width="1600" height="900" alt="" loading="lazy">
 </picture>
@@ -297,7 +297,10 @@
 <!-- The research areas, each with its picture, as on the Research page (two a row on phones);
      the first four by `order`: Optical materials, the fifth, is left out -->
 <section class="home-research" aria-labelledby="home-research-title">
-	<h2 id="home-research-title" class="section-label"><a href="/research/">Our research covers several topics</a></h2>
+	<div class="home-section-head">
+		<h2 id="home-research-title" class="section-label"><a href="/research/">Our research covers several topics</a></h2>
+		<a class="home-section-all" href="/research/">All research<span aria-hidden="true"> →</span></a>
+	</div>
 	<div class="row">
 		
 		
@@ -418,9 +421,10 @@
 </section>
 <div class="row feedbox-container">
 	<div class="col-md-6 col-12 latest-news">
-		<h2 class="section-label">
-			<a href="/news/">Recent news</a>
-		</h2>
+		<div class="home-section-head">
+			<h2 class="section-label"><a href="/news/">Recent news</a></h2>
+			<a class="home-section-all" href="/news/">All news<span aria-hidden="true"> →</span></a>
+		</div>
 		<div class="feedbox latest-news-feed">
 			
 			<div class="note-container note-has-kind">
@@ -459,9 +463,10 @@
 	<!-- <div class="spacer"></div> /-->
 
 	<div class="col-md-6 col-12">
-		<h2 class="section-label">
-			<a href="/papers/">Recent papers</a>
-		</h2>
+		<div class="home-section-head">
+			<h2 class="section-label"><a href="/papers/">Recent papers</a></h2>
+			<a class="home-section-all" href="/papers/">All papers<span aria-hidden="true"> →</span></a>
+		</div>
 		<div class="feedbox">
 			
 			<!-- the paper's graphical abstract before its title, centred on the text, smaller than on the
@@ -612,7 +617,7 @@
 					</p>
 					<div class="colophon-meta">
 						<!-- the date and time of the latest commit, in the committing computer's time zone (_plugins/last-update.rb) -->
-						<p class="last-update">Last update on <time datetime="2026-12-03T13:33:38-05:00">Dec. 3, 2026 at 1:33 p.m. EST</time></p>
+						<p class="last-update">Last update on <time datetime="2026-12-05T22:26:00-06:00">Dec. 5, 2026 at 10:26 p.m. CST</time></p>
 					</div>
 					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal
 					     opportunity statements, as Purdue's own sites end their footers -->
