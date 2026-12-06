@@ -30,6 +30,37 @@
     button.classList.toggle(VISIBLE_CLASS, !entry.isIntersecting && entry.boundingClientRect.top < 0)
   }).observe(marker)
 
+  // While the footer is in view, the button rises so its bottom edge stays GAP px above the
+  // footer's top line (.footer-bar's border): fixed in the corner, it covered the footer's
+  // links ("Cookie settings" at the right end). The page is measured only then, on scroll and
+  // resize, at most once a frame.
+  const footer = document.querySelector('.footer-bar')
+  if (footer) {
+    const GAP = 16
+    let frame = 0
+    const place = function () {
+      frame = 0
+      const fromBottom = parseFloat(getComputedStyle(button).bottom) || 0
+      const footerTop = footer.getBoundingClientRect().top
+      const lift = Math.max(0, window.innerHeight - fromBottom - (footerTop - GAP))
+      button.style.setProperty('--back-to-top-lift', lift + 'px')
+    }
+    const schedule = function () {
+      if (!frame) frame = requestAnimationFrame(place)
+    }
+    new IntersectionObserver(function (entries) {
+      if (entries[entries.length - 1].isIntersecting) {
+        window.addEventListener('scroll', schedule, { passive: true })
+        window.addEventListener('resize', schedule)
+        schedule()
+      } else {
+        window.removeEventListener('scroll', schedule)
+        window.removeEventListener('resize', schedule)
+        button.style.setProperty('--back-to-top-lift', '0px')
+      }
+    }).observe(footer)
+  }
+
   button.addEventListener('click', function () {
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
