@@ -98,7 +98,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=95e9e77e1a" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=cd65bd0eb9" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -153,8 +153,9 @@
 		<!-- the same thin orange X as the navbar's menu button when the menu is open -->
 		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
 	</button>
-	<img class="search-dialog-logo" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
-	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=ee675148b9">
+	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
+	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=37314ddf87">
 		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
 		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
 			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -172,7 +173,9 @@
 				<!--<div class="navbar-header"> -->
 
 				<a class="navbar-brand" href="/">
-					<img class="logo navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+					<img class="logo logo-night navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+					<img class="logo logo-day navbar-brand align-top ms-0 me-1" src="/images/logo-plex-black.svg"
 						width="110" height="65" alt="Canepa Research Lab">
 				</a>
 				<button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -180,7 +183,7 @@
 				</button>
 				<!-- </div> -->
 				<div class="collapse navbar-collapse" id="navbarNav">
-					<hr style="height:2px;border:none;color:rgb(207, 185, 145);background-color:rgb(207, 185, 145)">
+					<hr class="navbar-rule">
 					<ul class="navbar-nav nav-pills ms-auto">
 						<!-- <ul class="nav navbar-nav navbar-right"> -->
 						<!-- what the lab does, its output, its people, then news; Join for prospective members (Sponsors is in the footer) -->
@@ -197,7 +200,7 @@
 						
 						<li class="nav-link">
 							
-							<a href="/software/">Software</a>
+							<a href="/software/">Codes</a>
 						</li>
 						
 						<li class="nav-link">
@@ -246,51 +249,18 @@
 
 	<main id="main" tabindex="-1" class="container main">
 
-		<!-- The introduction, with a photo from Purdue beside it on laptops and wider, and under it, as a
-     wide strip, on phones and tablets; the photo links to its post -->
+		<!-- The introduction: the lab in one sentence, then what it does in another (how, in more detail,
+     is on the Research page); the research pictures below are the page's only images -->
 <div class="row home-intro">
-	<div class="col-lg-8 col-12">
+	<div class="col-12">
 		<h1 class="intro-text">
 			At <a href="https://www.purdue.edu" target="_blank" rel="noopener noreferrer">Purdue University</a>, the Canepa Research Lab designs functional materials atom by atom, from first principles.
 		</h1>
 		<div class="smallhead sh_home">
 			<p>
-				We use and develop multiscale computational methods to answer pressing questions in materials science and chemistry, with a direct impact on society.
-			</p>
-			<p>
-				Our calculations start from accurate electronic-structure theory and draw on thermodynamics, electrochemistry and supercomputing, to understand why materials behave as they do and to find better ones.
-				We release our codes as <a href="/software/">open source</a>.
+				We use and develop multiscale computational methods to answer pressing questions in materials science and chemistry, with a direct impact on society, and release our codes as <a href="/software/">open source</a>.
 			</p>
 		</div>
-	</div>
-	<div class="col-lg-4 home-photo-col">
-		<figure class="home-photo">
-			<a class="home-photo-link" href="/news/first-day-at-purdue/" aria-label="Our first day at Purdue University">
-				
-
-
-
-
-
-
-
-
-
-
-<picture>
-	
-	
-	
-	
-	<source type="image/webp" srcset="/images/news/2026-11-02-first-day-at-purdue-voss-sun-800w.webp 800w, /images/news/2026-11-02-first-day-at-purdue-voss-sun-1200w.webp 1200w, /images/news/2026-11-02-first-day-at-purdue-voss-sun.webp 1600w" sizes="(min-width: 1200px) 610px, (min-width: 992px) 660px, 100vw">
-	
-	<img src="/images/news/2026-11-02-first-day-at-purdue-voss-sun.jpg" class="home-photo-img" width="1600" height="900" alt="" loading="lazy">
-</picture>
-
-
-			</a>
-			<span class="image-credit">Credit: <a href="/team/piero-canepa/">Piero Canepa</a></span>
-		</figure>
 	</div>
 </div>
 
@@ -298,7 +268,7 @@
      the first four by `order`: Optical materials, the fifth, is left out -->
 <section class="home-research" aria-labelledby="home-research-title">
 	<div class="home-section-head">
-		<h2 id="home-research-title" class="section-label">Our research covers several topics</h2>
+		<h2 id="home-research-title" class="section-label">Research</h2>
 		<a class="home-section-all" href="/research/">All research<span aria-hidden="true"> →</span></a>
 	</div>
 	<div class="row">
@@ -419,134 +389,31 @@
 		
 	</div>
 </section>
-<div class="row feedbox-container">
-	<div class="col-md-6 col-12 latest-news">
-		<div class="home-section-head">
-			<h2 class="section-label">Recent news</h2>
+<!-- Latest: the two newest news posts (pinned ones, `pinned: true`, first) and the newest paper,
+     so a paper shows even after a run of news; one line each: the title, and the kind and date. Corrections to papers are passed over. -->
+<section class="home-latest" aria-labelledby="home-latest-title">
+	<div class="home-section-head">
+		<h2 id="home-latest-title" class="section-label">Latest news and publications</h2>
+		<span class="home-latest-all">
 			<a class="home-section-all" href="/news/">All news<span aria-hidden="true"> →</span></a>
-		</div>
-		<div class="feedbox latest-news-feed">
-			
-			<div class="note-container note-has-kind">
-				<i class="fa-solid fa-microphone fa-fw news-kind-icon" aria-hidden="true" title="Talk"></i>
-				<h3 class="note">
-					<a href="/news/damien-lee-mrs-fall-meeting/">
-						<span class="visually-hidden">Talk: </span>Our alumnus Damien Lee presents his PhD work at the 2026 MRS Fall Meeting
-					</a>
-				</h3>
-				<p class="smallnote news-author">Dec. 1, 2026</p>
-			</div>
-			
-			<div class="note-container note-has-kind">
-				<i class="fa-solid fa-microphone fa-fw news-kind-icon" aria-hidden="true" title="Talk"></i>
-				<h3 class="note">
-					<a href="/news/canepa-mrs-fall-talk/">
-						<span class="visually-hidden">Talk: </span>Piero Canepa gives an invited talk on positive electrode materials at the 2026 MRS Fall Meeting
-					</a>
-				</h3>
-				<p class="smallnote news-author">Dec. 1, 2026</p>
-			</div>
-			
-			<div class="note-container note-has-kind">
-				<i class="fa-solid fa-user-plus fa-fw news-kind-icon" aria-hidden="true" title="People"></i>
-				<h3 class="note">
-					<a href="/news/khoa-le-joins/">
-						<span class="visually-hidden">People: </span>Khoa Le joins the group as a PhD student
-					</a>
-				</h3>
-				<p class="smallnote news-author">Nov. 13, 2026</p>
-			</div>
-			
-		</div>
-	</div>
-
-	<!-- <div class="spacer"></div> /-->
-
-	<div class="col-md-6 col-12">
-		<div class="home-section-head">
-			<h2 class="section-label">Recent papers</h2>
 			<a class="home-section-all" href="/papers/">All papers<span aria-hidden="true"> →</span></a>
-		</div>
-		<div class="feedbox">
-			
-			<!-- the paper's graphical abstract before its title, centred on the text, smaller than on the
-			     Papers page; a paper without one keeps the icon the news items have -->
-			<div class="note-container d-flex align-items-center home-paper">
-				
-				<a class="flex-shrink-0" href="/papers/choi-arxiv-2026/" aria-hidden="true" tabindex="-1">
-					
-
-
-
-
-
-
-
-
-
-
-<picture>
-	
-	<source type="image/webp" srcset="/images/papers/2026-10-22-choi-arxiv-2026.webp">
-	
-	<img src="/images/papers/2026-10-22-choi-arxiv-2026.png" class="me-3 home-paper-thumb" width="96" height="97" alt="" loading="lazy">
-</picture>
-
-
-				</a>
-				
-				<div class="flex-grow-1 home-paper-text">
-					<h3 class="note">
-						
-						<a href="/papers/choi-arxiv-2026/">Decoding Composition–Structure–Performance Relations in Sodium Layered Oxide Positive Electrode Materials</a>
-					</h3>
-					<p class="smallnote">
-						Y. Choi <i>et al.</i>, <i>arXiv</i> · Oct. 22, 2026
-					</p>
-				</div>
-			</div>
-			
-			<!-- the paper's graphical abstract before its title, centred on the text, smaller than on the
-			     Papers page; a paper without one keeps the icon the news items have -->
-			<div class="note-container d-flex align-items-center home-paper">
-				
-				<a class="flex-shrink-0" href="/papers/phuthi-chem-mater-2026/" aria-hidden="true" tabindex="-1">
-					
-
-
-
-
-
-
-
-
-
-
-<picture>
-	
-	<source type="image/webp" srcset="/images/papers/2026-09-11-phuthi-chem-mater-2026.webp">
-	
-	<img src="/images/papers/2026-09-11-phuthi-chem-mater-2026.png" class="me-3 home-paper-thumb" width="96" height="101" alt="" loading="lazy">
-</picture>
-
-
-				</a>
-				
-				<div class="flex-grow-1 home-paper-text">
-					<h3 class="note">
-						
-						<a href="/papers/phuthi-chem-mater-2026/">Machine Learning Interatomic Potentials for Modeling Solid-State Batteries</a>
-					</h3>
-					<p class="smallnote">
-						M. K. Phuthi <i>et al.</i>, <i>Chem. Mater.</i> · Sept. 11, 2026
-					</p>
-				</div>
-			</div>
-			
-		</div>
-		<div class="spacer"></div>
+		</span>
 	</div>
-</div>
+	<ul class="home-latest-list">
+		<li class="home-latest-item">
+			<a class="home-latest-title" href="/news/damien-lee-mrs-fall-meeting/">Our alumnus Damien Lee presents his PhD work at the 2026 MRS Fall Meeting</a>
+			<span class="home-latest-meta">Talk · Dec. 1, 2026</span>
+		</li>
+		<li class="home-latest-item">
+			<a class="home-latest-title" href="/news/canepa-mrs-fall-talk/">Piero Canepa gives an invited talk on positive electrode materials at the 2026 MRS Fall Meeting</a>
+			<span class="home-latest-meta">Talk · Dec. 1, 2026</span>
+		</li>
+		<li class="home-latest-item">
+			<a class="home-latest-title" href="/papers/choi-arxiv-2026/">Decoding Composition–Structure–Performance Relations in Sodium Layered Oxide Positive Electrode Materials</a>
+			<span class="home-latest-meta">Paper · Oct. 22, 2026</span>
+		</li>
+	</ul>
+</section>
 
 
 		<div class="row mt60">
@@ -613,8 +480,6 @@
 						Built with <a class="off" href="https://jekyllrb.com" rel="noopener">Jekyll</a>
 					</p>
 					<div class="colophon-meta">
-						<!-- the date and time of the latest commit, in the committing computer's time zone (_plugins/last-update.rb) -->
-						<p class="last-update">Last update on <time datetime="2026-12-05T22:48:54-06:00">Dec. 5, 2026 at 10:48 p.m. CST</time></p>
 						<p><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
 					</div>
 					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal

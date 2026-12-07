@@ -98,7 +98,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=95e9e77e1a" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=cd65bd0eb9" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -153,8 +153,9 @@
 		<!-- the same thin orange X as the navbar's menu button when the menu is open -->
 		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
 	</button>
-	<img class="search-dialog-logo" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
-	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=ee675148b9">
+	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
+	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=37314ddf87">
 		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
 		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
 			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -172,7 +173,9 @@
 				<!--<div class="navbar-header"> -->
 
 				<a class="navbar-brand" href="/">
-					<img class="logo navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+					<img class="logo logo-night navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+					<img class="logo logo-day navbar-brand align-top ms-0 me-1" src="/images/logo-plex-black.svg"
 						width="110" height="65" alt="Canepa Research Lab">
 				</a>
 				<button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -180,7 +183,7 @@
 				</button>
 				<!-- </div> -->
 				<div class="collapse navbar-collapse" id="navbarNav">
-					<hr style="height:2px;border:none;color:rgb(207, 185, 145);background-color:rgb(207, 185, 145)">
+					<hr class="navbar-rule">
 					<ul class="navbar-nav nav-pills ms-auto">
 						<!-- <ul class="nav navbar-nav navbar-right"> -->
 						<!-- what the lab does, its output, its people, then news; Join for prospective members (Sponsors is in the footer) -->
@@ -197,7 +200,7 @@
 						
 						<li class="nav-link">
 							
-							<a href="/software/">Software</a>
+							<a href="/software/">Codes</a>
 						</li>
 						
 						<li class="nav-link">
@@ -272,7 +275,8 @@
 <div class="row">
 	<div class="col-md-12">
 		<div class="smallhead">
-			<p>We study <strong>functional materials</strong> from first principles, establishing the links between their <strong>structure and their properties</strong> with quantum-mechanical calculations, statistical mechanics and machine learning. Our main areas range from solid-state and rechargeable batteries and organic electroactive materials to gas storage and separation in porous frameworks, and we develop the methods and codes behind this work; additional topics may also be considered. The work behind them is on the <a href="/papers/">Papers</a> page, and our codes on the <a href="/software/">Software</a> page. Companies can see how to <a href="/misc/work-with-industry/">work with us</a>.</p>
+			<p>We study <strong>functional materials</strong> from first principles, establishing the links between their <strong>structure and their properties</strong> with quantum-mechanical calculations, statistical mechanics and machine learning. Our main areas range from solid-state and rechargeable batteries and organic electroactive materials to gas storage and separation in porous frameworks, and we develop the methods and codes behind this work; additional topics may also be considered. The work behind them is on the <a href="/papers/">Papers</a> page, and our codes on the <a href="/software/">Codes</a> page. Companies can see how to <a href="/misc/work-with-industry/">work with us</a>.</p>
+			<p>Our calculations start from accurate electronic-structure theory and draw on thermodynamics, electrochemistry and supercomputing, to understand why materials behave as they do and to find better ones.</p>
 		</div>
 	</div>
 </div>
@@ -380,7 +384,7 @@
 					<a href="/research/method-development/"><span class="topic-square" style="background-color: #9d9795" aria-hidden="true"></span>Method development</a>
 				</h2>
 				<div class="post research-text">
-					<p>Our predictions about materials are only as reliable as the methods behind them. First-principles calculations, chiefly density functional theory, rest on approximations that fail for some materials, and they can follow only a few hundred atoms for tens of picoseconds, while many properties of real materials, such as ion transport, phase behavior and degradation, emerge over far larger systems and longer times. Alongside our work on specific materials, we therefore develop and test methods that make first-principles simulations more accurate, build realistic models of surfaces and interfaces, and bridge length and time scales by combining first-principles data with cluster expansions, Monte Carlo and kinetic Monte Carlo simulations, and machine-learned interatomic potentials. We test them against experiments, often together with our collaborators, and, where we can, release them as open-source codes, such as <a href="/software/#kmcpy">kMCpy</a> and <a href="/software/#salami">SALAMI</a>, listed on our <a href="/software/">Software</a> page.</p>
+					<p>Our predictions about materials are only as reliable as the methods behind them. First-principles calculations, chiefly density functional theory, rest on approximations that fail for some materials, and they can follow only a few hundred atoms for tens of picoseconds, while many properties of real materials, such as ion transport, phase behavior and degradation, emerge over far larger systems and longer times. Alongside our work on specific materials, we therefore develop and test methods that make first-principles simulations more accurate, build realistic models of surfaces and interfaces, and bridge length and time scales by combining first-principles data with cluster expansions, Monte Carlo and kinetic Monte Carlo simulations, and machine-learned interatomic potentials. We test them against experiments, often together with our collaborators, and, where we can, release them as open-source codes, such as <a href="/software/#kmcpy">kMCpy</a> and <a href="/software/#salami">SALAMI</a>, listed on our <a href="/software/">Codes</a> page.</p>
 
 				</div>
 			</div>
@@ -573,8 +577,6 @@
 						Built with <a class="off" href="https://jekyllrb.com" rel="noopener">Jekyll</a>
 					</p>
 					<div class="colophon-meta">
-						<!-- the date and time of the latest commit, in the committing computer's time zone (_plugins/last-update.rb) -->
-						<p class="last-update">Last update on <time datetime="2026-12-05T22:48:54-06:00">Dec. 5, 2026 at 10:48 p.m. CST</time></p>
 						<p><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
 					</div>
 					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal
