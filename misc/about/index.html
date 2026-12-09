@@ -99,7 +99,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=0dccbe0ee8" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=1c654f0f47" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -156,7 +156,7 @@
 	</button>
 	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
 	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
-	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=c2acdd7965">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=a83be8cb33">
 		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
 		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
 			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -499,7 +499,7 @@ bundle <span class="nb">install</span>
 
     <ul>
       <li>Colors are CSS variables in <code class="language-plaintext highlighter-rouge">css/_theme.scss</code>. The site follows the visitor’s light or dark setting, and the moon/sun button in the navigation bar switches and remembers the choice.</li>
-      <li>The palette is Purdue University’s: a black navigation bar with Boilermaker Gold (<code class="language-plaintext highlighter-rouge">#cfb991</code>) links and logo, black headings, and links in the darker Aged gold (<code class="language-plaintext highlighter-rouge">#8e6f3e</code>) in light mode, since Boilermaker Gold is too pale for text on white (1.9:1); dark mode is a neutral near-black with gold links. The colors are defined once in <code class="language-plaintext highlighter-rouge">css/_variables.scss</code> (<code class="language-plaintext highlighter-rouge">$purdue-*</code>) and <code class="language-plaintext highlighter-rouge">css/_theme.scss</code>. The logo files are <code class="language-plaintext highlighter-rouge">images/logo-plex-purdue.svg</code> (all gold: navigation bar and dark-mode home page) and <code class="language-plaintext highlighter-rouge">images/logo-inter-purdue.svg</code> (black and gold: light-mode home page); the earlier orange and navy logos are kept as <code class="language-plaintext highlighter-rouge">logo-plex-color.svg</code> and <code class="language-plaintext highlighter-rouge">logo-inter-color.svg</code>.</li>
+      <li>The palette is Purdue University’s. By day the site is black and white, as on virtualatoms.org: a white navigation bar with the black logo (<code class="language-plaintext highlighter-rouge">images/logo-plex-black.svg</code>) and Steel grey links, the current page’s in black, over a thin grey line with its mark on it, and links in the text in Purdue’s Steel grey (<code class="language-plaintext highlighter-rouge">#555960</code>), since Boilermaker Gold is too pale for text on white (1.9:1). At night it is a neutral near-black with Boilermaker Gold (<code class="language-plaintext highlighter-rouge">#cfb991</code>) links and the gold logo (<code class="language-plaintext highlighter-rouge">images/logo-plex-purdue.svg</code>). The colors are defined once in <code class="language-plaintext highlighter-rouge">css/_variables.scss</code> (<code class="language-plaintext highlighter-rouge">$purdue-*</code>) and <code class="language-plaintext highlighter-rouge">css/_theme.scss</code>. Earlier logos are kept, though no page uses them: the orange and navy <code class="language-plaintext highlighter-rouge">logo-plex-color.svg</code> and <code class="language-plaintext highlighter-rouge">logo-inter-color.svg</code>, and the black and gold <code class="language-plaintext highlighter-rouge">logo-inter-purdue.svg</code>.</li>
       <li>All text meets WCAG AA contrast (4.5:1) in both themes; keep it that way when you change a color (the current page’s link in the navigation bar uses the lighter <code class="language-plaintext highlighter-rouge">$primary-navlink-active</code> in <code class="language-plaintext highlighter-rouge">css/_variables.scss</code> for this reason). Links in running text are not underlined, since their color sets them apart, except those drawn in the color of the surrounding text (the home page’s introduction, the author and DOI links in <code class="language-plaintext highlighter-rouge">.smallnote</code>, the footer credits), which get a faint underline so they are not told apart by color alone (WCAG 1.4.1).</li>
       <li>Every page’s content sits in a <code class="language-plaintext highlighter-rouge">&lt;main&gt;</code> element, and icon-only links carry an <code class="language-plaintext highlighter-rouge">aria-label</code>, with <code class="language-plaintext highlighter-rouge">aria-hidden="true"</code> on the icon.</li>
     </ul>
