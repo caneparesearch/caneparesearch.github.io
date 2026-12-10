@@ -157,7 +157,7 @@
 	</button>
 	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
 	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
-	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=44fc50b84e">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=3453a288dc">
 		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
 		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
 			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -223,7 +223,7 @@
 						
 						<li class="nav-link">
 							
-							<a href="/videos/"><i class="fa-brands fa-youtube fa-lg"></i></a>
+							<a href="/videos/" aria-label="Videos" title="Videos"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i></a>
 						</li> 
 -->
 						
@@ -512,7 +512,7 @@ bundle <span class="nb">install</span>
 
     <ul>
       <li>The site is set in the <a href="https://github.com/IBM/plex">IBM Plex</a> family, self-hosted so pages do not wait on Google’s servers: <strong>IBM Plex Sans</strong> for the text (<code class="language-plaintext highlighter-rouge">css/fonts/ibm-plex-sans/</code>, <code class="language-plaintext highlighter-rouge">css/_plex-sans.scss</code>), in the unicode-range subsets Google Fonts uses, with <code class="language-plaintext highlighter-rouge">_layouts/default.html</code> preloading <code class="language-plaintext highlighter-rouge">normal-latin.woff2</code>, the one file every page needs; <strong>IBM Plex Serif</strong>, semibold, for the headings (h1 to h3; <code class="language-plaintext highlighter-rouge">css/fonts/ibm-plex-serif/</code>, <code class="language-plaintext highlighter-rouge">css/_plex-serif.scss</code>); and <strong>IBM Plex Mono</strong> for code, inline <code class="language-plaintext highlighter-rouge">code</code> and code blocks, at 0.9em (<code class="language-plaintext highlighter-rouge">css/fonts/ibm-plex-mono/</code>, <code class="language-plaintext highlighter-rouge">css/_plex-mono.scss</code>). Plex tells I, l and 1 apart on its own, as formulas such as LiCl need. Until Plex Sans has loaded, the text is set in “IBM Plex Sans fallback” (in <code class="language-plaintext highlighter-rouge">css/style.scss</code>): Arial, or Liberation Sans on Linux, scaled to take the same room, so the page does not shift when Plex replaces it.</li>
-      <li>In October 2026 the text was set in <a href="https://rsms.me/inter/">Inter</a>, with its alternate I and l; that version is kept on the <code class="language-plaintext highlighter-rouge">inter</code> branch, and its files (<code class="language-plaintext highlighter-rouge">css/fonts/inter/</code>, <code class="language-plaintext highlighter-rouge">css/_inter.scss</code>, <code class="language-plaintext highlighter-rouge">_scripts/subset-inter-font.py</code>) are still in <code class="language-plaintext highlighter-rouge">main</code>, so switching back means changing the <code class="language-plaintext highlighter-rouge">@import</code>s and <code class="language-plaintext highlighter-rouge">font-family</code> in <code class="language-plaintext highlighter-rouge">css/style.scss</code> and the preload in <code class="language-plaintext highlighter-rouge">_layouts/default.html</code>.</li>
+      <li>In October 2026 the text was set in <a href="https://rsms.me/inter/">Inter</a>, with its alternate I and l; that version, with its files (<code class="language-plaintext highlighter-rouge">css/fonts/inter/</code>, <code class="language-plaintext highlighter-rouge">css/_inter.scss</code>, <code class="language-plaintext highlighter-rouge">_scripts/subset-inter-font.py</code>), is kept on the <code class="language-plaintext highlighter-rouge">inter</code> branch only, so switching back means bringing those files over from it and changing the <code class="language-plaintext highlighter-rouge">@import</code>s and <code class="language-plaintext highlighter-rouge">font-family</code> in <code class="language-plaintext highlighter-rouge">css/style.scss</code> and the preload in <code class="language-plaintext highlighter-rouge">_layouts/default.html</code>.</li>
       <li>iOS Safari would link number runs such as a paper’s pages as phone numbers; <code class="language-plaintext highlighter-rouge">&lt;meta name="format-detection" content="telephone=no"&gt;</code> stops it, so a real phone number needs an explicit <code class="language-plaintext highlighter-rouge">tel:</code> link.</li>
     </ul>
 
