@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<!-- upgrade-insecure-requests is production-only: it would make a browser
+	     retry every link over HTTPS, which breaks `jekyll serve`'s plain-HTTP
+	     local server. -->
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<!-- "Papers · Canepa Research Lab": the page first, as tabs and search results cut long titles;
+	     the home page is just the lab's name -->
+	<title>About this website · Canepa Research Lab</title>
+	<!-- a page's own description, else a post's first paragraph, else the site's tagline. Papers
+	     open with an "Abstract" heading, so theirs is their "Brief summary" or else the abstract's text; videos have no text,
+	     so theirs says whose talk it is and where. -->
+	<meta name="description" content="How the Canepa Research Lab website is built, published and maintained.">
+	<!-- the page's one address, so search engines count /papers/?q=…, http:// or www. as this page;
+	     not on the 404 page, which is served at whatever address was missing -->
+	<link rel="canonical" href="https://caneparesearch.org/misc/about/">
+	<!-- The card shown when a page is shared on LinkedIn, X, Slack, WhatsApp…: its title,
+	     description and picture (a paper's graphical abstract, a news picture, a person's
+	     photo, a talk's YouTube frame), else the lab's card (images/social-card-purdue.png).
+	     Square pictures get the small card, the lab's card and news and talks the large one. -->
+	<meta property="og:site_name" content="Canepa Research Lab">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="About this website">
+	<meta property="og:description" content="How the Canepa Research Lab website is built, published and maintained.">
+	<meta property="og:url" content="https://caneparesearch.org/misc/about/">
+	<meta property="og:image" content="https://caneparesearch.org/images/social-card-purdue.png">
+	<meta property="og:image:alt" content="Canepa Research Lab">
+	<meta property="article:published_time" content="2018-10-28T00:00:00-05:00">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- iOS Safari would otherwise link number runs such as a paper's pages ("9897–9907") as phone
+	     numbers; a real phone number on the site needs an explicit tel: link -->
+	<meta name="format-detection" content="telephone=no">
+	<!-- Day / night theme: choose the theme before first paint (no flash), then wire up the navbar toggle.
+     Order of preference: the visitor's saved choice, then the OS setting. -->
+<script>
+	(function () {
+		var root = document.documentElement;
+		var KEY = 'theme';
+		var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+		function saved() {
+			try {
+				var value = localStorage.getItem(KEY);
+				return value === 'light' || value === 'dark' ? value : null;
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function system() {
+			return query && query.matches ? 'dark' : 'light';
+		}
+
+		function apply(theme) {
+			root.setAttribute('data-bs-theme', theme);
+			var button = document.getElementById('theme-toggle');
+			if (button) {
+				var label = theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode';
+				button.setAttribute('aria-label', label);
+				button.setAttribute('title', label);
+			}
+		}
+
+		apply(saved() || system());
+
+		document.addEventListener('DOMContentLoaded', function () {
+			apply(root.getAttribute('data-bs-theme'));
+			var button = document.getElementById('theme-toggle');
+			if (!button) return;
+			button.addEventListener('click', function () {
+				var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+				apply(next);
+				try {
+					localStorage.setItem(KEY, next);
+				} catch (e) { /* storage unavailable: the choice just lasts for this page */ }
+			});
+		});
+
+		if (query && query.addEventListener) {
+			query.addEventListener('change', function () {
+				if (!saved()) apply(system());
+			});
+		}
+	})();
+</script>
+
+	<!-- RSS feed -->
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: news" href="https://caneparesearch.org/feed.xml">
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: papers" href="https://caneparesearch.org/papers/feed.xml">
+	<!-- IBM Plex Sans, the text font, is self-hosted (css/_plex-sans.scss). Preloading the one file every page needs
+	     starts its download with the stylesheet's, instead of after the stylesheet has been parsed. -->
+	<link rel="preload" href="/css/fonts/ibm-plex-sans/normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- and the page titles' font (IBM Plex Serif medium), which every page's title needs -->
+	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
+	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
+	<link href="/css/style.css?v=7aeb3d6d4f" rel="stylesheet" media="screen">
+
+	<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="msapplication-config" content="/images/favicon/browserconfig.xml">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
+
+	<!-- Opens and closes the mobile menu (in place of Bootstrap's JavaScript bundle) -->
+<script src="/js/nav-toggle.js?v=8da5aef213" defer></script>
+
+<!-- Spam-protected email links -->
+<script src="/js/email-links.js?v=5f0ad451d1" defer></script>
+
+<!-- Floating "back to top" button, shown once the page is scrolled past a threshold -->
+<script src="/js/back-to-top.js?v=c9175fe844" defer></script>
+
+<!-- Search overlay opened by the navbar's magnifying glass, with the search page's matching -->
+<script src="/js/search-core.js?v=61d4d56abd" defer></script>
+<script src="/js/search-dialog.js?v=0ee86af17b" defer></script>
+
+<!-- The footer's "Loaded in … s", from the browser's own timing of the page -->
+
+	<!-- Google Analytics: see js/analytics.js (kept out of the page so the CSP header's inline-script hashes do not need updating) -->
+<script src="/js/analytics.js?v=b65216463d" defer></script>
+
+</head>
+
+<body>
+	<!-- first stop for keyboard and screen-reader users: hidden until focused (Tab), then jumps past the navbar -->
+	<a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+	<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+		<i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i>
+	</button>
+
+	<dialog id="search-dialog" class="search-dialog" aria-label="Search the site">
+	<button type="button" class="search-dialog-close" aria-label="Close search" title="Close (Esc)">
+		<!-- the same thin orange X as the navbar's menu button when the menu is open -->
+		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
+	</button>
+	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
+	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=5922793619">
+		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
+		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
+			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+		<p class="search-dialog-hint" aria-live="polite">News, papers, people, software and more</p>
+		<a class="search-dialog-more" href="/search/" hidden>See all results →</a>
+		<ul class="search-dialog-results"></ul>
+	</form>
+</dialog>
+
+
+	<div id="header">
+		<nav class="navbar navbar-expand-md navbar-light bg-navbar">
+			<div class="container">
+
+				<!--<div class="navbar-header"> -->
+
+				<a class="navbar-brand" href="/">
+					<img class="logo logo-night navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+					<img class="logo logo-day navbar-brand align-top ms-0 me-1" src="/images/logo-plex-black.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+				</a>
+				<button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<!-- </div> -->
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<hr class="navbar-rule">
+					<ul class="navbar-nav nav-pills ms-auto">
+						<!-- <ul class="nav navbar-nav navbar-right"> -->
+						<!-- what the lab does, its output, its people, then news; Join for prospective members (Sponsors is in the footer) -->
+						
+						<li class="nav-link">
+							
+							<a href="/research/">Research</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/papers/">Papers</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/software/">Codes</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/team/">Team</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/news/">News</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/misc/join-our-team/">Join</a>
+						</li>
+<!-- 						
+						
+						<li class="nav-link">
+							
+							<a href="/videos/" aria-label="Videos" title="Videos"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i></a>
+						</li> 
+-->
+						
+						<li class="nav-link">
+							
+							<a href="/search/" data-search-dialog aria-label="Search the site" title="Search the site"><i
+									class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i></a>
+						</li>
+						<li class="nav-link">
+							<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to night mode"
+								title="Switch to night mode">
+								<i class="fa-regular fa-moon fa-lg theme-icon-moon" aria-hidden="true"></i>
+								<!-- drawn as an SVG: Font Awesome's sun icon is a spiky burst that looks like a cog -->
+								<svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="12" r="5" />
+									<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+								</svg>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</div>
+
+	<main id="main" tabindex="-1" class="container main">
+
+		<div class="row">
+ <div class="col-md-12 title-box">
+  <h1 class="page-title page-title-meta">About this website</h1>
+ </div>
+</div>
+
+<p class="news-author"><span class="reading-time">29 min read</span>
+</p>
+
+<!-- Links to the page's main sections, as on the Join page -->
+<nav class="page-jump" aria-label="On this page">
+ <span class="page-jump-label">On this page:</span>
+ <ul>
+  <li><a href="#build-the-site-locally">Build the site locally</a></li>
+  <li><a href="#publish">Publish</a></li>
+  <li><a href="#content">Content</a></li>
+  <li><a href="#design">Design</a></li>
+  <li><a href="#security">Security</a></li>
+  <li><a href="#file-conventions">File conventions</a></li>
+  <li><a href="#license">License</a></li>
+ </ul>
+</nav>
+
+<div class="about-text">
+
+  <p>Source of the website of the Canepa Research Lab, <a href="https://caneparesearch.org">caneparesearch.org</a>. The site is built with <a href="https://jekyllrb.com/">Jekyll</a> and published through GitHub Pages from a separate and private repository. A <code class="language-plaintext highlighter-rouge">HISTORY.md</code> file in the source repository records the site’s milestones and the Cloudflare changes that git does not.</p>
+
+  <h2 id="build-the-site-locally">Build the site locally</h2>
+
+  <p>The repository is private: ask Prof. Canepa for access, then clone it and install the dependencies (Ruby 4, the version in <code class="language-plaintext highlighter-rouge">.ruby-version</code>, and Bundler 4; the Jekyll version is pinned in the <code class="language-plaintext highlighter-rouge">Gemfile</code>):</p>
+
+  <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code>git clone git@github.com:caneparesearch/source-care-website.git
+<span class="nb">cd </span>source-care-website
+bundle <span class="nb">install</span>
+</code></pre></div>  </div>
+
+  <p>Build the site into <code class="language-plaintext highlighter-rouge">_site/</code> with <code class="language-plaintext highlighter-rouge">bundle exec jekyll build</code>, or preview it with <code class="language-plaintext highlighter-rouge">bundle exec jekyll serve</code> and open <code class="language-plaintext highlighter-rouge">http://127.0.0.1:4000/</code>.</p>
+
+  <p>A local preview runs in Jekyll’s “development” environment, which leaves out the <code class="language-plaintext highlighter-rouge">upgrade-insecure-requests</code> Content-Security-Policy directive that the live site sends (<code class="language-plaintext highlighter-rouge">update.sh</code> builds with <code class="language-plaintext highlighter-rouge">JEKYLL_ENV=production</code>). This is expected: sent locally, it would make the browser retry every link over HTTPS against a plain-HTTP server.</p>
+
+  <h2 id="publish">Publish</h2>
+
+  <p><code class="language-plaintext highlighter-rouge">publish.sh</code> commits, pushes and publishes in one step:</p>
+
+  <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code>./publish.sh <span class="s2">"short description of the change"</span> <span class="o">[</span>new-file ...]
+</code></pre></div>  </div>
+
+  <p>It commits the changes to tracked files (brand-new files only if you name them, never <code class="language-plaintext highlighter-rouge">.jekyll-cache/</code>), pushes, then runs <code class="language-plaintext highlighter-rouge">update.sh</code> with the same message. Add <code class="language-plaintext highlighter-rouge">-n</code> for a dry run or <code class="language-plaintext highlighter-rouge">-y</code> to skip the confirmation. It runs only on <code class="language-plaintext highlighter-rouge">main</code>, and stops before committing if the remote has commits you do not have. The live site is always built from a private snapshot (a temporary git worktree) of <code class="language-plaintext highlighter-rouge">main</code>, never from this folder’s files, so a checkout of another branch cannot end up on the live site (that happened once, on 8 October 2026, for about a minute).</p>
+
+  <p><code class="language-plaintext highlighter-rouge">update.sh</code> publishes without committing anything. It needs <code class="language-plaintext highlighter-rouge">caneparesearch.github.io</code> checked out next to this repository:</p>
+
+  <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code>./update.sh <span class="s2">"short description of the change"</span>
+</code></pre></div>  </div>
+
+  <p>In turn it:</p>
+
+  <ul>
+    <li>pulls this repository (it never pushes it, so push your commits separately);</li>
+    <li>builds the site and dates every address in <code class="language-plaintext highlighter-rouge">sitemap.xml</code> by its last real edit in git (<code class="language-plaintext highlighter-rouge">_scripts/generate-sitemap.rb</code>), ignoring commits that touch more than 30 files as repository-wide sweeps and following renamed files back to their old names;</li>
+    <li>makes <code class="language-plaintext highlighter-rouge">caneparesearch.github.io</code> match <code class="language-plaintext highlighter-rouge">_site/</code> exactly (<code class="language-plaintext highlighter-rouge">rsync --delete</code>, keeping its <code class="language-plaintext highlighter-rouge">.git</code> and <code class="language-plaintext highlighter-rouge">.gitignore</code>), then commits and pushes it.</li>
+  </ul>
+
+  <p>So a page or image deleted or renamed here disappears from the live site on the next publish (a renamed page keeps working through <code class="language-plaintext highlighter-rouge">redirect_from:</code>, see below). It refuses to deploy from a missing or nearly empty <code class="language-plaintext highlighter-rouge">_site/</code>, so a failed build cannot wipe the site. After publishing, check that <code class="language-plaintext highlighter-rouge">caneparesearch.github.io</code> has a new commit; if it does not, run <code class="language-plaintext highlighter-rouge">./update.sh</code> on its own.</p>
+
+  <h2 id="content">Content</h2>
+
+  <p>Every page is a Markdown file with a short YAML header. The date at the start of a post’s file name is its post date. Pictures go in <code class="language-plaintext highlighter-rouge">images/</code>, in a folder named after the section.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th>Location</th>
+        <th>Header fields</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>News</td>
+        <td><code class="language-plaintext highlighter-rouge">news/_posts/YYYY-MM-DD-short-topic.md</code></td>
+        <td><code class="language-plaintext highlighter-rouge">layout: post</code>, <code class="language-plaintext highlighter-rouge">category: news</code>, <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">author</code> (first name of a team member), optional <code class="language-plaintext highlighter-rouge">image</code> and <code class="language-plaintext highlighter-rouge">image_fit: contain</code></td>
+      </tr>
+      <tr>
+        <td>Team</td>
+        <td><code class="language-plaintext highlighter-rouge">team/_posts/&lt;date&gt;-&lt;name&gt;.md</code></td>
+        <td><code class="language-plaintext highlighter-rouge">layout: member</code>, <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">position</code>, <code class="language-plaintext highlighter-rouge">image</code>, <code class="language-plaintext highlighter-rouge">alumni: true</code> for former members, and optional <code class="language-plaintext highlighter-rouge">email</code>, <code class="language-plaintext highlighter-rouge">profile</code>, <code class="language-plaintext highlighter-rouge">profile_label</code>, <code class="language-plaintext highlighter-rouge">website</code>, <code class="language-plaintext highlighter-rouge">linkedin</code>, <code class="language-plaintext highlighter-rouge">github</code>, <code class="language-plaintext highlighter-rouge">scholar</code>, <code class="language-plaintext highlighter-rouge">orcid</code>, <code class="language-plaintext highlighter-rouge">twitter</code>, <code class="language-plaintext highlighter-rouge">cv</code>, <code class="language-plaintext highlighter-rouge">calendar</code>, <code class="language-plaintext highlighter-rouge">aliases</code>, <code class="language-plaintext highlighter-rouge">papers</code>, <code class="language-plaintext highlighter-rouge">alumni_group</code> (see Team below)</td>
+      </tr>
+      <tr>
+        <td>Research</td>
+        <td><code class="language-plaintext highlighter-rouge">research/_posts/</code></td>
+        <td><code class="language-plaintext highlighter-rouge">layout: post</code>, <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">image</code>, <code class="language-plaintext highlighter-rouge">order</code>, <code class="language-plaintext highlighter-rouge">references</code>, and optional <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">image_fit</code>, <code class="language-plaintext highlighter-rouge">image_position</code>, <code class="language-plaintext highlighter-rouge">image_transparent</code>, <code class="language-plaintext highlighter-rouge">splash</code>, <code class="language-plaintext highlighter-rouge">short_title</code>, <code class="language-plaintext highlighter-rouge">listed</code> and <code class="language-plaintext highlighter-rouge">sitemap</code> (see Research pages below)</td>
+      </tr>
+      <tr>
+        <td>Papers</td>
+        <td><code class="language-plaintext highlighter-rouge">papers/_posts/&lt;date&gt;-&lt;first-author&gt;-&lt;journal&gt;-&lt;year&gt;.md</code></td>
+        <td><code class="language-plaintext highlighter-rouge">layout: paper</code>, <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">authors</code>, <code class="language-plaintext highlighter-rouge">journal</code>, <code class="language-plaintext highlighter-rouge">year</code>, <code class="language-plaintext highlighter-rouge">doi</code>, <code class="language-plaintext highlighter-rouge">image</code>, and optional <code class="language-plaintext highlighter-rouge">pdf</code> and <code class="language-plaintext highlighter-rouge">github</code></td>
+      </tr>
+      <tr>
+        <td>Videos</td>
+        <td><code class="language-plaintext highlighter-rouge">videos/_posts/YYYY-MM-DD-speaker-event.md</code></td>
+        <td><code class="language-plaintext highlighter-rouge">layout: video</code>, <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">author</code>, <code class="language-plaintext highlighter-rouge">conference</code>, <code class="language-plaintext highlighter-rouge">youtubeId</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <details class="fold">
+    <summary><h3>Addresses and renames</h3></summary>
+
+    <p>A page’s address is built from its file name, without the date, so a name must be unique and is best left unchanged once the page is out. Keep names lowercase, with words joined by hyphens:</p>
+
+    <ul>
+      <li>News: the date it was posted (two-digit month and day), then a few words saying what it is about, for example <code class="language-plaintext highlighter-rouge">2026-09-19-moving-to-purdue.md</code>, at <code class="language-plaintext highlighter-rouge">/news/moving-to-purdue/</code>.</li>
+      <li>Papers: <code class="language-plaintext highlighter-rouge">&lt;date&gt;-&lt;first-author&gt;-&lt;journal&gt;-&lt;year&gt;</code>, with the journal’s ISO 4 abbreviation in hyphens, for example <code class="language-plaintext highlighter-rouge">2025-01-30-park-nat-mater-2025.md</code>; add <code class="language-plaintext highlighter-rouge">a</code> and <code class="language-plaintext highlighter-rouge">b</code> after the year for two papers by the same first author in the same journal and year.</li>
+      <li>Team: <code class="language-plaintext highlighter-rouge">&lt;date&gt;-&lt;name&gt;</code>, matching the person’s <code class="language-plaintext highlighter-rouge">title</code>, for example <code class="language-plaintext highlighter-rouge">2020-10-25-aaron-tieu.md</code>.</li>
+      <li>Videos: the talk’s date, the speaker’s surname and the event, for example <code class="language-plaintext highlighter-rouge">2021-04-20-canepa-mrs-seattle.md</code>.</li>
+    </ul>
+
+    <p>A post’s picture takes the same name as the post: for news, <code class="language-plaintext highlighter-rouge">images/news/&lt;name&gt;.jpg</code> for a photo or <code class="language-plaintext highlighter-rouge">.png</code> for a graphic or screenshot (a second picture in the text adds <code class="language-plaintext highlighter-rouge">-figure</code>); for papers, <code class="language-plaintext highlighter-rouge">images/papers/&lt;name&gt;.png</code>; for team members, <code class="language-plaintext highlighter-rouge">images/team/&lt;name&gt;.jpg</code>. Research pictures take the name of their page (its file name without the date) and an underscore: <code class="language-plaintext highlighter-rouge">images/research/&lt;page&gt;_splash.jpg</code> (or <code class="language-plaintext highlighter-rouge">.png</code>) for the page’s own picture, and <code class="language-plaintext highlighter-rouge">images/research/&lt;page&gt;_&lt;what-it-shows&gt;.png</code> for a figure in the text, in a few hyphenated words, for example <code class="language-plaintext highlighter-rouge">batteries_nasicon-voltage-map.png</code>.</p>
+
+    <p>To rename a page, list its old address in its header under <code class="language-plaintext highlighter-rouge">redirect_from:</code> (for example <code class="language-plaintext highlighter-rouge">- /papers/old-name/</code>), and <code class="language-plaintext highlighter-rouge">_plugins/redirect-from.rb</code> writes a redirect there. A rename that changes only letter case (such as <code class="language-plaintext highlighter-rouge">/team/Piero-Canepa/</code> to <code class="language-plaintext highlighter-rouge">/team/piero-canepa/</code>) cannot have one: a Mac’s disk ignores case, so the redirect page would be written over the page itself. GitHub Pages tells the two apart, so the 404 page runs <code class="language-plaintext highlighter-rouge">js/not-found-redirect.js</code>, which sends a visitor to the lowercase address when that page exists. Every page except the 404 page names its own address in a <code class="language-plaintext highlighter-rouge">&lt;link rel="canonical"&gt;</code> (redirect pages name the new one), so search engines count variants such as <code class="language-plaintext highlighter-rouge">/papers/?q=…</code> as that page.</p>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>News</h3></summary>
+
+    <p>On the News page every picture is shown in the same 3:2 frame: photos fill it, cropped from the bottom, while logos (<code class="language-plaintext highlighter-rouge">images/misc/logos/logo_*</code>, any <code class="language-plaintext highlighter-rouge">.svg</code>) and pictures more than twice as wide as tall are shown whole inside it. Add <code class="language-plaintext highlighter-rouge">image_fit: contain</code> to show a picture whole as well, for example a logo saved as a <code class="language-plaintext highlighter-rouge">.jpg</code>.</p>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Papers</h3></summary>
+
+    <ul>
+      <li>Put the PDF in <code class="language-plaintext highlighter-rouge">_pdfs/</code> as <code class="language-plaintext highlighter-rouge">&lt;year&gt;/&lt;name&gt;.pdf</code> and set <code class="language-plaintext highlighter-rouge">pdf: &lt;year&gt;/&lt;name&gt;.pdf</code>. The build serves it from the paper’s own folder, <code class="language-plaintext highlighter-rouge">/papers/&lt;name&gt;/&lt;name&gt;.pdf</code> (<code class="language-plaintext highlighter-rouge">_plugins/paper-pdfs.rb</code>), where Google Scholar links it to the paper: Scholar wants the PDF of a page’s <code class="language-plaintext highlighter-rouge">citation_pdf_url</code> in the same folder as the page. Keep it under 5 MB, Scholar’s limit; compress a larger one with <code class="language-plaintext highlighter-rouge">gs -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -o small.pdf big.pdf</code>. (The PDFs used to be served from the <code class="language-plaintext highlighter-rouge">carepapers</code> S3 bucket, which keeps a copy.)</li>
+      <li>A preprint’s <code class="language-plaintext highlighter-rouge">doi</code> on arXiv (<code class="language-plaintext highlighter-rouge">10.48550/arXiv.…</code>) shows the arXiv icon and label, and one on ChemRxiv (<code class="language-plaintext highlighter-rouge">10.26434/chemrxiv.…</code>) a flask icon and the label “ChemRxiv”, instead of the DOI icon.</li>
+      <li>Write <code class="language-plaintext highlighter-rouge">authors</code> surname first, <code class="language-plaintext highlighter-rouge">Surname I. I.</code>, comma-separated, with “and” before the last one (also after a comma when there are three or more) and your own name in <code class="language-plaintext highlighter-rouge">&lt;b&gt;</code>: <code class="language-plaintext highlighter-rouge">Xie W., Deng Z., and &lt;b&gt;Canepa P.&lt;/b&gt;</code>. The site shows them initials first (“W. Xie, Z. Deng, and <strong>P. Canepa</strong>”, the <code class="language-plaintext highlighter-rouge">initials_first</code> filter in <code class="language-plaintext highlighter-rouge">_plugins/initials-first.rb</code>), while the Google Scholar tags, BibTeX, the team pages’ Publications and the Papers search read the stored form.</li>
+      <li>Write <code class="language-plaintext highlighter-rouge">journal</code> as <code class="language-plaintext highlighter-rouge">&lt;i&gt;Journal&lt;/i&gt; volume, pages (year)</code>, with the ISO 4 abbreviation (except <em>Angewandte Chemie International Edition</em>, written <code class="language-plaintext highlighter-rouge">Angew. Chem.</code>), no comma after the journal name, an en dash in page ranges and no issue number: <code class="language-plaintext highlighter-rouge">&lt;i&gt;Chem. Mater.&lt;/i&gt; 33, 5652–5667 (2021)</code>. Use <code class="language-plaintext highlighter-rouge">&lt;i&gt;Journal&lt;/i&gt; (year)</code> while volume and pages are not known, and <code class="language-plaintext highlighter-rouge">&lt;i&gt;arXiv&lt;/i&gt; (year)</code> or <code class="language-plaintext highlighter-rouge">&lt;i&gt;ChemRxiv&lt;/i&gt; (year)</code> for a preprint. Keep anything else, such as a book’s ISBN, in a field of its own.</li>
+      <li>The line under a paper’s title is made from <code class="language-plaintext highlighter-rouge">authors</code> and <code class="language-plaintext highlighter-rouge">journal</code>; when it would wrap, <code class="language-plaintext highlighter-rouge">js/citation-fit.js</code> shortens the authors to the first ones that fit plus “et al.”, always keeping P. Canepa, with the full list in the tooltip. The short references on the home and Papers pages (<code class="language-plaintext highlighter-rouge">A. First et al., &lt;i&gt;Journal&lt;/i&gt;</code>) come from the same fields (<code class="language-plaintext highlighter-rouge">_includes/paper-ref.html</code>), so the old <code class="language-plaintext highlighter-rouge">ref</code> field is no longer used.</li>
+      <li>Every paper lists its topics in its header, <code class="language-plaintext highlighter-rouge">topics: [solid-state-batteries, interfaces]</code>, by the slugs in <code class="language-plaintext highlighter-rouge">_data/topics.yml</code> (Batteries, Lithium, Sodium, Solid-state batteries, Multivalent, Interfaces, Electrochemistry, Organic electroactive materials, Porous frameworks, Method development, Software and data, Optical materials, Other topics). <code class="language-plaintext highlighter-rouge">_plugins/paper-topics.rb</code> adds the topics those imply (a battery type adds Batteries, and Batteries adds Electrochemistry), and stops the build on an unknown slug or a paper with none. Software and data is not set by hand: every paper the Software page lists for a code (<code class="language-plaintext highlighter-rouge">papers</code> in <code class="language-plaintext highlighter-rouge">_data/software.yml</code>) gets it, and its page links to that code. The Papers page shows the topics as filter buttons, combined with the search and kept in the address (<code class="language-plaintext highlighter-rouge">/papers/?topic=batteries</code>); a paper’s page lists its topics, and a research page named as a topic’s <code class="language-plaintext highlighter-rouge">research</code> ends with a link to all our papers on it.</li>
+      <li>The Collaborators page (<code class="language-plaintext highlighter-rouge">papers/collaborators/</code>) draws everyone we have written with as a network, built at every build from the papers’ <code class="language-plaintext highlighter-rouge">authors</code> by <code class="language-plaintext highlighter-rouge">_plugins/collaborators.rb</code> and drawn by <code class="language-plaintext highlighter-rouge">js/collaborators.js</code> with D3’s force layout, self-hosted in <code class="language-plaintext highlighter-rouge">js/vendor/d3-force.min.js</code> because the Content-Security-Policy allows scripts only from this site. Team members are matched as on their team pages (by their <code class="language-plaintext highlighter-rouge">papers</code> list, or as “Surname I”); an author written in more than one way (“Cheetham A.” and “Cheetham A. K.”) is merged by a line in <code class="language-plaintext highlighter-rouge">_data/collaborator_names.yml</code>.</li>
+      <li>The search box on the Papers page (<code class="language-plaintext highlighter-rouge">js/paper-filter.js</code>) matches every word typed against each paper’s title, authors, journal (also by its full name, from <code class="language-plaintext highlighter-rouge">_data/journals.yml</code>: add a line there for a new journal), year, DOI and abstract. A full name such as “Jean-Noël Chotard” finds “Chotard J.-N.”, a team member is found by their name alone (“Tara”; a team page’s <code class="language-plaintext highlighter-rouge">aliases:</code> adds other names), and words in double quotes must appear together. The query stays in the address (<code class="language-plaintext highlighter-rouge">/papers/?q=sodium</code>), so a filtered list can be shared. The abstracts come from <code class="language-plaintext highlighter-rouge">papers/search.json</code>, built from every paper’s <code class="language-plaintext highlighter-rouge">## Abstract</code> section and downloaded only once the box is used.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Team</h3></summary>
+
+    <ul>
+      <li>Write a bio in the first person. When a member leaves, set <code class="language-plaintext highlighter-rouge">alumni: true</code>, open the bio with where they are now (“I am now a research scientist at …”), and put finished student or postdoc periods in the past tense; hobbies and current interests stay in the present. Current members are listed in the order they joined, with undergraduate students after everyone else and summer students last. Alumni are grouped by the position they held (research fellows, PhD students, master’s students, undergraduate and summer students, then research staff), alphabetically within each group; the group comes from <code class="language-plaintext highlighter-rouge">position</code>, or from <code class="language-plaintext highlighter-rouge">alumni_group</code> (<code class="language-plaintext highlighter-rouge">research-fellows</code>, <code class="language-plaintext highlighter-rouge">phd-students</code>, <code class="language-plaintext highlighter-rouge">masters-students</code>, <code class="language-plaintext highlighter-rouge">undergraduates</code> or <code class="language-plaintext highlighter-rouge">staff</code>) when the position names a later job, as for Zeyu Deng.</li>
+      <li>Sidebar links are shown alphabetically by label, whatever their order in the header. <code class="language-plaintext highlighter-rouge">profile</code> is a university profile page, shown as “University profile” (set <code class="language-plaintext highlighter-rouge">profile_label</code> for another heading, such as “Institutional profile”); <code class="language-plaintext highlighter-rouge">website</code> is a personal website; <code class="language-plaintext highlighter-rouge">linkedin</code> is the name in <code class="language-plaintext highlighter-rouge">linkedin.com/in/&lt;name&gt;</code>; <code class="language-plaintext highlighter-rouge">twitter</code> is the X handle, linked to x.com; <code class="language-plaintext highlighter-rouge">scholar</code> is the Google Scholar profile ID (the <code class="language-plaintext highlighter-rouge">user=</code> part of its address).</li>
+      <li>“Life in the group”, between the current members and the alumni, shows the photos listed in <code class="language-plaintext highlighter-rouge">_data/gallery.yml</code> (its header says how to add one: the picture in <code class="language-plaintext highlighter-rouge">images/gallery/</code>, its smaller copy, a date and a caption), in one horizontal strip, newest first, with the year over the first photo of each year: it is swiped on phones, scrolled sideways elsewhere, and <code class="language-plaintext highlighter-rouge">js/gallery-strip.js</code> adds arrow buttons wherever there is a mouse or trackpad, whatever the window’s width. Only add a photo everyone recognizable in it is happy to share.</li>
+      <li>Under Publications, a member’s page lists every paper whose <code class="language-plaintext highlighter-rouge">authors</code> contain their surname and first initial (“Wang J” for Juefan Wang). When that is shared with other authors, list their papers by address instead, <code class="language-plaintext highlighter-rouge">papers: [wang-chem-mater-2021, wang-mater-futures-2023]</code>, as Juefan Wang, Yan Li and Yuheng Li have; Crossref (<code class="language-plaintext highlighter-rouge">https://api.crossref.org/works/&lt;doi&gt;</code>) gives each author’s full given name, to sort out whose paper is whose.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Research pages</h3></summary>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">order</code> sets a page’s place on the Research page (battery topics first), and in the row of research pictures on the home page, which shows the first four; there each title fits on one line, so a longer one needs a shorter form there, in <code class="language-plaintext highlighter-rouge">short_title</code>.</li>
+      <li><code class="language-plaintext highlighter-rouge">references</code> lists the addresses of our papers the page cites (<code class="language-plaintext highlighter-rouge">/papers/&lt;name&gt;/</code>), in order of first citation; <code class="language-plaintext highlighter-rouge">{% include research-refs.html refs=page.references %}</code> lists them under “Relevant references” in the style of the papers’ pages, linked to them, and each citation in the text is a superscript number linked to the same page. A paper from another group, which has no page here, is given as <code class="language-plaintext highlighter-rouge">authors</code>, <code class="language-plaintext highlighter-rouge">journal</code> and <code class="language-plaintext highlighter-rouge">doi</code>.</li>
+      <li>Figures in the text are <code class="language-plaintext highlighter-rouge">&lt;figure class="text-figure"&gt;</code> blocks, placed before the paragraph they illustrate: floated right beside it, with their caption under them, and across the column on phones. Number them in order and cite each in the text (“see <strong>Figure 1</strong>”). Add the class <code class="language-plaintext highlighter-rouge">text-figure-medium</code> to give a figure 36% of the column instead of 45%, or <code class="language-plaintext highlighter-rouge">text-figure-small</code> for 30% (a square or tall figure). Add <code class="language-plaintext highlighter-rouge">text-figure-left</code> to place a figure on the left of its paragraph instead.</li>
+      <li>On the Research page each picture fills a 3:2 frame, cropped from the bottom; a picture more than twice as wide as tall, or one whose page sets <code class="language-plaintext highlighter-rouge">image_fit: contain</code>, is shown whole, and <code class="language-plaintext highlighter-rouge">image_position</code> (for example <code class="language-plaintext highlighter-rouge">center 40%</code>) moves the crop. A picture on a transparent background (saved as PNG, with a WebP copy that keeps the transparency) takes <code class="language-plaintext highlighter-rouge">image_transparent: true</code>, so it sits straight on the page in dark mode instead of on the white card other pictures get. A page’s <code class="language-plaintext highlighter-rouge">image</code> also shows at the top of the page itself; set <code class="language-plaintext highlighter-rouge">splash: false</code> when it is set in the text as a figure instead.</li>
+      <li>A long page can open with a summary instead of the “On this page” links: <code class="language-plaintext highlighter-rouge">summary</code> in its header lists a card per section (<code class="language-plaintext highlighter-rouge">anchor</code>, <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">image</code>, a one-line <code class="language-plaintext highlighter-rouge">text</code>), and <code class="language-plaintext highlighter-rouge">{% include research-summary.html items=page.summary references="#references" %}</code> shows them, four in a row (two on phones), each leading to its section, as on Rechargeable batteries; their pictures are tinted like the site’s others.</li>
+      <li><code class="language-plaintext highlighter-rouge">listed: false</code> with <code class="language-plaintext highlighter-rouge">sitemap: false</code> keeps a page at its address but leaves it off the Research page, its Index, the site search and the sitemap, as for Non-linear optics.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Conventions</h3></summary>
+
+    <ul>
+      <li>The navigation bar lists Research, Papers, Codes (the Software page, at <code class="language-plaintext highlighter-rouge">/software/</code>), Team, News and Join, in that order (what the lab does, its output, its people, then news, and a way in for prospective members), then icons for the videos, the search and day or night mode; its links are in <code class="language-plaintext highlighter-rouge">_layouts/default.html</code>. It stays at the top of the window as the page scrolls. The pages in <code class="language-plaintext highlighter-rouge">misc/_posts/</code> are linked from the footer by their <code class="language-plaintext highlighter-rouge">title</code>; give one a <code class="language-plaintext highlighter-rouge">nav_title</code> for a shorter label (About) or <code class="language-plaintext highlighter-rouge">footer: false</code> to leave it out (Join, already in the navigation bar).</li>
+      <li>Titles and headings are in sentence case, with capitals only for the first word and for proper nouns (“Organic electroactive materials”, “Graduate study at Purdue”); paper titles keep their journal’s capitals, and people’s positions on the Team page (“PhD Student”) keep theirs.</li>
+      <li>Dates are shown as “Sept. 19, 2026” everywhere (the <code class="language-plaintext highlighter-rouge">ap_date</code> filter in <code class="language-plaintext highlighter-rouge">_plugins/last-update.rb</code>).</li>
+      <li>Bold and italics: names of journals, newspapers, news sites and shows are in italics (<em>Nature Materials</em>, <em>ScienceDaily</em>, <em>Houston Matters</em>), and titles of papers and articles in quotation marks, never bold or italic. Bold is for labels only: a run-in label opening a list item or paragraph (“<strong>Funding:</strong>”, “<strong>Sodium-ion batteries.</strong>”), the “Figure 1:” of a caption and a figure cited in the text (“see <strong>Figure 1</strong>”), and our own name in author lists; never for emphasis in running text, for dates, or for volumes in citations, which read “<em>J. Mater. Chem. A</em> 10, 19732–19742 (2022)”. Emphasis, used sparingly, is in italics.</li>
+      <li>News and research posts show an estimated reading time after their date, as do the About, Join, and Mission and values pages under their title: the words of the text, without its references, at 200 a minute, rounded up (<code class="language-plaintext highlighter-rouge">_includes/reading-time.html</code>). To add it to another page, put <code class="language-plaintext highlighter-rouge">&lt;p class="news-author"&gt;{% include reading-time.html text=page.content %}&lt;/p&gt;</code> after its title block.</li>
+      <li>Every page gets a <code class="language-plaintext highlighter-rouge">&lt;meta name="description"&gt;</code> for search results: its own <code class="language-plaintext highlighter-rouge">description</code> field, otherwise a paper’s abstract or <code class="language-plaintext highlighter-rouge">Talk by &lt;author&gt; at &lt;conference&gt;: &lt;title&gt;</code> for a video, otherwise a post’s first paragraph, otherwise the site tagline in <code class="language-plaintext highlighter-rouge">_config.yml</code>, cut to 160 characters. The home page sets its own in <code class="language-plaintext highlighter-rouge">index.html</code>; add a <code class="language-plaintext highlighter-rouge">description</code> to any other page whose first paragraph makes a poor summary. Character references in titles and descriptions (<code class="language-plaintext highlighter-rouge">&amp;#58;</code>, <code class="language-plaintext highlighter-rouge">&amp;alpha;</code>) are decoded for link previews by the <code class="language-plaintext highlighter-rouge">decode_entities</code> filter (<code class="language-plaintext highlighter-rouge">_plugins/decode-entities.rb</code>).</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Email addresses</h3></summary>
+
+    <p>Never write an email address in a page. Use the include instead, which prints “name [at] example.org” and lets <code class="language-plaintext highlighter-rouge">js/email-links.js</code> build the <code class="language-plaintext highlighter-rouge">mailto:</code> link only while a visitor hovers, focuses or taps it, so the address is in neither the page source nor the loaded page. The member layout does this for a team page’s <code class="language-plaintext highlighter-rouge">email</code> field.</p>
+
+    <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>email-link.html<span class="w"> </span><span class="na">address</span><span class="o">=</span><span class="s2">"name@example.org"</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div>    </div>
+
+  </details>
+
+  <h2 id="design">Design</h2>
+
+  <p>The site is a light layer over a trimmed Bootstrap 5 grid: text set in the IBM Plex family, colors that follow the visitor’s light or dark setting and meet WCAG AA contrast in both, and every font, icon and script served from the site itself, apart from Google Analytics, the Altmetric and Dimensions badges, and the embedded videos and map. Pages are meant to load quickly on a phone, so pictures are served as WebP with their space reserved, and listing thumbnails load only as they scroll into view. The sections below give the details.</p>
+
+  <details class="fold">
+    <summary><h3>Styles and layout</h3></summary>
+
+    <ul>
+      <li>Styles are SCSS partials in <code class="language-plaintext highlighter-rouge">css/</code>, compiled into <code class="language-plaintext highlighter-rouge">css/style.css</code>; layouts are in <code class="language-plaintext highlighter-rouge">_layouts/</code> and shared snippets in <code class="language-plaintext highlighter-rouge">_includes/</code>.</li>
+      <li>Only the parts of Bootstrap 5 the site uses are compiled in: the <code class="language-plaintext highlighter-rouge">@import</code>s at the top of <code class="language-plaintext highlighter-rouge">css/style.scss</code> (grid, containers, type, nav, navbar and collapse transitions, with only the visually-hidden helper and the utility classes the site uses, listed there), which keeps the stylesheet to about 106 KB, 20 KB compressed. Cards, buttons, forms, dropdowns and modals are left out, so a page that uses one looks unstyled until its import is added there, in the same order as <code class="language-plaintext highlighter-rouge">bootstrap.scss</code>. Bootstrap’s JavaScript is not loaded either: <code class="language-plaintext highlighter-rouge">js/nav-toggle.js</code> opens and closes the mobile menu with Bootstrap’s <code class="language-plaintext highlighter-rouge">collapse</code> classes.</li>
+      <li>Long text fades out instead of stretching its row. Titles fade after two lines on the News page and four in its Index view, with the date and author below always in full (the <code class="language-plaintext highlighter-rouge">fade-lines</code> mixin in <code class="language-plaintext highlighter-rouge">css/_variables.scss</code>, which leaves titles whole on phones). On the Papers page <code class="language-plaintext highlighter-rouge">js/paper-titles.js</code> fades a title on the last line that keeps the card no taller than its picture (<code class="language-plaintext highlighter-rouge">.is-cut</code>), or after five lines without JavaScript. Preview text fades (the <code class="language-plaintext highlighter-rouge">fade-box</code> mixin in <code class="language-plaintext highlighter-rouge">css/style.scss</code>) at a fixed height in the news list (<code class="language-plaintext highlighter-rouge">.feedbox</code>) and after five lines (six on phones) on the Research page (<code class="language-plaintext highlighter-rouge">.feedboxblog</code>). The home page’s Recent news and Recent papers show their two newest items in full.</li>
+      <li>
+        <p>The card grids show one, two or three cards a row by window width, so text is not squeezed into narrow columns:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Cards a row, by window width</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Papers</td>
+              <td>one below 992px, two at 992–1399px, three from 1400px; 64px apart</td>
+            </tr>
+            <tr>
+              <td>Team</td>
+              <td>one below 768px, two at 768–1199px, three from 1200px; 30px apart</td>
+            </tr>
+            <tr>
+              <td>News, Index view</td>
+              <td>one below 768px, two at 768–1199px, three from 1200px; 30px apart</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>The Papers page switches later because each paper’s text sits beside a 120px picture, so the text is never narrower than about 245px; its wider gap (<code class="language-plaintext highlighter-rouge">.paper-row</code>) keeps each title closer to its own picture than to the next card’s.</p>
+      </li>
+      <li>On the News, Research and Software pages each picture sits in its own column beside the text, in a 3:2 frame; on phones, Research and Software pictures keep their own proportions, at most 240px wide and 180px tall.</li>
+      <li>A “back to top” button (<code class="language-plaintext highlighter-rouge">js/back-to-top.js</code>, <code class="language-plaintext highlighter-rouge">.back-to-top</code>) fades in once a page is scrolled past 600px and scrolls smoothly to the top (instantly if the visitor prefers reduced motion); it is added once in <code class="language-plaintext highlighter-rouge">_layouts/default.html</code>, so every page has it.</li>
+      <li>The navbar’s magnifying glass opens a search overlay (<code class="language-plaintext highlighter-rouge">_includes/search-dialog.html</code>, <code class="language-plaintext highlighter-rouge">js/search-dialog.js</code>, <code class="language-plaintext highlighter-rouge">.search-dialog</code>): one large field with the six best matches under it as you type and a “See all” link when there are more. Enter opens <code class="language-plaintext highlighter-rouge">/search/?q=...</code> with every result; Escape, the close button or a click outside closes it. The overlay and the search page share their matching (<code class="language-plaintext highlighter-rouge">js/search-core.js</code>), so they find the same pages in the same order, and both give the time the search took (“7 pages in 0.4 ms”); the overlay downloads the search index the first time it is opened. Without JavaScript the icon is a plain link to <code class="language-plaintext highlighter-rouge">/search/</code>. The X that Chrome, Edge and Safari show in a search field is restyled as the overlay’s thin close X.</li>
+      <li>The footer shows “Last update on Oct. 6, 2026 at 10:34 a.m. CDT” at its right edge (below the copyright on phones). The date is that of the latest commit (<code class="language-plaintext highlighter-rouge">_plugins/last-update.rb</code>), so it changes when the content does.</li>
+      <li>Markdown tables on this page are styled under <code class="language-plaintext highlighter-rouge">.about-text</code>, since Bootstrap’s table styles are not compiled in; on phones each row stacks into a block.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Colors and accessibility</h3></summary>
+
+    <ul>
+      <li>Colors are CSS variables in <code class="language-plaintext highlighter-rouge">css/_theme.scss</code>. The site follows the visitor’s light or dark setting, and the moon/sun button in the navigation bar switches and remembers the choice.</li>
+      <li>The palette is Purdue University’s. By day the site is black and white, as on virtualatoms.org: a white navigation bar with the black logo (<code class="language-plaintext highlighter-rouge">images/logo-plex-black.svg</code>) and Steel grey links, the current page’s in black, over a thin grey line with its mark on it, and links in the text in Purdue’s Steel grey (<code class="language-plaintext highlighter-rouge">#555960</code>), since Boilermaker Gold is too pale for text on white (1.9:1). At night it is a neutral near-black (<code class="language-plaintext highlighter-rouge">#1c1d1f</code>), the bar too, over the same thin line, with Boilermaker Gold (<code class="language-plaintext highlighter-rouge">#cfb991</code>) links and the gold logo (<code class="language-plaintext highlighter-rouge">images/logo-plex-purdue.svg</code>). The colors are defined once in <code class="language-plaintext highlighter-rouge">css/_variables.scss</code> (<code class="language-plaintext highlighter-rouge">$purdue-*</code>) and <code class="language-plaintext highlighter-rouge">css/_theme.scss</code>. Earlier logos are kept, though no page uses them: the orange and navy <code class="language-plaintext highlighter-rouge">logo-plex-color.svg</code> and <code class="language-plaintext highlighter-rouge">logo-inter-color.svg</code>, and the black and gold <code class="language-plaintext highlighter-rouge">logo-inter-purdue.svg</code>.</li>
+      <li>All text meets WCAG AA contrast (4.5:1) in both themes; keep it that way when you change a color (the current page’s link in the navigation bar uses the lighter <code class="language-plaintext highlighter-rouge">$primary-navlink-active</code> in <code class="language-plaintext highlighter-rouge">css/_variables.scss</code> for this reason). Links in running text are not underlined, since their color sets them apart, except those drawn in the color of the surrounding text (the home page’s introduction, the author and DOI links in <code class="language-plaintext highlighter-rouge">.smallnote</code>, the footer credits), which get a faint underline so they are not told apart by color alone (WCAG 1.4.1).</li>
+      <li>Every page’s content sits in a <code class="language-plaintext highlighter-rouge">&lt;main&gt;</code> element, and icon-only links carry an <code class="language-plaintext highlighter-rouge">aria-label</code>, with <code class="language-plaintext highlighter-rouge">aria-hidden="true"</code> on the icon.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Fonts</h3></summary>
+
+    <ul>
+      <li>The site is set in the <a href="https://github.com/IBM/plex">IBM Plex</a> family, self-hosted so pages do not wait on Google’s servers: <strong>IBM Plex Sans</strong> for the text (<code class="language-plaintext highlighter-rouge">css/fonts/ibm-plex-sans/</code>, <code class="language-plaintext highlighter-rouge">css/_plex-sans.scss</code>), in the unicode-range subsets Google Fonts uses, with <code class="language-plaintext highlighter-rouge">_layouts/default.html</code> preloading <code class="language-plaintext highlighter-rouge">normal-latin.woff2</code>, the one file every page needs; <strong>IBM Plex Serif</strong>, semibold, for the headings (h1 to h3; <code class="language-plaintext highlighter-rouge">css/fonts/ibm-plex-serif/</code>, <code class="language-plaintext highlighter-rouge">css/_plex-serif.scss</code>); and <strong>IBM Plex Mono</strong> for code, inline <code class="language-plaintext highlighter-rouge">code</code> and code blocks, at 0.9em (<code class="language-plaintext highlighter-rouge">css/fonts/ibm-plex-mono/</code>, <code class="language-plaintext highlighter-rouge">css/_plex-mono.scss</code>). Plex tells I, l and 1 apart on its own, as formulas such as LiCl need. Until Plex Sans has loaded, the text is set in “IBM Plex Sans fallback” (in <code class="language-plaintext highlighter-rouge">css/style.scss</code>): Arial, or Liberation Sans on Linux, scaled to take the same room, so the page does not shift when Plex replaces it.</li>
+      <li>In October 2026 the text was set in <a href="https://rsms.me/inter/">Inter</a>, with its alternate I and l; that version, with its files (<code class="language-plaintext highlighter-rouge">css/fonts/inter/</code>, <code class="language-plaintext highlighter-rouge">css/_inter.scss</code>, <code class="language-plaintext highlighter-rouge">_scripts/subset-inter-font.py</code>), is kept on the <code class="language-plaintext highlighter-rouge">inter</code> branch only, so switching back means bringing those files over from it and changing the <code class="language-plaintext highlighter-rouge">@import</code>s and <code class="language-plaintext highlighter-rouge">font-family</code> in <code class="language-plaintext highlighter-rouge">css/style.scss</code> and the preload in <code class="language-plaintext highlighter-rouge">_layouts/default.html</code>.</li>
+      <li>iOS Safari would link number runs such as a paper’s pages as phone numbers; <code class="language-plaintext highlighter-rouge">&lt;meta name="format-detection" content="telephone=no"&gt;</code> stops it, so a real phone number needs an explicit <code class="language-plaintext highlighter-rouge">tel:</code> link.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Icons</h3></summary>
+
+    <ul>
+      <li>Icons are <a href="https://fontawesome.com/">Font Awesome Free</a> 6.7.2 (<code class="language-plaintext highlighter-rouge">fa-solid</code>, <code class="language-plaintext highlighter-rouge">fa-regular</code> and <code class="language-plaintext highlighter-rouge">fa-brands</code>, for example <code class="language-plaintext highlighter-rouge">fa-brands fa-x-twitter</code>) and <a href="https://jpswalsh.github.io/academicons/">Academicons</a> 1.9.5 (<code class="language-plaintext highlighter-rouge">ai ai-doi</code>), both self-hosted: the SCSS in <code class="language-plaintext highlighter-rouge">css/fontawesome/</code> and <code class="language-plaintext highlighter-rouge">css/_academicons.scss</code>, the fonts in <code class="language-plaintext highlighter-rouge">css/webfonts/</code> and <code class="language-plaintext highlighter-rouge">css/fonts/</code>. The sun of the light/dark button is a hand-drawn inline SVG in <code class="language-plaintext highlighter-rouge">_layouts/default.html</code>, because Font Awesome’s looks like a cog.</li>
+      <li>Both icon fonts are trimmed to the icons the site uses (about 5 KB instead of 300 KB for Font Awesome, 3 KB instead of 128 KB for Academicons), and <code class="language-plaintext highlighter-rouge">css/_icons.scss</code> emits only those icons’ classes. <em>To use a new icon, add its name to <code class="language-plaintext highlighter-rouge">$fa-used-icons</code> or <code class="language-plaintext highlighter-rouge">$ai-used-icons</code> in <code class="language-plaintext highlighter-rouge">css/_icons.scss</code> and run <code class="language-plaintext highlighter-rouge">python3 _scripts/subset-icon-fonts.py</code></em> (needs <code class="language-plaintext highlighter-rouge">pip install fonttools brotli</code>); an unlisted icon shows as a blank square. The script also updates the fingerprints in <code class="language-plaintext highlighter-rouge">css/_icons-version.scss</code>; commit that file with the fonts. The full fonts are in <code class="language-plaintext highlighter-rouge">_fontawesome-webfonts/</code> and <code class="language-plaintext highlighter-rouge">_academicons-webfonts/</code>, which Jekyll does not publish. To upgrade Font Awesome, replace <code class="language-plaintext highlighter-rouge">css/fontawesome/</code> with the new release’s <code class="language-plaintext highlighter-rouge">scss/</code> and <code class="language-plaintext highlighter-rouge">_fontawesome-webfonts/</code> with its <code class="language-plaintext highlighter-rouge">webfonts/</code> (the <code class="language-plaintext highlighter-rouge">.woff2</code> files), then run the script.</li>
+      <li><code class="language-plaintext highlighter-rouge">images/favicon/favicon.ico</code> (and its copy at the repository root) holds 16, 32, 48 and 64px images; keep all four if you regenerate it, or it renders blurry on high-DPI displays. <code class="language-plaintext highlighter-rouge">images/favicon/browserconfig.xml</code> (Windows tiles) is published like any other file; <code class="language-plaintext highlighter-rouge">_config.yml</code> must not exclude <code class="language-plaintext highlighter-rouge">*.xml</code>, or it would be dropped.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Images</h3></summary>
+
+    <ul>
+      <li>Pictures rendered through <code class="language-plaintext highlighter-rouge">_includes/responsive-image.html</code> (graphical abstracts, research and news pictures, team photos) are served as WebP, with the original PNG or JPEG as a <code class="language-plaintext highlighter-rouge">&lt;picture&gt;</code> fallback. Add a WebP copy beside every new picture (<code class="language-plaintext highlighter-rouge">cwebp original.png -o original.webp</code>) and never delete the original. A few large pictures also have smaller WebP copies, listed in <code class="language-plaintext highlighter-rouge">_data/responsive_images.yml</code>, which phones and the home page’s research row load instead: a news photo has a 640px copy, <code class="language-plaintext highlighter-rouge">&lt;name&gt;-640w.webp</code>, listed with the original’s width; a research picture lists the original’s width and then those of its copies, as <code class="language-plaintext highlighter-rouge">[800, 640, 360]</code> for <code class="language-plaintext highlighter-rouge">&lt;name&gt;-640w.webp</code> and <code class="language-plaintext highlighter-rouge">&lt;name&gt;-360w.webp</code>. A page passes the width a picture takes in its layout as the include’s <code class="language-plaintext highlighter-rouge">sizes</code>, so the browser picks the smallest copy that is sharp enough.</li>
+      <li><code class="language-plaintext highlighter-rouge">_data/image_sizes.yml</code> records each picture’s width and height, so the include can reserve its space and the page does not shift while it loads; add an entry with <code class="language-plaintext highlighter-rouge">sips -g pixelWidth -g pixelHeight path/to/image</code>.</li>
+      <li>Thumbnails on the listing pages (news, research, papers, team) pass <code class="language-plaintext highlighter-rouge">loading="lazy"</code> to the include, so they load only once they scroll into view.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Analytics</h3></summary>
+
+    <ul>
+      <li>Google Analytics is in <code class="language-plaintext highlighter-rouge">js/analytics.js</code> (loaded by <code class="language-plaintext highlighter-rouge">_includes/ga.html</code>), not inline, because of the Content-Security-Policy (see Security). It queues the page view at once but downloads the ~150 KB gtag.js library only after the page has loaded, so it does not slow the first paint on phones; a visitor who leaves before then is not counted.</li>
+    </ul>
+
+  </details>
+
+  <details class="fold">
+    <summary><h3>Browsers and standards</h3></summary>
+
+    <ul>
+      <li>Supported browsers are current Chrome, Edge, Firefox, Safari and Opera; Internet Explorer is not (the theme relies on CSS custom properties, and Bootstrap 5 dropped it).</li>
+      <li>The site is checked by hand, from time to time, with the <a href="https://validator.w3.org/nu/">W3C Nu Html Checker</a> and the <a href="https://jigsaw.w3.org/css-validator/">W3C CSS Validator</a> (most recently in September 2026, on one page per layout and the compiled stylesheet), and what they find is fixed; the CSS validator’s remaining messages are informational (vendor-prefixed selectors and custom properties, which it cannot evaluate).</li>
+      <li>The scripts in <code class="language-plaintext highlighter-rouge">js/</code> follow <a href="https://standardjs.com/">JavaScript Standard Style</a>: no semicolons, two-space indentation, <code class="language-plaintext highlighter-rouge">const</code> and <code class="language-plaintext highlighter-rouge">let</code>, and a space before a function’s parentheses. With <a href="https://nodejs.org/">Node.js</a> installed, <code class="language-plaintext highlighter-rouge">npx standard --env browser js/</code> checks them and <code class="language-plaintext highlighter-rouge">--fix</code> corrects most problems, without adding files to the repository; run it by hand when the scripts change. Write new JavaScript as a file in <code class="language-plaintext highlighter-rouge">js/</code>, never inline (see Security).</li>
+    </ul>
+
+  </details>
+
+  <div class="standards-badges">
+ <a class="off standards-badge" href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fcaneparesearch.org%2Findex.html" title="Check the home page with the W3C Nu Html Checker">
+  <img src="/images/misc/logos/logo_html5.svg" width="40" height="40" alt="" />
+  <span>Valid HTML<br /><small>W3C Nu Html Checker</small></span>
+ </a>
+ <a class="off standards-badge" href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fcaneparesearch.org%2Fcss%2Fstyle.css&amp;profile=css3svg" title="Check the stylesheet with the W3C CSS Validator">
+  <img src="/images/misc/logos/logo_css.svg" width="40" height="40" alt="" />
+  <span>Valid CSS<br /><small>W3C CSS Validator</small></span>
+ </a>
+ <a class="off standards-badge" href="https://standardjs.com/" title="The JavaScript style the scripts follow">
+  <img src="/images/misc/logos/logo_js.svg" width="40" height="40" alt="" />
+  <span>JavaScript Standard Style<br /><small>checked with npx standard</small></span>
+ </a>
+</div>
+
+  <p class="standards-credit">The HTML and CSS badges run the live site through the validator; the scripts are checked with <code>npx standard</code>, as described above, and the JavaScript badge leads to the style guide. HTML5 logo by the <a href="https://www.w3.org/html/logo/">W3C</a> (CC BY 3.0); CSS logo by the <a href="https://github.com/CSS-Next/logo.css">CSS-Next Community Group</a> (CC0); JS logo by <a href="https://github.com/voodootikigod/logo.js">Christopher Williams and Manuel Strehl</a> (MIT).</p>
+
+  <h2 id="security">Security</h2>
+
+  <ul>
+    <li><strong>HTTPS everywhere.</strong> The custom domain (<code class="language-plaintext highlighter-rouge">CNAME</code>, <code class="language-plaintext highlighter-rouge">caneparesearch.org</code>) is served over HTTPS by GitHub Pages, with <a href="https://cloudflare.com">Cloudflare</a> in front as a CDN and cache. In production the page’s Content-Security-Policy sends <code class="language-plaintext highlighter-rouge">upgrade-insecure-requests</code>, so a browser retries any plain-<code class="language-plaintext highlighter-rouge">http://</code> link over HTTPS (see Build the site locally for why a preview leaves it out). Paper PDFs in the <code class="language-plaintext highlighter-rouge">carepapers</code> bucket are only linked over <code class="language-plaintext highlighter-rouge">https://</code>. Cloudflare’s SSL/TLS mode and GitHub Pages’ “Enforce HTTPS” are set in their dashboards, not in this repository, and are both on.</li>
+    <li><strong>Fingerprinted addresses.</strong> The CSS, JS and search-index addresses end in <code class="language-plaintext highlighter-rouge">?v=</code> and a fingerprint of the file (the <code class="language-plaintext highlighter-rouge">fingerprint</code> filter in <code class="language-plaintext highlighter-rouge">_plugins/fingerprint.rb</code>), so a changed file gets a new address and is never held back by a stale cache, while an unchanged one stays cached.</li>
+    <li><strong>Content-Security-Policy and Referrer-Policy</strong>, sent as <code class="language-plaintext highlighter-rouge">&lt;meta&gt;</code> tags in <code class="language-plaintext highlighter-rouge">_layouts/default.html</code>: <code class="language-plaintext highlighter-rouge">base-uri 'self'</code> and <code class="language-plaintext highlighter-rouge">form-action 'self'</code> stop an injected script from changing the page’s base address or sending a form elsewhere; <code class="language-plaintext highlighter-rouge">object-src 'none'</code> blocks plugin content; <code class="language-plaintext highlighter-rouge">strict-origin-when-cross-origin</code> sends other sites only the origin of a page, not its path.</li>
+    <li><strong>Cloudflare settings</strong> are dashboard configuration, recorded below because no file holds them.</li>
+    <li><strong>Email addresses never appear in a page</strong> (see Email addresses above).</li>
+    <li><strong>No login of its own.</strong> The “Intranet” link in the footer leads to a separate Google Sites page that requires a Google sign-in; this codebase has no login, sessions or credentials.</li>
+    <li><strong>Search engines.</strong> <code class="language-plaintext highlighter-rouge">robots.txt</code> allows every crawler and lists <code class="language-plaintext highlighter-rouge">sitemap.xml</code> (written by <code class="language-plaintext highlighter-rouge">jekyll-sitemap</code> and dated by <code class="language-plaintext highlighter-rouge">update.sh</code>), which also lists the paper PDFs. Nothing on the site is meant to be hidden from search engines. Edit <code class="language-plaintext highlighter-rouge">robots.txt</code> here, not in <code class="language-plaintext highlighter-rouge">caneparesearch.github.io</code>, whose copy is overwritten on every publish.</li>
+  </ul>
+
+  <details class="fold">
+    <summary><h3>Cloudflare settings</h3></summary>
+
+    <ul>
+      <li><em>Rules → Transform Rules</em>, rule “CSP and permissions” (all requests) sets three response headers. <strong><code class="language-plaintext highlighter-rouge">Content-Security-Policy</code></strong> is stricter than the <code class="language-plaintext highlighter-rouge">&lt;meta&gt;</code> one: <code class="language-plaintext highlighter-rouge">default-src 'self'</code>, and <code class="language-plaintext highlighter-rouge">script-src</code> allows the site’s own files, a few named hosts (Google Tag Manager, Altmetric, Dimensions) and <em>inline scripts only by their exact SHA-256 hash</em>. The theme script in <code class="language-plaintext highlighter-rouge">_includes/theme.html</code> is the only inline script left, so keep its formatting: editing it, or adding another inline script, blocks it silently until its new hash is added to the rule. The rule still lists a second hash, for a jQuery call removed in September 2026, which can be deleted. A new third-party script, stylesheet, image or API host must be added to the matching directive. <code class="language-plaintext highlighter-rouge">frame-src</code> allows <code class="language-plaintext highlighter-rouge">https://www.youtube.com</code> for the talks and <code class="language-plaintext highlighter-rouge">https://maps.google.com https://www.google.com</code> for the map on the Contact us page (the embed starts at the first and redirects to the second). The rule also sets <code class="language-plaintext highlighter-rouge">Permissions-Policy</code> (camera, microphone, geolocation, payment and USB off) and <code class="language-plaintext highlighter-rouge">Cross-Origin-Opener-Policy: same-origin</code>.</li>
+      <li><em>SSL/TLS → Edge Certificates</em>: HSTS on for 12 months with <code class="language-plaintext highlighter-rouge">includeSubDomains</code> (every subdomain must serve HTTPS; today only <code class="language-plaintext highlighter-rouge">www</code>, which redirects to the main site), preload off; <code class="language-plaintext highlighter-rouge">X-Content-Type-Options: nosniff</code> on.</li>
+      <li><em>Caching → Cache Rules</em>: “Versioned CSS and JS, 1 year” (<code class="language-plaintext highlighter-rouge">/css/style.css</code> and <code class="language-plaintext highlighter-rouge">/js/*</code>, safe because a changed file gets a new <code class="language-plaintext highlighter-rouge">?v=</code>), and “Fonts and images, 30 days” (<code class="language-plaintext highlighter-rouge">/css/fonts/</code>, <code class="language-plaintext highlighter-rouge">/css/webfonts/</code>, <code class="language-plaintext highlighter-rouge">/images/</code>: 31 days in browsers, while Cloudflare’s own copy follows the 10-minute origin setting). Pages keep GitHub Pages’ 10 minutes. An image keeps its address when it changes, so a returning visitor can see the old one for up to a month: give a replaced image a new file name. The icon fonts carry their own fingerprint (<code class="language-plaintext highlighter-rouge">css/_icons-version.scss</code>), so a changed icon set gets new addresses.</li>
+    </ul>
+
+  </details>
+
+  <h2 id="file-conventions">File conventions</h2>
+
+  <p><code class="language-plaintext highlighter-rouge">.gitattributes</code> and <code class="language-plaintext highlighter-rouge">.editorconfig</code> keep every text file in UTF-8 with LF line endings and a final newline, as POSIX defines a text file; let your editor honour them. The one exception is <code class="language-plaintext highlighter-rouge">google736838dc293297e8.html</code>, the Google Search Console verification file, which must stay exactly as Google issued it.</p>
+
+  <h2 id="license">License</h2>
+
+  <p>All source code in this repository, consisting of files with extensions <code class="language-plaintext highlighter-rouge">.html</code>, <code class="language-plaintext highlighter-rouge">.css</code>, <code class="language-plaintext highlighter-rouge">.scss</code>, <code class="language-plaintext highlighter-rouge">.rb</code> or <code class="language-plaintext highlighter-rouge">.js</code>, is freely available under an MIT license, unless otherwise noted within a file. You’re welcome to borrow or repurpose code to build your own site. The license’s text is in the <code class="language-plaintext highlighter-rouge">LICENSE</code> file of the source repository.</p>
+
+  <p><strong>The MIT License (MIT)</strong></p>
+
+  <p>Copyright (c) 2018-present Pieremanuele Canepa with the help of <a href="http://bedford.io">Bedford</a> and <a href="https://albertocanepa.me">CWD</a></p>
+
+  <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+
+  <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+
+  <p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+
+</div>
+
+
+		<div class="row mt60">
+			<div class="col-md-12 col-12">
+				<div class="footer-bar">
+					<ul class="list-inline">
+						
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/about/">About</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/mission-and-values/">Mission and values</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/sponsors/">Sponsors</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/work-with-industry/">Work with industry</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/contact/">Contact us</a>
+						</li>
+						
+						
+						<!--
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.eng.nus.edu.sg/mse/">MSE</a>
+						</li>
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.nus.edu.sg">NUS</a>
+						</li>
+						-->
+						<!-- the lab's intranet, a Google Site that needs a sign-in (it was a padlock in the
+						     navbar, which read as a "private" or "secure" sign rather than a link) -->
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="https://intranet.caneparesearch.org/" target="_blank" rel="noopener noreferrer" title="The lab's intranet (sign-in required)">Intranet</a>
+						</li>
+						<!-- social links: one item, so the three icons always wrap together -->
+						<li class="footernav footernav-icons list-inline-item">
+							<a class="off" href="https://github.com/caneparesearch" target="_blank" rel="noopener noreferrer" aria-label="The lab on GitHub" title="The lab on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.youtube.com/channel/UCtl7hY0OlLKp05ch8Njj_GA" target="_blank" rel="noopener noreferrer" aria-label="The lab's talks on YouTube" title="The lab's talks on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.linkedin.com/in/pieremanuele/" target="_blank" rel="noopener noreferrer" aria-label="Piero Canepa on LinkedIn" title="Piero Canepa on LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+							<a class="off" href="https://x.com/Piero_Canepa" aria-label="Piero Canepa on X (formerly Twitter)" title="Piero Canepa on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<footer class="row footer">
+			<div class="col-lg-12 col-12">
+				<div class="colophon">
+					<p>&copy; 2018–2026 P. Canepa ·
+						Built with <a class="off" href="https://jekyllrb.com" rel="noopener">Jekyll</a>
+					</p>
+					<div class="colophon-meta">
+						<p><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
+					</div>
+					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal
+					     opportunity statements, as Purdue's own sites end their footers -->
+					<p class="purdue-line">School of Mechanical Engineering, Purdue University, 585 Purdue Mall, West Lafayette, IN 47907 · <a class="off" href="https://www.purdue.edu/accessibility/">Accessibility</a> · <a class="off" href="https://www.purdue.edu/purdue/ea_eou_statement.php">An equal access/equal opportunity university</a></p>
+				</div>
+			</div>
+		</footer>
+	</main>
+	<!-- Asks before Google Analytics is loaded; js/analytics.js shows it until the visitor accepts or
+     declines, and again from "Cookie settings" in the footer. Hidden without JavaScript, when
+     analytics cannot run either. -->
+<section id="cookie-banner" class="cookie-banner" aria-label="Cookie consent" hidden>
+	<div class="cookie-banner-inner">
+		<p class="cookie-banner-text">This website uses Google Analytics cookies to understand how visitors use it, only if you accept. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses this data</a></p>
+		<div class="cookie-banner-actions">
+			<button type="button" class="cookie-banner-button cookie-banner-decline" data-cookie-decline>Decline</button>
+			<button type="button" class="cookie-banner-button cookie-banner-accept" data-cookie-accept>Accept</button>
+		</div>
+	</div>
+</section>
+
+</body>
+
+</html>

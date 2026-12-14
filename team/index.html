@@ -1,0 +1,3251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<!-- upgrade-insecure-requests is production-only: it would make a browser
+	     retry every link over HTTPS, which breaks `jekyll serve`'s plain-HTTP
+	     local server. -->
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<!-- "Papers · Canepa Research Lab": the page first, as tabs and search results cut long titles;
+	     the home page is just the lab's name -->
+	<title>Team · Canepa Research Lab</title>
+	<!-- a page's own description, else a post's first paragraph, else the site's tagline. Papers
+	     open with an "Abstract" heading, so theirs is their "Brief summary" or else the abstract's text; videos have no text,
+	     so theirs says whose talk it is and where. -->
+	<meta name="description" content="The members of the Canepa Research Lab: students, postdoctoral researchers and alumni.">
+	<!-- the page's one address, so search engines count /papers/?q=…, http:// or www. as this page;
+	     not on the 404 page, which is served at whatever address was missing -->
+	<link rel="canonical" href="https://caneparesearch.org/team/">
+	<!-- The card shown when a page is shared on LinkedIn, X, Slack, WhatsApp…: its title,
+	     description and picture (a paper's graphical abstract, a news picture, a person's
+	     photo, a talk's YouTube frame), else the lab's card (images/social-card-purdue.png).
+	     Square pictures get the small card, the lab's card and news and talks the large one. -->
+	<meta property="og:site_name" content="Canepa Research Lab">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Team">
+	<meta property="og:description" content="The members of the Canepa Research Lab: students, postdoctoral researchers and alumni.">
+	<meta property="og:url" content="https://caneparesearch.org/team/">
+	<meta property="og:image" content="https://caneparesearch.org/images/social-card-purdue.png">
+	<meta property="og:image:alt" content="Canepa Research Lab">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- iOS Safari would otherwise link number runs such as a paper's pages ("9897–9907") as phone
+	     numbers; a real phone number on the site needs an explicit tel: link -->
+	<meta name="format-detection" content="telephone=no">
+	<!-- Day / night theme: choose the theme before first paint (no flash), then wire up the navbar toggle.
+     Order of preference: the visitor's saved choice, then the OS setting. -->
+<script>
+	(function () {
+		var root = document.documentElement;
+		var KEY = 'theme';
+		var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+		function saved() {
+			try {
+				var value = localStorage.getItem(KEY);
+				return value === 'light' || value === 'dark' ? value : null;
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function system() {
+			return query && query.matches ? 'dark' : 'light';
+		}
+
+		function apply(theme) {
+			root.setAttribute('data-bs-theme', theme);
+			var button = document.getElementById('theme-toggle');
+			if (button) {
+				var label = theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode';
+				button.setAttribute('aria-label', label);
+				button.setAttribute('title', label);
+			}
+		}
+
+		apply(saved() || system());
+
+		document.addEventListener('DOMContentLoaded', function () {
+			apply(root.getAttribute('data-bs-theme'));
+			var button = document.getElementById('theme-toggle');
+			if (!button) return;
+			button.addEventListener('click', function () {
+				var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+				apply(next);
+				try {
+					localStorage.setItem(KEY, next);
+				} catch (e) { /* storage unavailable: the choice just lasts for this page */ }
+			});
+		});
+
+		if (query && query.addEventListener) {
+			query.addEventListener('change', function () {
+				if (!saved()) apply(system());
+			});
+		}
+	})();
+</script>
+
+	<!-- RSS feed -->
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: news" href="https://caneparesearch.org/feed.xml">
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: papers" href="https://caneparesearch.org/papers/feed.xml">
+	<!-- IBM Plex Sans, the text font, is self-hosted (css/_plex-sans.scss). Preloading the one file every page needs
+	     starts its download with the stylesheet's, instead of after the stylesheet has been parsed. -->
+	<link rel="preload" href="/css/fonts/ibm-plex-sans/normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- and the page titles' font (IBM Plex Serif medium), which every page's title needs -->
+	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
+	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
+	<link href="/css/style.css?v=7aeb3d6d4f" rel="stylesheet" media="screen">
+
+	<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="msapplication-config" content="/images/favicon/browserconfig.xml">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
+
+	<!-- Opens and closes the mobile menu (in place of Bootstrap's JavaScript bundle) -->
+<script src="/js/nav-toggle.js?v=8da5aef213" defer></script>
+
+<!-- Spam-protected email links -->
+<script src="/js/email-links.js?v=5f0ad451d1" defer></script>
+
+<!-- Floating "back to top" button, shown once the page is scrolled past a threshold -->
+<script src="/js/back-to-top.js?v=c9175fe844" defer></script>
+
+<!-- Search overlay opened by the navbar's magnifying glass, with the search page's matching -->
+<script src="/js/search-core.js?v=61d4d56abd" defer></script>
+<script src="/js/search-dialog.js?v=0ee86af17b" defer></script>
+
+<!-- The footer's "Loaded in … s", from the browser's own timing of the page -->
+
+	<!-- Google Analytics: see js/analytics.js (kept out of the page so the CSP header's inline-script hashes do not need updating) -->
+<script src="/js/analytics.js?v=b65216463d" defer></script>
+
+</head>
+
+<body>
+	<!-- first stop for keyboard and screen-reader users: hidden until focused (Tab), then jumps past the navbar -->
+	<a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+	<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+		<i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i>
+	</button>
+
+	<dialog id="search-dialog" class="search-dialog" aria-label="Search the site">
+	<button type="button" class="search-dialog-close" aria-label="Close search" title="Close (Esc)">
+		<!-- the same thin orange X as the navbar's menu button when the menu is open -->
+		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
+	</button>
+	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
+	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=5922793619">
+		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
+		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
+			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+		<p class="search-dialog-hint" aria-live="polite">News, papers, people, software and more</p>
+		<a class="search-dialog-more" href="/search/" hidden>See all results →</a>
+		<ul class="search-dialog-results"></ul>
+	</form>
+</dialog>
+
+
+	<div id="header">
+		<nav class="navbar navbar-expand-md navbar-light bg-navbar">
+			<div class="container">
+
+				<!--<div class="navbar-header"> -->
+
+				<a class="navbar-brand" href="/">
+					<img class="logo logo-night navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+					<img class="logo logo-day navbar-brand align-top ms-0 me-1" src="/images/logo-plex-black.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+				</a>
+				<button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<!-- </div> -->
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<hr class="navbar-rule">
+					<ul class="navbar-nav nav-pills ms-auto">
+						<!-- <ul class="nav navbar-nav navbar-right"> -->
+						<!-- what the lab does, its output, its people, then news; Join for prospective members (Sponsors is in the footer) -->
+						
+						<li class="nav-link">
+							
+							<a href="/research/">Research</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/papers/">Papers</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/software/">Codes</a>
+						</li>
+						
+						<li class="nav-link active">
+							
+							<a href="/team/">Team</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/news/">News</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/misc/join-our-team/">Join</a>
+						</li>
+<!-- 						
+						
+						<li class="nav-link">
+							
+							<a href="/videos/" aria-label="Videos" title="Videos"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i></a>
+						</li> 
+-->
+						
+						<li class="nav-link">
+							
+							<a href="/search/" data-search-dialog aria-label="Search the site" title="Search the site"><i
+									class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i></a>
+						</li>
+						<li class="nav-link">
+							<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to night mode"
+								title="Switch to night mode">
+								<i class="fa-regular fa-moon fa-lg theme-icon-moon" aria-hidden="true"></i>
+								<!-- drawn as an SVG: Font Awesome's sun icon is a spiky burst that looks like a cog -->
+								<svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="12" r="5" />
+									<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+								</svg>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</div>
+
+	<main id="main" tabindex="-1" class="container main">
+
+		<div class="row">
+	<div class="col-md-12">
+		<h1 class="page-title">Team</h1>
+	</div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="smallhead">
+		<p>Our lab brings together talented students and researchers from around the world. Interested in joining us? Visit our <a href="/misc/join-our-team/">Join our team</a> page.</p>
+		<nav class="page-jump" aria-label="On this page">
+			<span class="page-jump-label">On this page:</span>
+			<ul>
+				<li><a href="#current-members">Current members</a></li>
+				<li><a href="#life-in-the-group">Life in the group</a></li>
+				<li><a href="#alumni">Alumni</a></li>
+			</ul>
+		</nav>
+	</div>
+  </div>
+</div>
+
+
+
+<div class="row">
+	<div class="col-md-12">
+		<details class="filter-fold team-roles-fold" hidden>
+		<summary class="filter-fold-toggle"><span>Tags<span class="filter-fold-current"></span></span></summary>
+		<div class="paper-topics team-roles" role="group" aria-label="Filter by role">
+			<button type="button" class="paper-topic" data-role="" aria-pressed="true">All</button>
+			<button type="button" class="paper-topic" data-role="research-fellows" aria-pressed="false">Research fellows <span class="paper-topic-count">8</span></button>
+			<button type="button" class="paper-topic" data-role="visiting-scientists" aria-pressed="false">Visiting scientists <span class="paper-topic-count">1</span></button>
+			<button type="button" class="paper-topic" data-role="phd-students" aria-pressed="false">PhD students <span class="paper-topic-count">16</span></button>
+			<button type="button" class="paper-topic" data-role="masters-students" aria-pressed="false">Master's students <span class="paper-topic-count">7</span></button>
+			<button type="button" class="paper-topic" data-role="undergraduates" aria-pressed="false">Undergraduate and summer students <span class="paper-topic-count">11</span></button>
+			<button type="button" class="paper-topic" data-role="staff" aria-pressed="false">Research staff <span class="paper-topic-count">2</span></button>
+		</div>
+		</details>
+		<p class="team-roles-status" aria-live="polite"></p>
+	</div>
+</div>
+
+
+<div class="row team-current" id="current-members">
+
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="head">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/piero-canepa/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2018-10-29-piero-canepa-2026.webp">
+	
+	<img src="/images/team/2018-10-29-piero-canepa-2026.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Piero Canepa" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/piero-canepa/">Piero Canepa</a></h2>
+    				<p class="team-note">Principal Investigator</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="visiting-scientists">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/huu-duc-luong/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2018-11-30-huu-duc-luong.webp">
+	
+	<img src="/images/team/2018-11-30-huu-duc-luong.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Hữu Đức Lương" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/huu-duc-luong/">Hữu Đức Lương</a></h2>
+    				<p class="team-note">Visiting Scientist</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/yunyeong-choi/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2018-11-31-yunyeong-choi.webp">
+	
+	<img src="/images/team/2018-11-31-yunyeong-choi.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Yunyeong Choi" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/yunyeong-choi/">Yunyeong Choi</a> <span class="native-name" lang="ko">최윤영</span></h2>
+    				<p class="team-note">Research Fellow</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/yan-li/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-07-20-yan-li.webp">
+	
+	<img src="/images/team/2019-07-20-yan-li.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Yan Li" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/yan-li/">Yan Li</a> <span class="native-name" lang="zh-Hans">李炎</span></h2>
+    				<p class="team-note">Research Fellow</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/harshan-gopidi/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-26-harshan-gopidi.webp">
+	
+	<img src="/images/team/2020-10-26-harshan-gopidi.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Harshan Reddy Gopidi" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/harshan-gopidi/">Harshan Reddy Gopidi</a></h2>
+    				<p class="team-note">PhD Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/monal-bhatt/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-27-monal-bhatt.webp">
+	
+	<img src="/images/team/2020-10-27-monal-bhatt.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Monal Bhatt" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/monal-bhatt/">Monal Bhatt</a></h2>
+    				<p class="team-note">PhD Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/khoa-le/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2026-11-13-khoa-le.webp">
+	
+	<img src="/images/team/2026-11-13-khoa-le.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Khoa Le" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/khoa-le/">Khoa Le</a> <span class="native-name" lang="vi">Lê Anh Khoa</span></h2>
+    				<p class="team-note">PhD Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/nafiseh-amiri/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-28-nafiseh-amiri.webp">
+	
+	<img src="/images/team/2020-10-28-nafiseh-amiri.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Nafiseh Amiri" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/nafiseh-amiri/">Nafiseh Amiri</a></h2>
+    				<p class="team-note">PhD Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/wei-fan-huang/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2026-10-16-wei-fan-huang.webp">
+	
+	<img src="/images/team/2026-10-16-wei-fan-huang.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Wei-Fan Huang" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/wei-fan-huang/">Wei-Fan Huang</a> <span class="native-name" lang="zh-Hant">黃偉帆</span></h2>
+    				<p class="team-note">PhD Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+
+
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/hoa-my-nguyen/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2026-10-14-hoa-my-nguyen-v2.webp">
+	
+	<img src="/images/team/2026-10-14-hoa-my-nguyen-v2.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Hoa My Nguyễn" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/hoa-my-nguyen/">Hoa My Nguyễn</a></h2>
+    				<p class="team-note">Undergraduate Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/pham-nguyen/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2026-12-08-pham-nguyen.webp">
+	
+	<img src="/images/team/2026-12-08-pham-nguyen.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Pham Nguyen" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/pham-nguyen/">Pham Nguyen</a> <span class="native-name" lang="vi">Nguyễn Phạm Anh Minh</span></h2>
+    				<p class="team-note">Undergraduate Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+    <div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+  				<a class="picture-link flex-shrink-0" href="/team/michael-ho/">
+    				
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2025-06-27-michael-ho.webp">
+	
+	<img src="/images/team/2025-06-27-michael-ho.jpg" class="profile-picture team-gallery-pic" width="140" height="143" alt="Michael Ho" loading="lazy">
+</picture>
+
+
+  				</a>
+ 			 	<div>
+    				<h2 class="head mb-1"><a href="/team/michael-ho/">Michael Ho</a></h2>
+    				<p class="team-note">Summer Student</p>
+  				</div>
+			</div>
+      </div>
+    
+
+	
+	
+	
+
+	
+	
+	
+
+	
+	
+	
+
+
+</div>
+
+
+
+<section class="team-gallery" aria-labelledby="life-in-the-group">
+	<div class="team-gallery-head">
+		<h2 class="team-gallery-title" id="life-in-the-group">Life in the group</h2>
+		<a class="team-gallery-all" href="/team/gallery/">All photos (11) →</a>
+		
+		<div class="team-gallery-arrows" hidden>
+			<button type="button" class="team-gallery-arrow team-gallery-prev" aria-controls="team-gallery-strip" aria-label="Previous photos"></button>
+			<button type="button" class="team-gallery-arrow team-gallery-next" aria-controls="team-gallery-strip" aria-label="Next photos"></button>
+		</div>
+	</div>
+	
+	
+	
+	
+	<div class="team-gallery-strip" id="team-gallery-strip" tabindex="0" role="region" aria-label="Photos of the group, newest first">
+		
+		
+		<figure class="team-gallery-item">
+			
+			<h3 class="team-gallery-year" id="life-in-the-group-2026">2026</h3>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2026-12-01-mrs-fall-meeting-purdue-mse.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2026-12-01-mrs-fall-meeting-purdue-mse-640w.webp 640w, /images/gallery/2026-12-01-mrs-fall-meeting-purdue-mse.webp 1600w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2026-12-01-mrs-fall-meeting-purdue-mse.jpg" class="team-gallery-photo" width="1600" height="900" alt="Fifteen people wearing conference badges standing in a row in front of a large dark stone arch that frames a window onto city lights at night" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what">At the <a href="https://www.mrs.org/meetings-events/annual-meetings/2026-mrs-fall-meeting">MRS Fall Meeting</a> with colleagues from <a href="https://engineering.purdue.edu/MSE">Purdue Materials Engineering</a></span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Boston</span> · <time datetime="2026-12-01">Dec. 1, 2026</time></span>
+</figcaption>
+
+		</figure>
+		
+		
+		<figure class="team-gallery-item">
+			
+			<p class="team-gallery-year team-gallery-year-repeat" aria-hidden="true">2026</p>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2026-12-01-mrs-fall-meeting-boston.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2026-12-01-mrs-fall-meeting-boston-640w.webp 640w, /images/gallery/2026-12-01-mrs-fall-meeting-boston.webp 1600w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2026-12-01-mrs-fall-meeting-boston.jpg" class="team-gallery-photo" width="1600" height="900" alt="A man in a dark suit speaking beside a projection screen showing a Conclusions slide with bullet points, QR codes and university logos" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what"><a href="/team/damien-lee/">Damien Lee</a> presenting his PhD work at the <a href="/news/damien-lee-mrs-fall-meeting/">MRS Fall Meeting</a></span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Boston</span> · <time datetime="2026-12-01">Dec. 1, 2026</time></span>
+</figcaption>
+
+		</figure>
+		
+		
+		<figure class="team-gallery-item">
+			
+			<p class="team-gallery-year team-gallery-year-repeat" aria-hidden="true">2026</p>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2026-10-22-tcsuh-farewell.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2026-10-22-tcsuh-farewell-640w.webp 640w, /images/gallery/2026-10-22-tcsuh-farewell.webp 1600w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2026-10-22-tcsuh-farewell.jpg" class="team-gallery-photo" width="1600" height="1200" alt="Four members of the group standing arm in arm in front of a screen reading &quot;Farewell!&quot;, one giving a thumbs-up" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what"><a href="https://tcsuh.com/">TcSUH</a> farewell</span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Houston</span> · <time datetime="2026-10-22">Oct. 22, 2026</time></span>
+</figcaption>
+
+		</figure>
+		
+		
+		<figure class="team-gallery-item">
+			
+			<p class="team-gallery-year team-gallery-year-repeat" aria-hidden="true">2026</p>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2026-10-22-tcsuh-farewell-group.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2026-10-22-tcsuh-farewell-group-640w.webp 640w, /images/gallery/2026-10-22-tcsuh-farewell-group.webp 1600w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2026-10-22-tcsuh-farewell-group.jpg" class="team-gallery-photo" width="1600" height="1200" alt="About thirty people gathered in a meeting room around two seated men, in front of a cake, flowers and a screen reading &quot;Farewell!&quot;" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what"><a href="https://tcsuh.com/">TcSUH</a> farewell with <a href="https://www.engineering.columbia.edu/faculty-staff/directory/yan-yao">Prof. Yan Yao</a></span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Houston</span> · <time datetime="2026-10-22">Oct. 22, 2026</time></span>
+</figcaption>
+
+		</figure>
+		
+		
+		<figure class="team-gallery-item">
+			
+			<h3 class="team-gallery-year" id="life-in-the-group-2025">2025</h3>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2025-09-18-group-meal.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2025-09-18-group-meal-640w.webp 640w, /images/gallery/2025-09-18-group-meal.webp 1600w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2025-09-18-group-meal.jpg" class="team-gallery-photo" width="1600" height="1200" alt="Seven members of the group around a restaurant table laden with dishes, smiling at the camera" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what">Group meal</span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Houston</span> · <time datetime="2025-09-18">Sept. 18, 2025</time></span>
+</figcaption>
+
+		</figure>
+		
+		
+		<figure class="team-gallery-item">
+			
+			<p class="team-gallery-year team-gallery-year-repeat" aria-hidden="true">2025</p>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2025-03-06-group-meal.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2025-03-06-group-meal-640w.webp 640w, /images/gallery/2025-03-06-group-meal.webp 1181w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2025-03-06-group-meal.jpg" class="team-gallery-photo" width="1181" height="664" alt="A selfie of the group around a café table with burgers and fries" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what">Group meal with the <a href="https://matsci.dev">Deng lab</a></span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Singapore</span> · <time datetime="2025-03-06">March 6, 2025</time></span>
+</figcaption>
+
+		</figure>
+		
+		
+		<figure class="team-gallery-item">
+			
+			<h3 class="team-gallery-year" id="life-in-the-group-2024">2024</h3>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2024-12-16-group-meal.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2024-12-16-group-meal-640w.webp 640w, /images/gallery/2024-12-16-group-meal.webp 1181w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2024-12-16-group-meal.jpg" class="team-gallery-photo" width="1181" height="886" alt="The group at a table full of dishes in a busy restaurant, smiling at the camera" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what">Group meal with the <a href="https://matsci.dev">Deng lab</a></span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Singapore</span> · <time datetime="2024-12-16">Dec. 16, 2024</time></span>
+</figcaption>
+
+		</figure>
+		
+		
+		<figure class="team-gallery-item">
+			
+			<p class="team-gallery-year team-gallery-year-repeat" aria-hidden="true">2024</p>
+			
+			
+			<a class="tint-hover gallery-photo-link" href="/images/gallery/2024-07-24-group-dinner.jpg">
+	<span class="tint-frame">
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/gallery/2024-07-24-group-dinner-640w.webp 640w, /images/gallery/2024-07-24-group-dinner.webp 1181w" sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 360px">
+	
+	<img src="/images/gallery/2024-07-24-group-dinner.jpg" class="team-gallery-photo" width="1181" height="886" alt="The group around a long table at a restaurant, smiling at the camera" loading="lazy">
+</picture>
+
+<span class="image-link-icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+</a>
+<figcaption>
+	<span class="team-gallery-what">Group dinner</span>
+	<span class="team-gallery-when"><span class="team-gallery-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Singapore</span> · <time datetime="2024-07-24">July 24, 2024</time></span>
+</figcaption>
+
+		</figure>
+		
+	</div>
+</section>
+<script src="/js/gallery-strip.js?v=3af6dcce9b" defer></script>
+
+
+<div class="row team-alumni-title" id="alumni">
+	<div class="col-md-12">
+		<h1 class="page-title">
+		Alumni	
+		</h1>
+	</div>
+</div>
+
+
+
+
+
+	
+	
+	
+	
+	
+<div class="team-alumni-group">
+<h2 class="team-group" id="research-fellows">Research fellows</h2>
+<div class="row">
+
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/baltej-singh/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-07-13-baltej-singh.webp">
+	
+	<img src="/images/team/2019-07-13-baltej-singh.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Baltej Singh" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/baltej-singh/">Baltej Singh</a></h3>
+					<p class="team-note">Research Fellow</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/juefan-wang/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-07-15-juefan-wang.webp">
+	
+	<img src="/images/team/2019-07-15-juefan-wang.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Juefan Wang" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/juefan-wang/">Juefan Wang</a> <span class="native-name" lang="zh-Hans">王珏凡</span></h3>
+					<p class="team-note">Research Fellow</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/najmeh-honari/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-07-21-najmeh-honari.webp">
+	
+	<img src="/images/team/2019-07-21-najmeh-honari.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Najmeh Honari" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/najmeh-honari/">Najmeh Honari</a></h3>
+					<p class="team-note">Research Fellow</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/stephanie-vdlubbe/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-07-16-stephanie-vdlubbe.webp">
+	
+	<img src="/images/team/2019-07-16-stephanie-vdlubbe.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Stephanie C. C. van der Lubbe" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/stephanie-vdlubbe/">Stephanie C. C. van der Lubbe</a></h3>
+					<p class="team-note">Research Fellow</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/yuheng-li/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-07-14-yuheng-li.webp">
+	
+	<img src="/images/team/2019-07-14-yuheng-li.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Yuheng Li" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/yuheng-li/">Yuheng Li</a> <span class="native-name" lang="zh-Hans">李昱亨</span></h3>
+					<p class="team-note">Assistant Professor, HKUST (Guangzhou)</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="research-fellows">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/jerry-deng/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-02-19-jerry-deng.webp">
+	
+	<img src="/images/team/2019-02-19-jerry-deng.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Zeyu Deng" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/jerry-deng/">Zeyu Deng</a> <span class="native-name" lang="zh-Hans">邓泽宇</span></h3>
+					<p class="team-note">Assistant Professor, NUS</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+	
+</div>
+</div>
+	
+
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+<div class="team-alumni-group">
+<h2 class="team-group" id="phd-students">PhD students</h2>
+<div class="row">
+
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/aaron-tieu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-25-aaron-tieu.webp">
+	
+	<img src="/images/team/2020-10-25-aaron-tieu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Aaron J. K. Tieu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/aaron-tieu/">Aaron J. K. Tieu</a></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/abhishek-panchal/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-22-abhishek-panchal.webp">
+	
+	<img src="/images/team/2020-10-22-abhishek-panchal.jpg" class="profile-picture team-gallery-pic" width="140" height="144" alt="Abhishek A. Panchal" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/abhishek-panchal/">Abhishek A. Panchal</a></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/han-yunlu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2021-09-01-han-yunlu.webp">
+	
+	<img src="/images/team/2021-09-01-han-yunlu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Han Yunlu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/han-yunlu/">Han Yunlu</a> <span class="native-name" lang="zh-Hans">韩云路</span></h3>
+					<p class="team-note">Visiting PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/hengning-chen/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-20-hengning-chen.webp">
+	
+	<img src="/images/team/2020-10-20-hengning-chen.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Hengning Chen" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/hengning-chen/">Hengning Chen</a> <span class="native-name" lang="zh-Hans">陈恒宁</span></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/shidong-yu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-24-shidong-yu.webp">
+	
+	<img src="/images/team/2020-10-24-shidong-yu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Shidong Yu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/shidong-yu/">Shidong Yu</a> <span class="native-name" lang="zh-Hans">于世东</span></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/siddharth-krishnakumar/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-24-siddharth-krishnakumar.webp">
+	
+	<img src="/images/team/2020-10-24-siddharth-krishnakumar.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Siddharth Krishnakumar" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/siddharth-krishnakumar/">Siddharth Krishnakumar</a></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/sumaira-rani/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-28-sumaira-rani.webp">
+	
+	<img src="/images/team/2020-10-28-sumaira-rani.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Sumaira Rani" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/sumaira-rani/">Sumaira Rani</a></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/tara-mishra/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-08-05-tara-mishra.webp">
+	
+	<img src="/images/team/2019-08-05-tara-mishra.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Tara P. Mishra" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/tara-mishra/">Tara P. Mishra</a></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/weihang-xie/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-23-weihang-xie.webp">
+	
+	<img src="/images/team/2020-10-23-weihang-xie.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Weihang Xie" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/weihang-xie/">Weihang Xie</a> <span class="native-name" lang="zh-Hans">谢维航</span></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/ziliang-wang/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2019-07-29-ziliang-wang.webp">
+	
+	<img src="/images/team/2019-07-29-ziliang-wang.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Ziliang Wang" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/ziliang-wang/">Ziliang Wang</a> <span class="native-name" lang="zh-Hans">王梓良</span></h3>
+					<p class="team-note">PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="phd-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/ziyi-hu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-11-25-ziyi-hu.webp">
+	
+	<img src="/images/team/2020-11-25-ziyi-hu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Ziyi Hu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/ziyi-hu/">Ziyi Hu</a></h3>
+					<p class="team-note">Visiting PhD Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+	
+</div>
+</div>
+	
+
+	
+	
+	
+	
+	
+<div class="team-alumni-group">
+<h2 class="team-group" id="masters-students">Master's students</h2>
+<div class="row">
+
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="masters-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/chen-chuyang/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2022-08-25-chen-chuyang.webp">
+	
+	<img src="/images/team/2022-08-25-chen-chuyang.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Chen Chuyang" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/chen-chuyang/">Chen Chuyang</a> <span class="native-name" lang="zh-Hans">陈楚阳</span></h3>
+					<p class="team-note">Master's Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="masters-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/tang-lian/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2022-09-08-tang-lian.webp">
+	
+	<img src="/images/team/2022-09-08-tang-lian.jpg" class="profile-picture team-gallery-pic" width="140" height="143" alt="Tang Lian" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/tang-lian/">Tang Lian</a> <span class="native-name" lang="zh-Hans">唐莲</span></h3>
+					<p class="team-note">Master's Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="masters-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/wang-yuxiang/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2022-08-25-wang-yuxiang.webp">
+	
+	<img src="/images/team/2022-08-25-wang-yuxiang.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Wang Yuxiang" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/wang-yuxiang/">Wang Yuxiang</a> <span class="native-name" lang="zh-Hans">王宇翔</span></h3>
+					<p class="team-note">Master's Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="masters-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/zhang-jiayu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2022-01-24-zhang-jiayu.webp">
+	
+	<img src="/images/team/2022-01-24-zhang-jiayu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Zhang Jiayu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/zhang-jiayu/">Zhang Jiayu</a> <span class="native-name" lang="zh-Hans">张嘉予</span></h3>
+					<p class="team-note">Master's Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="masters-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/zhang-kaixin/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2022-08-25-zhang-kaixin.webp">
+	
+	<img src="/images/team/2022-08-25-zhang-kaixin.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Zhang Kaixin" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/zhang-kaixin/">Zhang Kaixin</a> <span class="native-name" lang="zh-Hans">张开心</span></h3>
+					<p class="team-note">Master's Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="masters-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/zhang-ziyi/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2022-09-08-zhang-ziyi.webp">
+	
+	<img src="/images/team/2022-09-08-zhang-ziyi.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Zhang Ziyi" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/zhang-ziyi/">Zhang Ziyi</a> <span class="native-name" lang="zh-Hans">章子怡</span></h3>
+					<p class="team-note">Master's Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="masters-students">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/zhengyu-liu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2022-09-08-zhengyu-liu.webp">
+	
+	<img src="/images/team/2022-09-08-zhengyu-liu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Zhengyu Liu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/zhengyu-liu/">Zhengyu Liu</a> <span class="native-name" lang="zh-Hans">刘政宇</span></h3>
+					<p class="team-note">Master's Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+	
+</div>
+</div>
+	
+
+	
+	
+	
+	
+	
+<div class="team-alumni-group">
+<h2 class="team-group" id="undergraduates">Undergraduate and summer students</h2>
+<div class="row">
+
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/damien-lee/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2021-02-13-damien-lee.webp">
+	
+	<img src="/images/team/2021-02-13-damien-lee.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Damien K. J. Lee" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/damien-lee/">Damien K. J. Lee</a></h3>
+					<p class="team-note">Undergraduate E-Scholar</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/folasade-adegoju/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2025-06-26-folasade-adegoju.webp">
+	
+	<img src="/images/team/2025-06-26-folasade-adegoju.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Folasade Adegoju" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/folasade-adegoju/">Folasade Adegoju</a></h3>
+					<p class="team-note">ACS SEED Summer Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/niloy-faiyaz/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2021-08-10-niloy-faiyaz.webp">
+	
+	<img src="/images/team/2021-08-10-niloy-faiyaz.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Niloy Faiyaz" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/niloy-faiyaz/">Niloy Faiyaz</a></h3>
+					<p class="team-note">Undergraduate Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/pengfei-cai/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-10-22-pengfei-cai.webp">
+	
+	<img src="/images/team/2020-10-22-pengfei-cai.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Pengfei Cai" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/pengfei-cai/">Pengfei Cai</a> <span class="native-name" lang="zh-Hans">蔡鹏飞</span></h3>
+					<p class="team-note">Undergraduate Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/preston-lim/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2021-08-08-preston-lim.webp">
+	
+	<img src="/images/team/2021-08-08-preston-lim.jpg" class="profile-picture team-gallery-pic" width="140" height="143" alt="Preston Lim" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/preston-lim/">Preston Lim</a></h3>
+					<p class="team-note">Undergraduate Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/vishakha-kapoor/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-11-10-vishakha-kapoor.webp">
+	
+	<img src="/images/team/2020-11-10-vishakha-kapoor.jpg" class="profile-picture team-gallery-pic" width="140" height="143" alt="Vishakha Kapoor" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/vishakha-kapoor/">Vishakha Kapoor</a></h3>
+					<p class="team-note">Undergraduate Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/wang-lu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-11-12-wang-lu.webp">
+	
+	<img src="/images/team/2020-11-12-wang-lu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Wang Lu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/wang-lu/">Wang Lu</a></h3>
+					<p class="team-note">Undergraduate Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="undergraduates">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/yao-kuan/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2021-01-10-yao-kuan.webp">
+	
+	<img src="/images/team/2021-01-10-yao-kuan.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Yao Kuan" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/yao-kuan/">Yao Kuan</a></h3>
+					<p class="team-note">Undergraduate Student</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+	
+</div>
+</div>
+	
+
+	
+	
+	
+	
+	
+<div class="team-alumni-group">
+<h2 class="team-group" id="staff">Research staff</h2>
+<div class="row">
+
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="staff">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/sienna-liu/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2018-10-30-sienna-liu.webp">
+	
+	<img src="/images/team/2018-10-30-sienna-liu.jpg" class="profile-picture team-gallery-pic" width="140" height="140" alt="Lingyi Liu" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/sienna-liu/">Lingyi Liu</a></h3>
+					<p class="team-note">Program Director</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+		<div class="col-xl-4 col-md-6 memberbox" data-role="staff">
+			<div class="media-block d-flex align-items-start">
+				<a class="picture-link flex-shrink-0" href="/team/tim-pook/">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/team/2020-11-28-tim-pook.webp">
+	
+	<img src="/images/team/2020-11-28-tim-pook.jpg" class="profile-picture team-gallery-pic" width="140" height="139" alt="Timothy D. Pook" loading="lazy">
+</picture>
+
+
+				</a>
+				<div>
+					<h3 class="head mb-1"><a href="/team/tim-pook/">Timothy D. Pook</a></h3>
+					<p class="team-note">Research Engineer</p>
+				</div>
+			</div>
+		</div>
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+		
+		
+	
+	
+</div>
+</div>
+	
+
+<script src="/js/team-filter.js?v=270ea10264" defer></script>
+
+
+		<div class="row mt60">
+			<div class="col-md-12 col-12">
+				<div class="footer-bar">
+					<ul class="list-inline">
+						
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/about/">About</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/mission-and-values/">Mission and values</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/sponsors/">Sponsors</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/work-with-industry/">Work with industry</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/contact/">Contact us</a>
+						</li>
+						
+						
+						<!--
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.eng.nus.edu.sg/mse/">MSE</a>
+						</li>
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.nus.edu.sg">NUS</a>
+						</li>
+						-->
+						<!-- the lab's intranet, a Google Site that needs a sign-in (it was a padlock in the
+						     navbar, which read as a "private" or "secure" sign rather than a link) -->
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="https://intranet.caneparesearch.org/" target="_blank" rel="noopener noreferrer" title="The lab's intranet (sign-in required)">Intranet</a>
+						</li>
+						<!-- social links: one item, so the three icons always wrap together -->
+						<li class="footernav footernav-icons list-inline-item">
+							<a class="off" href="https://github.com/caneparesearch" target="_blank" rel="noopener noreferrer" aria-label="The lab on GitHub" title="The lab on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.youtube.com/channel/UCtl7hY0OlLKp05ch8Njj_GA" target="_blank" rel="noopener noreferrer" aria-label="The lab's talks on YouTube" title="The lab's talks on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.linkedin.com/in/pieremanuele/" target="_blank" rel="noopener noreferrer" aria-label="Piero Canepa on LinkedIn" title="Piero Canepa on LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+							<a class="off" href="https://x.com/Piero_Canepa" aria-label="Piero Canepa on X (formerly Twitter)" title="Piero Canepa on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<footer class="row footer">
+			<div class="col-lg-12 col-12">
+				<div class="colophon">
+					<p>&copy; 2018–2026 P. Canepa ·
+						Built with <a class="off" href="https://jekyllrb.com" rel="noopener">Jekyll</a>
+					</p>
+					<div class="colophon-meta">
+						<p><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
+					</div>
+					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal
+					     opportunity statements, as Purdue's own sites end their footers -->
+					<p class="purdue-line">School of Mechanical Engineering, Purdue University, 585 Purdue Mall, West Lafayette, IN 47907 · <a class="off" href="https://www.purdue.edu/accessibility/">Accessibility</a> · <a class="off" href="https://www.purdue.edu/purdue/ea_eou_statement.php">An equal access/equal opportunity university</a></p>
+				</div>
+			</div>
+		</footer>
+	</main>
+	<!-- Asks before Google Analytics is loaded; js/analytics.js shows it until the visitor accepts or
+     declines, and again from "Cookie settings" in the footer. Hidden without JavaScript, when
+     analytics cannot run either. -->
+<section id="cookie-banner" class="cookie-banner" aria-label="Cookie consent" hidden>
+	<div class="cookie-banner-inner">
+		<p class="cookie-banner-text">This website uses Google Analytics cookies to understand how visitors use it, only if you accept. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses this data</a></p>
+		<div class="cookie-banner-actions">
+			<button type="button" class="cookie-banner-button cookie-banner-decline" data-cookie-decline>Decline</button>
+			<button type="button" class="cookie-banner-button cookie-banner-accept" data-cookie-accept>Accept</button>
+		</div>
+	</div>
+</section>
+
+</body>
+
+</html>

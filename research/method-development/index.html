@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<!-- upgrade-insecure-requests is production-only: it would make a browser
+	     retry every link over HTTPS, which breaks `jekyll serve`'s plain-HTTP
+	     local server. -->
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<!-- "Papers · Canepa Research Lab": the page first, as tabs and search results cut long titles;
+	     the home page is just the lab's name -->
+	<title>Method development · Canepa Research Lab</title>
+	<!-- a page's own description, else a post's first paragraph, else the site's tagline. Papers
+	     open with an "Abstract" heading, so theirs is their "Brief summary" or else the abstract's text; videos have no text,
+	     so theirs says whose talk it is and where. -->
+	<meta name="description" content="Methods and open-source codes of the Canepa Research Lab: accurate density functionals, surface models, kinetic Monte Carlo and machine-learning potentials.">
+	<!-- the page's one address, so search engines count /papers/?q=…, http:// or www. as this page;
+	     not on the 404 page, which is served at whatever address was missing -->
+	<link rel="canonical" href="https://caneparesearch.org/research/method-development/">
+	<!-- The card shown when a page is shared on LinkedIn, X, Slack, WhatsApp…: its title,
+	     description and picture (a paper's graphical abstract, a news picture, a person's
+	     photo, a talk's YouTube frame), else the lab's card (images/social-card-purdue.png).
+	     Square pictures get the small card, the lab's card and news and talks the large one. -->
+	<meta property="og:site_name" content="Canepa Research Lab">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Method development">
+	<meta property="og:description" content="Methods and open-source codes of the Canepa Research Lab: accurate density functionals, surface models, kinetic Monte Carlo and machine-learning potentials.">
+	<meta property="og:url" content="https://caneparesearch.org/research/method-development/">
+	<meta property="og:image" content="https://caneparesearch.org/images/research/method-development_splash.jpg">
+	<meta property="og:image:alt" content="Method development">
+	<meta property="article:published_time" content="2026-10-09T00:00:00-05:00">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- iOS Safari would otherwise link number runs such as a paper's pages ("9897–9907") as phone
+	     numbers; a real phone number on the site needs an explicit tel: link -->
+	<meta name="format-detection" content="telephone=no">
+	<!-- Day / night theme: choose the theme before first paint (no flash), then wire up the navbar toggle.
+     Order of preference: the visitor's saved choice, then the OS setting. -->
+<script>
+	(function () {
+		var root = document.documentElement;
+		var KEY = 'theme';
+		var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+		function saved() {
+			try {
+				var value = localStorage.getItem(KEY);
+				return value === 'light' || value === 'dark' ? value : null;
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function system() {
+			return query && query.matches ? 'dark' : 'light';
+		}
+
+		function apply(theme) {
+			root.setAttribute('data-bs-theme', theme);
+			var button = document.getElementById('theme-toggle');
+			if (button) {
+				var label = theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode';
+				button.setAttribute('aria-label', label);
+				button.setAttribute('title', label);
+			}
+		}
+
+		apply(saved() || system());
+
+		document.addEventListener('DOMContentLoaded', function () {
+			apply(root.getAttribute('data-bs-theme'));
+			var button = document.getElementById('theme-toggle');
+			if (!button) return;
+			button.addEventListener('click', function () {
+				var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+				apply(next);
+				try {
+					localStorage.setItem(KEY, next);
+				} catch (e) { /* storage unavailable: the choice just lasts for this page */ }
+			});
+		});
+
+		if (query && query.addEventListener) {
+			query.addEventListener('change', function () {
+				if (!saved()) apply(system());
+			});
+		}
+	})();
+</script>
+
+	<!-- RSS feed -->
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: news" href="https://caneparesearch.org/feed.xml">
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: papers" href="https://caneparesearch.org/papers/feed.xml">
+	<!-- IBM Plex Sans, the text font, is self-hosted (css/_plex-sans.scss). Preloading the one file every page needs
+	     starts its download with the stylesheet's, instead of after the stylesheet has been parsed. -->
+	<link rel="preload" href="/css/fonts/ibm-plex-sans/normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- and the page titles' font (IBM Plex Serif medium), which every page's title needs -->
+	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
+	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
+	<link href="/css/style.css?v=7aeb3d6d4f" rel="stylesheet" media="screen">
+
+	<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="msapplication-config" content="/images/favicon/browserconfig.xml">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
+
+	<!-- Opens and closes the mobile menu (in place of Bootstrap's JavaScript bundle) -->
+<script src="/js/nav-toggle.js?v=8da5aef213" defer></script>
+
+<!-- Spam-protected email links -->
+<script src="/js/email-links.js?v=5f0ad451d1" defer></script>
+
+<!-- Floating "back to top" button, shown once the page is scrolled past a threshold -->
+<script src="/js/back-to-top.js?v=c9175fe844" defer></script>
+
+<!-- Search overlay opened by the navbar's magnifying glass, with the search page's matching -->
+<script src="/js/search-core.js?v=61d4d56abd" defer></script>
+<script src="/js/search-dialog.js?v=0ee86af17b" defer></script>
+
+<!-- The footer's "Loaded in … s", from the browser's own timing of the page -->
+
+	<!-- Google Analytics: see js/analytics.js (kept out of the page so the CSP header's inline-script hashes do not need updating) -->
+<script src="/js/analytics.js?v=b65216463d" defer></script>
+
+</head>
+
+<body>
+	<!-- first stop for keyboard and screen-reader users: hidden until focused (Tab), then jumps past the navbar -->
+	<a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+	<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+		<i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i>
+	</button>
+
+	<dialog id="search-dialog" class="search-dialog" aria-label="Search the site">
+	<button type="button" class="search-dialog-close" aria-label="Close search" title="Close (Esc)">
+		<!-- the same thin orange X as the navbar's menu button when the menu is open -->
+		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
+	</button>
+	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
+	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=5922793619">
+		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
+		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
+			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+		<p class="search-dialog-hint" aria-live="polite">News, papers, people, software and more</p>
+		<a class="search-dialog-more" href="/search/" hidden>See all results →</a>
+		<ul class="search-dialog-results"></ul>
+	</form>
+</dialog>
+
+
+	<div id="header">
+		<nav class="navbar navbar-expand-md navbar-light bg-navbar">
+			<div class="container">
+
+				<!--<div class="navbar-header"> -->
+
+				<a class="navbar-brand" href="/">
+					<img class="logo logo-night navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+					<img class="logo logo-day navbar-brand align-top ms-0 me-1" src="/images/logo-plex-black.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+				</a>
+				<button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<!-- </div> -->
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<hr class="navbar-rule">
+					<ul class="navbar-nav nav-pills ms-auto">
+						<!-- <ul class="nav navbar-nav navbar-right"> -->
+						<!-- what the lab does, its output, its people, then news; Join for prospective members (Sponsors is in the footer) -->
+						
+						<li class="nav-link active">
+							
+							<a href="/research/">Research</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/papers/">Papers</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/software/">Codes</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/team/">Team</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/news/">News</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/misc/join-our-team/">Join</a>
+						</li>
+<!-- 						
+						
+						<li class="nav-link">
+							
+							<a href="/videos/" aria-label="Videos" title="Videos"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i></a>
+						</li> 
+-->
+						
+						<li class="nav-link">
+							
+							<a href="/search/" data-search-dialog aria-label="Search the site" title="Search the site"><i
+									class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i></a>
+						</li>
+						<li class="nav-link">
+							<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to night mode"
+								title="Switch to night mode">
+								<i class="fa-regular fa-moon fa-lg theme-icon-moon" aria-hidden="true"></i>
+								<!-- drawn as an SVG: Font Awesome's sun icon is a spiky burst that looks like a cog -->
+								<svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="12" r="5" />
+									<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+								</svg>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</div>
+
+	<main id="main" tabindex="-1" class="container main">
+
+		<div class="blog-post">
+	<div class="row">
+		<div class="col-md-12">
+			<h1 class="page-title page-title-meta">Method development</h1>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			
+			<p class="news-author"><span class="reading-time">3 min read</span>
+ &middot; <a class="references-jump" href="#references">References ↓</a></p>
+		
+		</div>
+	</div>
+	<!-- <div class="col-md-1"></div> -->
+
+	<div class="bigspacer"></div>
+
+	<div class="row">
+		<!-- <div class="col-md-1"></div> -->
+		<div class="col-sm-12 col-12">
+			
+			
+			
+			
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/research/method-development_splash-360w.webp 360w, /images/research/method-development_splash.webp 580w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/research/method-development_splash.jpg" class="offset offset-research" width="580" height="326" alt="">
+</picture>
+
+
+			
+			
+			<div class="post research-text">
+				<p>Our predictions about materials are only as reliable as the methods behind them. First-principles calculations, chiefly density functional theory, rest on approximations that fail for some materials, and they can follow only a few hundred atoms for tens of picoseconds, while many properties of real materials, such as ion transport, phase behavior and degradation, emerge over far larger systems and longer times. Alongside our work on specific materials, we therefore develop and test methods that make first-principles simulations more accurate, build realistic models of surfaces and interfaces, and bridge length and time scales by combining first-principles data with cluster expansions, Monte Carlo and kinetic Monte Carlo simulations, and machine-learned interatomic potentials. We test them against experiments, often together with our collaborators, and, where we can, release them as open-source codes, such as <a href="/software/#kmcpy">kMCpy</a> and <a href="/software/#salami">SALAMI</a>, listed on our <a href="/software/">Codes</a> page.</p>
+
+<!-- Links to the page's four methods and its references, as on Rechargeable batteries -->
+<nav class="page-jump" aria-label="On this page">
+ <span class="page-jump-label">On this page:</span>
+ <ul>
+  <li><a href="#density-functionals">More accurate density functionals</a></li>
+  <li><a href="#surface-models">Realistic surface models</a></li>
+  <li><a href="#ion-transport">Ion transport over long times</a></li>
+  <li><a href="#machine-learning">Larger systems with machine learning</a></li>
+ </ul>
+</nav>
+
+<figure class="text-figure text-figure-small">
+
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/research/method-development_oxidation-energy-errors.webp" />
+	
+	<img src="/images/research/method-development_oxidation-energy-errors.png" width="752" height="738" alt="Errors in computed oxidation energies of transition-metal oxides for a range of density functionals" loading="lazy" />
+</picture>
+
+
+<figcaption><b>Figure 1:</b> Errors in the oxidation energies of transition-metal oxides, in eV per O<sub>2</sub>, computed with a range of density functionals, from LSDA-PW92 and PBE to r<sup>2</sup>SCAN, r<sup>2</sup>SCAN+<i>U</i> and r<sup>2</sup>SCANY@r<sup>2</sup>SCANX combinations such as r<sup>2</sup>SCAN10@r<sup>2</sup>SCAN50.<sup><a href="/papers/gopidi-phys-rev-b-2026/">1</a></sup></figcaption>
+</figure>
+
+<p id="density-functionals"><strong>More accurate density functionals.</strong> Density functional theory struggles with transition-metal oxides, whose partly filled <em>d</em> shells make the self-interaction error of common functionals severe, which in turn degrades band gaps, magnetic moments and oxidation energies, all of which matter for battery cathodes. With r<sup>2</sup>SCANY@r<sup>2</sup>SCANX, we use one fraction of exact exchange to compute the electron density and another for the energy, correcting both sources of error at once. With only one or two parameters, it improves on r<sup>2</sup>SCAN for 20 strongly correlated oxides (see <strong>Figure 1</strong>) and outperforms the widely used r<sup>2</sup>SCAN+<em>U</em>.<sup><a href="/papers/gopidi-phys-rev-b-2026/">1</a></sup></p>
+
+<p id="surface-models"><strong>Realistic surface models.</strong> Cutting a crystal of a multinary compound along a conventional plane often slices through its strongly bonded polyhedra and gives unphysical surface energies. Our code SALAMI builds symmetric, charge-neutral and dipole-free slab models whose surface atoms keep their preferred coordination. For the solid electrolyte Li<sub>3</sub>PS<sub>4</sub> and the transparent conducting oxide ZnSb<sub>2</sub>O<sub>6</sub>, these models lower the surface energies markedly and shrink the predicted Wulff shape by about 20%.<sup><a href="/papers/xie-arxiv-2026/">2</a></sup></p>
+
+<figure class="text-figure text-figure-small text-figure-left">
+
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/research/method-development_nasicon-conductivity.webp" />
+	
+	<img src="/images/research/method-development_nasicon-conductivity.png" width="1000" height="742" alt="Computed and measured sodium-ion conductivity of the NASICON electrolyte Na1+xZr2SixP3-xO12 against its silicon content x, at 373, 473 and 573 K, highest near x = 2.4" loading="lazy" />
+</picture>
+
+
+<figcaption><b>Figure 2:</b> Na<sup>+</sup> conductivity of Na<sub>1+x</sub>Zr<sub>2</sub>Si<sub>x</sub>P<sub>3−x</sub>O<sub>12</sub> from kinetic Monte Carlo simulations at 373 (dark blue circles), 473 (orange squares) and 573 K (red triangles), with the confidence interval at 573 K in gray, compared with our measurements on pellets of over 70% and 90% densification (crosses: light blue, yellow and red at the same temperatures).<sup><a href="/papers/deng-nat-commun-2022/">4</a></sup></figcaption>
+</figure>
+
+<p id="ion-transport"><strong>Ion transport over long times.</strong> Kinetic Monte Carlo can follow ion migration for far longer than molecular dynamics, but building a model of the migration rates has been laborious. Our Python package kMCpy enumerates all possible migration events in a crystal, derives their rates at first-principles accuracy through cluster-expansion Hamiltonians, and solves the kinetics, for materials of any dimensionality.<sup><a href="/papers/deng-comput-mater-sci-2023/">3</a></sup> Applied to the NASICON solid electrolyte Na<sub>1+x</sub>Zr<sub>2</sub>Si<sub>x</sub>P<sub>3−x</sub>O<sub>12</sub>, more than 2,000 such simulations predict the fastest sodium transport at x ≈ 2.4, as our measurements confirm (<strong>Figure 2</strong>).<sup><a href="/papers/deng-nat-commun-2022/">4</a></sup></p>
+
+<p id="machine-learning"><strong>Larger systems with machine learning.</strong> Machine-learning interatomic potentials, trained on first-principles calculations, reproduce their accuracy at a small fraction of the cost and make simulations of thousands of atoms over nanoseconds routine. With colleagues across the field, we have reviewed what these potentials can and cannot yet do for battery research, and what the next generation will need.<sup><a href="/papers/phuthi-chem-mater-2026/">5</a></sup></p>
+
+<p id="references"><strong>Relevant references</strong></p>
+
+<ol class="research-refs">
+  <li><a class="off" href="/papers/gopidi-phys-rev-b-2026/">H. R. Gopidi, R. Zhang, Y. Wang, A. Patra, J. Sun, A. Ruzsinszky, J. P. Perdew, and <b>P. Canepa</b>; <i>Phys. Rev. B</i> 113, 165115 (2026).</a></li>
+  <li><a class="off" href="/papers/xie-arxiv-2026/">W. Xie, H. R. Gopidi, Z. Liu, R. Claes, A. G. Squires, K. T. Butler, D. O. Scanlon, and <b>P. Canepa</b>; <i>arXiv</i> (2026).</a></li>
+  <li><a class="off" href="/papers/deng-comput-mater-sci-2023/">Z. Deng, T. Mishra, W. Xie, D. Saeed, G. S. Gautam, and <b>P. Canepa</b>; <i>Comput. Mater. Sci.</i> 229, 112394 (2023).</a></li>
+  <li><a class="off" href="/papers/deng-nat-commun-2022/">Z. Deng, T. P. Mishra, E. Mahayoni, Q. Ma, A. J. K. Tieu, O. Guillon, J.-N. Chotard, V. Seznec, A. K. Cheetham, C. Masquelier, G. S. Gautam, and <b>P. Canepa</b>; <i>Nat. Commun.</i> 13, 4470 (2022).</a></li>
+  <li><a class="off" href="/papers/phuthi-chem-mater-2026/">M. K. Phuthi, G. Wei, B. Li, S. Majumdar, V. S. C. Kolluru, N. Kumar, S. Blau, <b>P. Canepa</b>, M. K. Y. Chan, R. Gómez-Bombarelli, K. Persson, G. Ceder, and S. P. Ong; <i>Chem. Mater.</i> 38, 9623–9640 (2026).</a></li>
+</ol>
+
+
+			</div>
+			
+			
+			
+			
+			<p class="research-all-papers"><a href="/papers/?topic=method-development">All our papers on method development (22) →</a></p>
+			
+			
+		</div>
+		<!--  <div class="col-md-1"></div> -->
+	</div>
+
+	<div class="bigspacer"></div>
+	<div class="spacer"></div>
+
+</div>
+
+
+		<div class="row mt60">
+			<div class="col-md-12 col-12">
+				<div class="footer-bar">
+					<ul class="list-inline">
+						
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/about/">About</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/mission-and-values/">Mission and values</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/sponsors/">Sponsors</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/work-with-industry/">Work with industry</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/contact/">Contact us</a>
+						</li>
+						
+						
+						<!--
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.eng.nus.edu.sg/mse/">MSE</a>
+						</li>
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.nus.edu.sg">NUS</a>
+						</li>
+						-->
+						<!-- the lab's intranet, a Google Site that needs a sign-in (it was a padlock in the
+						     navbar, which read as a "private" or "secure" sign rather than a link) -->
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="https://intranet.caneparesearch.org/" target="_blank" rel="noopener noreferrer" title="The lab's intranet (sign-in required)">Intranet</a>
+						</li>
+						<!-- social links: one item, so the three icons always wrap together -->
+						<li class="footernav footernav-icons list-inline-item">
+							<a class="off" href="https://github.com/caneparesearch" target="_blank" rel="noopener noreferrer" aria-label="The lab on GitHub" title="The lab on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.youtube.com/channel/UCtl7hY0OlLKp05ch8Njj_GA" target="_blank" rel="noopener noreferrer" aria-label="The lab's talks on YouTube" title="The lab's talks on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.linkedin.com/in/pieremanuele/" target="_blank" rel="noopener noreferrer" aria-label="Piero Canepa on LinkedIn" title="Piero Canepa on LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+							<a class="off" href="https://x.com/Piero_Canepa" aria-label="Piero Canepa on X (formerly Twitter)" title="Piero Canepa on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<footer class="row footer">
+			<div class="col-lg-12 col-12">
+				<div class="colophon">
+					<p>&copy; 2018–2026 P. Canepa ·
+						Built with <a class="off" href="https://jekyllrb.com" rel="noopener">Jekyll</a>
+					</p>
+					<div class="colophon-meta">
+						<p><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
+					</div>
+					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal
+					     opportunity statements, as Purdue's own sites end their footers -->
+					<p class="purdue-line">School of Mechanical Engineering, Purdue University, 585 Purdue Mall, West Lafayette, IN 47907 · <a class="off" href="https://www.purdue.edu/accessibility/">Accessibility</a> · <a class="off" href="https://www.purdue.edu/purdue/ea_eou_statement.php">An equal access/equal opportunity university</a></p>
+				</div>
+			</div>
+		</footer>
+	</main>
+	<!-- Asks before Google Analytics is loaded; js/analytics.js shows it until the visitor accepts or
+     declines, and again from "Cookie settings" in the footer. Hidden without JavaScript, when
+     analytics cannot run either. -->
+<section id="cookie-banner" class="cookie-banner" aria-label="Cookie consent" hidden>
+	<div class="cookie-banner-inner">
+		<p class="cookie-banner-text">This website uses Google Analytics cookies to understand how visitors use it, only if you accept. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses this data</a></p>
+		<div class="cookie-banner-actions">
+			<button type="button" class="cookie-banner-button cookie-banner-decline" data-cookie-decline>Decline</button>
+			<button type="button" class="cookie-banner-button cookie-banner-accept" data-cookie-accept>Accept</button>
+		</div>
+	</div>
+</section>
+
+</body>
+
+</html>

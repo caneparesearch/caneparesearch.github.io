@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<!-- upgrade-insecure-requests is production-only: it would make a browser
+	     retry every link over HTTPS, which breaks `jekyll serve`'s plain-HTTP
+	     local server. -->
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<!-- "Papers · Canepa Research Lab": the page first, as tabs and search results cut long titles;
+	     the home page is just the lab's name -->
+	<title>Optical materials · Canepa Research Lab</title>
+	<!-- a page's own description, else a post's first paragraph, else the site's tagline. Papers
+	     open with an "Abstract" heading, so theirs is their "Brief summary" or else the abstract's text; videos have no text,
+	     so theirs says whose talk it is and where. -->
+	<meta name="description" content="How the Canepa Research Lab studies optical materials: crystals for second-harmonic generation and birefringence, light-emitting metal halides and nitride LEDs.">
+	<!-- the page's one address, so search engines count /papers/?q=…, http:// or www. as this page;
+	     not on the 404 page, which is served at whatever address was missing -->
+	<link rel="canonical" href="https://caneparesearch.org/research/non-linear-optics/">
+	<!-- The card shown when a page is shared on LinkedIn, X, Slack, WhatsApp…: its title,
+	     description and picture (a paper's graphical abstract, a news picture, a person's
+	     photo, a talk's YouTube frame), else the lab's card (images/social-card-purdue.png).
+	     Square pictures get the small card, the lab's card and news and talks the large one. -->
+	<meta property="og:site_name" content="Canepa Research Lab">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Optical materials">
+	<meta property="og:description" content="How the Canepa Research Lab studies optical materials: crystals for second-harmonic generation and birefringence, light-emitting metal halides and nitride LEDs.">
+	<meta property="og:url" content="https://caneparesearch.org/research/non-linear-optics/">
+	<meta property="og:image" content="https://caneparesearch.org/images/research/non-linear-optics_waves.jpg">
+	<meta property="og:image:alt" content="Optical materials">
+	<meta property="article:published_time" content="2019-09-25T00:00:00-05:00">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- iOS Safari would otherwise link number runs such as a paper's pages ("9897–9907") as phone
+	     numbers; a real phone number on the site needs an explicit tel: link -->
+	<meta name="format-detection" content="telephone=no">
+	<!-- Day / night theme: choose the theme before first paint (no flash), then wire up the navbar toggle.
+     Order of preference: the visitor's saved choice, then the OS setting. -->
+<script>
+	(function () {
+		var root = document.documentElement;
+		var KEY = 'theme';
+		var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+		function saved() {
+			try {
+				var value = localStorage.getItem(KEY);
+				return value === 'light' || value === 'dark' ? value : null;
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function system() {
+			return query && query.matches ? 'dark' : 'light';
+		}
+
+		function apply(theme) {
+			root.setAttribute('data-bs-theme', theme);
+			var button = document.getElementById('theme-toggle');
+			if (button) {
+				var label = theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode';
+				button.setAttribute('aria-label', label);
+				button.setAttribute('title', label);
+			}
+		}
+
+		apply(saved() || system());
+
+		document.addEventListener('DOMContentLoaded', function () {
+			apply(root.getAttribute('data-bs-theme'));
+			var button = document.getElementById('theme-toggle');
+			if (!button) return;
+			button.addEventListener('click', function () {
+				var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+				apply(next);
+				try {
+					localStorage.setItem(KEY, next);
+				} catch (e) { /* storage unavailable: the choice just lasts for this page */ }
+			});
+		});
+
+		if (query && query.addEventListener) {
+			query.addEventListener('change', function () {
+				if (!saved()) apply(system());
+			});
+		}
+	})();
+</script>
+
+	<!-- RSS feed -->
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: news" href="https://caneparesearch.org/feed.xml">
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: papers" href="https://caneparesearch.org/papers/feed.xml">
+	<!-- IBM Plex Sans, the text font, is self-hosted (css/_plex-sans.scss). Preloading the one file every page needs
+	     starts its download with the stylesheet's, instead of after the stylesheet has been parsed. -->
+	<link rel="preload" href="/css/fonts/ibm-plex-sans/normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- and the page titles' font (IBM Plex Serif medium), which every page's title needs -->
+	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
+	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
+	<link href="/css/style.css?v=7aeb3d6d4f" rel="stylesheet" media="screen">
+
+	<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="msapplication-config" content="/images/favicon/browserconfig.xml">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
+
+	<!-- Opens and closes the mobile menu (in place of Bootstrap's JavaScript bundle) -->
+<script src="/js/nav-toggle.js?v=8da5aef213" defer></script>
+
+<!-- Spam-protected email links -->
+<script src="/js/email-links.js?v=5f0ad451d1" defer></script>
+
+<!-- Floating "back to top" button, shown once the page is scrolled past a threshold -->
+<script src="/js/back-to-top.js?v=c9175fe844" defer></script>
+
+<!-- Search overlay opened by the navbar's magnifying glass, with the search page's matching -->
+<script src="/js/search-core.js?v=61d4d56abd" defer></script>
+<script src="/js/search-dialog.js?v=0ee86af17b" defer></script>
+
+<!-- The footer's "Loaded in … s", from the browser's own timing of the page -->
+
+	<!-- Google Analytics: see js/analytics.js (kept out of the page so the CSP header's inline-script hashes do not need updating) -->
+<script src="/js/analytics.js?v=b65216463d" defer></script>
+
+</head>
+
+<body>
+	<!-- first stop for keyboard and screen-reader users: hidden until focused (Tab), then jumps past the navbar -->
+	<a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+	<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+		<i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i>
+	</button>
+
+	<dialog id="search-dialog" class="search-dialog" aria-label="Search the site">
+	<button type="button" class="search-dialog-close" aria-label="Close search" title="Close (Esc)">
+		<!-- the same thin orange X as the navbar's menu button when the menu is open -->
+		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
+	</button>
+	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
+	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=5922793619">
+		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
+		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
+			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+		<p class="search-dialog-hint" aria-live="polite">News, papers, people, software and more</p>
+		<a class="search-dialog-more" href="/search/" hidden>See all results →</a>
+		<ul class="search-dialog-results"></ul>
+	</form>
+</dialog>
+
+
+	<div id="header">
+		<nav class="navbar navbar-expand-md navbar-light bg-navbar">
+			<div class="container">
+
+				<!--<div class="navbar-header"> -->
+
+				<a class="navbar-brand" href="/">
+					<img class="logo logo-night navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+					<img class="logo logo-day navbar-brand align-top ms-0 me-1" src="/images/logo-plex-black.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+				</a>
+				<button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<!-- </div> -->
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<hr class="navbar-rule">
+					<ul class="navbar-nav nav-pills ms-auto">
+						<!-- <ul class="nav navbar-nav navbar-right"> -->
+						<!-- what the lab does, its output, its people, then news; Join for prospective members (Sponsors is in the footer) -->
+						
+						<li class="nav-link active">
+							
+							<a href="/research/">Research</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/papers/">Papers</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/software/">Codes</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/team/">Team</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/news/">News</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/misc/join-our-team/">Join</a>
+						</li>
+<!-- 						
+						
+						<li class="nav-link">
+							
+							<a href="/videos/" aria-label="Videos" title="Videos"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i></a>
+						</li> 
+-->
+						
+						<li class="nav-link">
+							
+							<a href="/search/" data-search-dialog aria-label="Search the site" title="Search the site"><i
+									class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i></a>
+						</li>
+						<li class="nav-link">
+							<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to night mode"
+								title="Switch to night mode">
+								<i class="fa-regular fa-moon fa-lg theme-icon-moon" aria-hidden="true"></i>
+								<!-- drawn as an SVG: Font Awesome's sun icon is a spiky burst that looks like a cog -->
+								<svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="12" r="5" />
+									<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+								</svg>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</div>
+
+	<main id="main" tabindex="-1" class="container main">
+
+		<div class="blog-post">
+	<div class="row">
+		<div class="col-md-12">
+			<h1 class="page-title page-title-meta">Optical materials</h1>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			
+			<p class="news-author"><span class="reading-time">4 min read</span>
+ &middot; <a class="references-jump" href="#references">References ↓</a></p>
+		
+		</div>
+	</div>
+	<!-- <div class="col-md-1"></div> -->
+
+	<div class="bigspacer"></div>
+
+	<div class="row">
+		<!-- <div class="col-md-1"></div> -->
+		<div class="col-sm-12 col-12">
+			
+			
+			
+			
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/research/non-linear-optics_waves.webp">
+	
+	<img src="/images/research/non-linear-optics_waves.jpg" class="offset offset-research" width="256" height="190" alt="">
+</picture>
+
+
+			
+			
+			<div class="post research-text">
+				<p>Light carries most of the world’s data, through optical fibers and lasers, and lights our screens and rooms. Behind these technologies are crystals that change light: non-linear optical (NLO) crystals such as LiNbO<sub>3</sub> and LiTaO<sub>3</sub> double its frequency and modulate it in telecommunication networks, birefringent crystals control its polarization, and semiconductors such as InGaN and the metal halides emit it. Our calculations, starting from the electronic structure of these materials, explain why one crystal interacts with light more strongly than another, and guide our experimental collaborators towards new ones, made of cheaper, more abundant and less toxic elements.</p>
+
+<!-- Links to the page's four topics, as on Porous framework materials -->
+<nav class="page-jump" aria-label="On this page">
+ <span class="page-jump-label">On this page:</span>
+ <ul>
+  <li><a href="#shg">Second-harmonic generation</a></li>
+  <li><a href="#birefringence">Birefringence</a></li>
+  <li><a href="#halides">Light-emitting metal halides</a></li>
+  <li><a href="#nitrides">Nitride light-emitting diodes</a></li>
+ </ul>
+</nav>
+
+<figure class="text-figure text-figure-small text-figure-left">
+
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/research/non-linear-optics_birefringence.webp" />
+	
+	<img src="/images/research/non-linear-optics_birefringence.png" width="585" height="458" alt="Computed birefringence and 2V angle of metal-free perovskites" loading="lazy" />
+</picture>
+
+
+<figcaption><b>Figure 1:</b> Computed birefringence &Delta;n and 2V angle of metal-free perovskites.<sup><a href="/papers/kasel-chem-sci-2019/">4</a></sup></figcaption>
+</figure>
+
+<p id="shg"><strong>Second-harmonic generation.</strong> A crystal that generates the second harmonic combines two photons of light into one of twice the frequency, as first observed in quartz in 1961.<sup><a href="https://doi.org/10.1103/PhysRevLett.7.118">1</a></sup> Only crystals without a center of symmetry can do so,<sup><a href="https://doi.org/10.1021/cm980140w">2</a></sup> and a useful one must also be transparent at the wavelengths involved, which is especially hard in the deep ultraviolet.<sup><a href="https://doi.org/10.1038/s41467-018-05411-1">3</a></sup> Our first-principles calculations found NLO activity in metal-free perovskites ABX<sub>3</sub>, in which an organic cation A and NH<sub>4</sub><sup>+</sup> replace the metals, and showed that the dipole moment of the organic cation tunes the response: adding a polar cyanide group to it raises the second-harmonic generation markedly, making these materials candidates for the deep ultraviolet.<sup><a href="/papers/kasel-chem-sci-2019/">4</a></sup> With experimental colleagues, we have explained the strong response of hybrid germanium bromide perovskites, five times that of the standard potassium dihydrogen phosphate (KDP) in CH<sub>3</sub>NH<sub>3</sub>GeBr<sub>3</sub>, by the displacement of Ge<sup>2+</sup> along the [111] direction and the interaction of its lone pair of electrons with the polar organic cations,<sup><a href="/papers/liu-angew-chem-int-ed-2022/">5</a></sup> and our calculated responses of two-dimensional Dion–Jacobson germanium iodide perovskites agree with those measured, up to 0.53 times that of AgGaS<sub>2</sub>.<sup><a href="/papers/chen-chem-mater-2023a/">6</a></sup></p>
+
+<p id="birefringence"><strong>Birefringence.</strong> A birefringent crystal slows light polarized along one direction more than along another, which is how waveplates and polarizers work. We compute the birefringence Δn of candidate crystals and the angle 2V between their optic axes (<strong>Figure 1</strong>).<sup><a href="/papers/kasel-chem-sci-2019/">4</a></sup> Van der Waals crystals of ferrocene combine high birefringence (Δn = 0.149 at 636 nm) with little absorption, and grow directly into ultrathin true zero-order waveplates that need no cutting or polishing; our calculations suggest that they work from 550 nm to 20 µm.<sup><a href="/papers/li-adv-mater-2023/">7</a></sup></p>
+
+<figure class="text-figure">
+
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/research/non-linear-optics_sbcl5-emission.webp" />
+	
+	<img src="/images/research/non-linear-optics_sbcl5-emission.png" width="972" height="431" alt="Photoluminescence spectra of (Pr3BzN)2SbCl5 from 80 to 460 K, as curves and as an intensity map" loading="lazy" />
+</picture>
+
+
+<figcaption><b>Figure 2:</b> Photoluminescence of the antimony(III) chloride (Pr<sub>3</sub>BzN)<sub>2</sub>SbCl<sub>5</sub>, with square-pyramidal [SbCl<sub>5</sub>] units, excited at 405 nm, from 80 to 460 K: spectra (left) and intensity map, from blue (dimmest) to red (brightest).<sup><a href="/papers/sun-angew-chem-int-ed-2023/">9</a></sup></figcaption>
+</figure>
+
+<p id="halides"><strong>Light-emitting metal halides.</strong> Metal halides of bismuth and antimony are lead-free relatives of the halide perovskites used in solar cells and light-emitting devices. We have calculated the stability and band gaps of the bismuth trihalides BiX<sub>3</sub> in known and hypothetical structures, and the role of the lone pair of electrons on Bi(III).<sup><a href="/papers/deng-inorg-chem-2020/">8</a></sup> In hybrid antimony(III) chlorides, the geometry of the antimony sites decides how brightly they shine: square-pyramidal [SbCl<sub>5</sub>] units emit light with a quantum yield near one, whereas [Sb<sub>2</sub>Cl<sub>8</sub>] dimers barely emit at all (<strong>Figure 2</strong>).<sup><a href="/papers/sun-angew-chem-int-ed-2023/">9</a></sup> In layered bimetallic halides that alternate antimony chloride pyramids with two-dimensional layers, our calculations follow the measured band gaps, and compression tunes the electronic structure, raising the light emission of one compound eleven-fold at 19 GPa.<sup><a href="/papers/liu-angew-chem-int-ed-2023/">10</a></sup></p>
+
+<figure class="text-figure">
+
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/research/non-linear-optics_ingan-apt.webp" />
+	
+	<img src="/images/research/non-linear-optics_ingan-apt.png" width="842" height="436" alt="Atom probe tomography reconstruction of a GaN-on-silicon heterostructure, with aluminium in cyan and indium in red, showing a stack of indium-rich quantum wells and a V-pit" loading="lazy" />
+</picture>
+
+
+<figcaption><b>Figure 3:</b> Atom probe tomography of a red-emitting InGaN-on-silicon heterostructure: aluminium in cyan and indium in red, with the indium-rich quantum wells stacked on the right and a V-pit marked.<sup><a href="/papers/chung-adv-sci-2026/">12</a></sup></figcaption>
+</figure>
+
+<p id="nitrides"><strong>Nitride light-emitting diodes.</strong> Blue and green LEDs are built from In<sub>x</sub>Ga<sub>1−x</sub>N quantum wells, which lose efficiency as their indium content rises. Combining electron energy-loss spectroscopy at sub-nanometer resolution with multiscale models, we have shown that a random alloy describes wells with about 18% indium, but not those with 24% or more, where composition fluctuates far more and localizes the charge carriers.<sup><a href="/papers/mishra-phys-rev-mater-2021/">11</a></sup> In GaN-on-silicon heterostructures, these fluctuations become nanoscale optical inhomogeneities within single wells (Figure 3), and our calculations of the alloys’ mixing energies show that relaxing the epitaxial strain stabilizes particular compositions, so that both strain and composition must be controlled for homogeneous, long-wavelength light emission.<sup><a href="/papers/chung-adv-sci-2026/">12</a></sup></p>
+
+<p id="references"><strong>Relevant references</strong></p>
+
+<ol class="research-refs">
+  <li><a class="off" href="https://doi.org/10.1103/PhysRevLett.7.118">P. A. Franken, A. E. Hill, C. W. Peters, and G. Weinreich; <i>Phys. Rev. Lett.</i> 7, 118–119 (1961).</a></li>
+  <li><a class="off" href="https://doi.org/10.1021/cm980140w">P. S. Halasyamani and K. R. Poeppelmeier; <i>Chem. Mater.</i> 10, 2753–2769 (1998).</a></li>
+  <li><a class="off" href="https://doi.org/10.1038/s41467-018-05411-1">P. S. Halasyamani and J. M. Rondinelli; <i>Nat. Commun.</i> 9, 2972 (2018).</a></li>
+  <li><a class="off" href="/papers/kasel-chem-sci-2019/">T. W. Kasel, Z. Deng, A. M. Mroz, C. H. Hendon, K. T. Butler, and <b>P. Canepa</b>; <i>Chem. Sci.</i> 10, 8187–8194 (2019).</a></li>
+  <li><a class="off" href="/papers/liu-angew-chem-int-ed-2022/">Y. Liu, Y.-P. Gong, S. Geng, M.-L. Feng, D. Manidaki, Z. Deng, C. C. Stoumpos, <b>P. Canepa</b>, Z. Xiao, W.-X. Zhang, and L. Mao; <i>Angew. Chem.</i> 61, e202208875 (2022).</a></li>
+  <li><a class="off" href="/papers/chen-chem-mater-2023a/">C. Chen, Z. Zhao, Y. Gong, Y. Liu, Z. Chen, L. Zhang, J. Chen, Z. Deng, H. Lu, M. Luo, <b>P. Canepa</b>, and L. Mao; <i>Chem. Mater.</i> 35, 3265 (2023).</a></li>
+  <li><a class="off" href="/papers/li-adv-mater-2023/">Z. Li, X. Ma, F. Wei, D. Wang, Z. Deng, M. Jiang, A. M. Siddiquee, K. Qi, D. Zhu, M. Zhao, M. Shen, <b>P. Canepa</b>, S. Kou, J. Lin, and Q. Wang; <i>Adv. Mater.</i> 35, 2302468 (2023).</a></li>
+  <li><a class="off" href="/papers/deng-inorg-chem-2020/">Z. Deng, F. Wei, Y. Wu, R. Seshadri, A. K. Cheetham, and <b>P. Canepa</b>; <i>Inorg. Chem.</i> 59, 3377–3386 (2020).</a></li>
+  <li><a class="off" href="/papers/sun-angew-chem-int-ed-2023/">C. Sun, Z. Deng, Z. Li, Z. Chen, X. Zhang, J. Chen, H. Lu, <b>P. Canepa</b>, R. Chen, and L. Mao; <i>Angew. Chem.</i> 62, e202216720 (2023).</a></li>
+  <li><a class="off" href="/papers/liu-angew-chem-int-ed-2023/">Y. Liu, J. Liang, Z. Deng, S. Guo, X. Ji, C. Chen, <b>P. Canepa</b>, X. Lü, and L. Mao; <i>Angew. Chem.</i> 62, e2023149 (2023).</a></li>
+  <li><a class="off" href="/papers/mishra-phys-rev-mater-2021/">T. P. Mishra, G. J. Syaranamual, Z. Deng, J. Y. Chung, L. Zhang, S. A. Goodman, L. Jones, M. Bosman, S. Gradečak, S. J. Pennycook, and <b>P. Canepa</b>; <i>Phys. Rev. Mater.</i> 5, 024605 (2021).</a></li>
+  <li><a class="off" href="/papers/chung-adv-sci-2026/">J.-Y. Chung, T. P. Mishra, Z. Mahfoud, T. E. Gage, J. Wen, K. P. Rice, I. Martin, L. Zhang, G. J. Syaranamual, S. P. Pennycook, S. Gradečak, <b>P. Canepa</b>, and M. Bosman; <i>Adv. Sci.</i> e76414 (2026).</a></li>
+</ol>
+
+
+			</div>
+			
+			
+			
+			
+			<p class="research-all-papers"><a href="/papers/?topic=optical-materials">All our papers on optical materials (9) →</a></p>
+			
+			
+		</div>
+		<!--  <div class="col-md-1"></div> -->
+	</div>
+
+	<div class="bigspacer"></div>
+	<div class="spacer"></div>
+
+</div>
+
+
+		<div class="row mt60">
+			<div class="col-md-12 col-12">
+				<div class="footer-bar">
+					<ul class="list-inline">
+						
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/about/">About</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/mission-and-values/">Mission and values</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/sponsors/">Sponsors</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/work-with-industry/">Work with industry</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/contact/">Contact us</a>
+						</li>
+						
+						
+						<!--
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.eng.nus.edu.sg/mse/">MSE</a>
+						</li>
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.nus.edu.sg">NUS</a>
+						</li>
+						-->
+						<!-- the lab's intranet, a Google Site that needs a sign-in (it was a padlock in the
+						     navbar, which read as a "private" or "secure" sign rather than a link) -->
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="https://intranet.caneparesearch.org/" target="_blank" rel="noopener noreferrer" title="The lab's intranet (sign-in required)">Intranet</a>
+						</li>
+						<!-- social links: one item, so the three icons always wrap together -->
+						<li class="footernav footernav-icons list-inline-item">
+							<a class="off" href="https://github.com/caneparesearch" target="_blank" rel="noopener noreferrer" aria-label="The lab on GitHub" title="The lab on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.youtube.com/channel/UCtl7hY0OlLKp05ch8Njj_GA" target="_blank" rel="noopener noreferrer" aria-label="The lab's talks on YouTube" title="The lab's talks on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.linkedin.com/in/pieremanuele/" target="_blank" rel="noopener noreferrer" aria-label="Piero Canepa on LinkedIn" title="Piero Canepa on LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+							<a class="off" href="https://x.com/Piero_Canepa" aria-label="Piero Canepa on X (formerly Twitter)" title="Piero Canepa on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<footer class="row footer">
+			<div class="col-lg-12 col-12">
+				<div class="colophon">
+					<p>&copy; 2018–2026 P. Canepa ·
+						Built with <a class="off" href="https://jekyllrb.com" rel="noopener">Jekyll</a>
+					</p>
+					<div class="colophon-meta">
+						<p><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
+					</div>
+					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal
+					     opportunity statements, as Purdue's own sites end their footers -->
+					<p class="purdue-line">School of Mechanical Engineering, Purdue University, 585 Purdue Mall, West Lafayette, IN 47907 · <a class="off" href="https://www.purdue.edu/accessibility/">Accessibility</a> · <a class="off" href="https://www.purdue.edu/purdue/ea_eou_statement.php">An equal access/equal opportunity university</a></p>
+				</div>
+			</div>
+		</footer>
+	</main>
+	<!-- Asks before Google Analytics is loaded; js/analytics.js shows it until the visitor accepts or
+     declines, and again from "Cookie settings" in the footer. Hidden without JavaScript, when
+     analytics cannot run either. -->
+<section id="cookie-banner" class="cookie-banner" aria-label="Cookie consent" hidden>
+	<div class="cookie-banner-inner">
+		<p class="cookie-banner-text">This website uses Google Analytics cookies to understand how visitors use it, only if you accept. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses this data</a></p>
+		<div class="cookie-banner-actions">
+			<button type="button" class="cookie-banner-button cookie-banner-decline" data-cookie-decline>Decline</button>
+			<button type="button" class="cookie-banner-button cookie-banner-accept" data-cookie-accept>Accept</button>
+		</div>
+	</div>
+</section>
+
+</body>
+
+</html>

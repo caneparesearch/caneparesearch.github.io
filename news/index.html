@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<!-- upgrade-insecure-requests is production-only: it would make a browser
+	     retry every link over HTTPS, which breaks `jekyll serve`'s plain-HTTP
+	     local server. -->
+	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<!-- "Papers · Canepa Research Lab": the page first, as tabs and search results cut long titles;
+	     the home page is just the lab's name -->
+	<title>News · Canepa Research Lab</title>
+	<!-- a page's own description, else a post's first paragraph, else the site's tagline. Papers
+	     open with an "Abstract" heading, so theirs is their "Brief summary" or else the abstract's text; videos have no text,
+	     so theirs says whose talk it is and where. -->
+	<meta name="description" content="News from the Canepa Research Lab: new papers, awards, talks and people joining the group.">
+	<!-- the page's one address, so search engines count /papers/?q=…, http:// or www. as this page;
+	     not on the 404 page, which is served at whatever address was missing -->
+	<link rel="canonical" href="https://caneparesearch.org/news/">
+	<!-- The card shown when a page is shared on LinkedIn, X, Slack, WhatsApp…: its title,
+	     description and picture (a paper's graphical abstract, a news picture, a person's
+	     photo, a talk's YouTube frame), else the lab's card (images/social-card-purdue.png).
+	     Square pictures get the small card, the lab's card and news and talks the large one. -->
+	<meta property="og:site_name" content="Canepa Research Lab">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="News">
+	<meta property="og:description" content="News from the Canepa Research Lab: new papers, awards, talks and people joining the group.">
+	<meta property="og:url" content="https://caneparesearch.org/news/">
+	<meta property="og:image" content="https://caneparesearch.org/images/social-card-purdue.png">
+	<meta property="og:image:alt" content="Canepa Research Lab">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- iOS Safari would otherwise link number runs such as a paper's pages ("9897–9907") as phone
+	     numbers; a real phone number on the site needs an explicit tel: link -->
+	<meta name="format-detection" content="telephone=no">
+	<!-- Day / night theme: choose the theme before first paint (no flash), then wire up the navbar toggle.
+     Order of preference: the visitor's saved choice, then the OS setting. -->
+<script>
+	(function () {
+		var root = document.documentElement;
+		var KEY = 'theme';
+		var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+		function saved() {
+			try {
+				var value = localStorage.getItem(KEY);
+				return value === 'light' || value === 'dark' ? value : null;
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function system() {
+			return query && query.matches ? 'dark' : 'light';
+		}
+
+		function apply(theme) {
+			root.setAttribute('data-bs-theme', theme);
+			var button = document.getElementById('theme-toggle');
+			if (button) {
+				var label = theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode';
+				button.setAttribute('aria-label', label);
+				button.setAttribute('title', label);
+			}
+		}
+
+		apply(saved() || system());
+
+		document.addEventListener('DOMContentLoaded', function () {
+			apply(root.getAttribute('data-bs-theme'));
+			var button = document.getElementById('theme-toggle');
+			if (!button) return;
+			button.addEventListener('click', function () {
+				var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+				apply(next);
+				try {
+					localStorage.setItem(KEY, next);
+				} catch (e) { /* storage unavailable: the choice just lasts for this page */ }
+			});
+		});
+
+		if (query && query.addEventListener) {
+			query.addEventListener('change', function () {
+				if (!saved()) apply(system());
+			});
+		}
+	})();
+</script>
+
+	<!-- RSS feed -->
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: news" href="https://caneparesearch.org/feed.xml">
+	<link rel="alternate" type="application/rss+xml" title="Canepa Research Lab: papers" href="https://caneparesearch.org/papers/feed.xml">
+	<!-- IBM Plex Sans, the text font, is self-hosted (css/_plex-sans.scss). Preloading the one file every page needs
+	     starts its download with the stylesheet's, instead of after the stylesheet has been parsed. -->
+	<link rel="preload" href="/css/fonts/ibm-plex-sans/normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- and the page titles' font (IBM Plex Serif medium), which every page's title needs -->
+	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
+	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
+	<link href="/css/style.css?v=7aeb3d6d4f" rel="stylesheet" media="screen">
+
+	<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="msapplication-config" content="/images/favicon/browserconfig.xml">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)">
+
+	<!-- Opens and closes the mobile menu (in place of Bootstrap's JavaScript bundle) -->
+<script src="/js/nav-toggle.js?v=8da5aef213" defer></script>
+
+<!-- Spam-protected email links -->
+<script src="/js/email-links.js?v=5f0ad451d1" defer></script>
+
+<!-- Floating "back to top" button, shown once the page is scrolled past a threshold -->
+<script src="/js/back-to-top.js?v=c9175fe844" defer></script>
+
+<!-- Search overlay opened by the navbar's magnifying glass, with the search page's matching -->
+<script src="/js/search-core.js?v=61d4d56abd" defer></script>
+<script src="/js/search-dialog.js?v=0ee86af17b" defer></script>
+
+<!-- The footer's "Loaded in … s", from the browser's own timing of the page -->
+
+	<!-- Google Analytics: see js/analytics.js (kept out of the page so the CSP header's inline-script hashes do not need updating) -->
+<script src="/js/analytics.js?v=b65216463d" defer></script>
+
+</head>
+
+<body>
+	<!-- first stop for keyboard and screen-reader users: hidden until focused (Tab), then jumps past the navbar -->
+	<a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+	<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+		<i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i>
+	</button>
+
+	<dialog id="search-dialog" class="search-dialog" aria-label="Search the site">
+	<button type="button" class="search-dialog-close" aria-label="Close search" title="Close (Esc)">
+		<!-- the same thin orange X as the navbar's menu button when the menu is open -->
+		<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 6l20 20M26 6L6 26" /></svg>
+	</button>
+	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
+	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=5922793619">
+		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
+		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
+			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+		<p class="search-dialog-hint" aria-live="polite">News, papers, people, software and more</p>
+		<a class="search-dialog-more" href="/search/" hidden>See all results →</a>
+		<ul class="search-dialog-results"></ul>
+	</form>
+</dialog>
+
+
+	<div id="header">
+		<nav class="navbar navbar-expand-md navbar-light bg-navbar">
+			<div class="container">
+
+				<!--<div class="navbar-header"> -->
+
+				<a class="navbar-brand" href="/">
+					<img class="logo logo-night navbar-brand align-top ms-0 me-1" src="/images/logo-plex-purdue.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+					<img class="logo logo-day navbar-brand align-top ms-0 me-1" src="/images/logo-plex-black.svg"
+						width="110" height="65" alt="Canepa Research Lab">
+				</a>
+				<button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<!-- </div> -->
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<hr class="navbar-rule">
+					<ul class="navbar-nav nav-pills ms-auto">
+						<!-- <ul class="nav navbar-nav navbar-right"> -->
+						<!-- what the lab does, its output, its people, then news; Join for prospective members (Sponsors is in the footer) -->
+						
+						<li class="nav-link">
+							
+							<a href="/research/">Research</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/papers/">Papers</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/software/">Codes</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/team/">Team</a>
+						</li>
+						
+						<li class="nav-link active">
+							
+							<a href="/news/">News</a>
+						</li>
+						
+						<li class="nav-link">
+							
+							<a href="/misc/join-our-team/">Join</a>
+						</li>
+<!-- 						
+						
+						<li class="nav-link">
+							
+							<a href="/videos/" aria-label="Videos" title="Videos"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i></a>
+						</li> 
+-->
+						
+						<li class="nav-link">
+							
+							<a href="/search/" data-search-dialog aria-label="Search the site" title="Search the site"><i
+									class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i></a>
+						</li>
+						<li class="nav-link">
+							<button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to night mode"
+								title="Switch to night mode">
+								<i class="fa-regular fa-moon fa-lg theme-icon-moon" aria-hidden="true"></i>
+								<!-- drawn as an SVG: Font Awesome's sun icon is a spiky burst that looks like a cog -->
+								<svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<circle cx="12" cy="12" r="5" />
+									<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+								</svg>
+							</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</div>
+
+	<main id="main" tabindex="-1" class="container main">
+
+		<div class="row view-header">
+    <div class="col-sm-6 col-12">
+        <h1 class="page-title">News</h1>
+    </div>
+    <div class="col-sm-6 col-12">
+        <div class="centered-pills float-sm-end">
+            <ul class="centered-pills">
+                <li class="active">
+                    <a class="off" href="/news/">Timeline
+                    </a>
+                </li>
+                <li class="">
+                    <a class="off" href="/news/archive/">Index
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="smallhead">
+			<p>News from the group: new <a href="/papers/">papers</a>, awards and grants, talks, and <a href="/team/">people</a> joining us. The Index view lists every post at a glance. To follow us in a feed reader, subscribe to our <a href="/feed.xml"><i class="fa-solid fa-rss" aria-hidden="true"></i> news feed</a>.</p>
+		</div>
+	</div>
+</div>
+
+<div class="post-list">
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/damien-lee-mrs-fall-meeting/">Our alumnus Damien Lee presents his PhD work at the 2026 MRS Fall Meeting</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · Dec. 1, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>We are proud to see <a href="/team/damien-lee/">Damien Lee</a>, an alumnus of our group, present part of his PhD work at the <a href="https://www.mrs.org/meetings-events/annual-meetings/2026-mrs-fall-meeting">2026 MRS Fall Meeting</a> in Boston.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/damien-lee-mrs-fall-meeting/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2026-12-01-damien-lee-mrs-boston-640w.webp 640w, /images/news/2026-12-01-damien-lee-mrs-boston.webp 1600w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2026-12-01-damien-lee-mrs-boston.jpg" class="offset offset-left news-thumb" width="1600" height="1067" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/canepa-mrs-fall-talk/">Piero Canepa gives an invited talk on positive electrode materials at the 2026 MRS Fall Meeting</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · Dec. 1, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On December 1<sup>st</sup>, 2026, <a href="/team/piero-canepa/">Piero Canepa</a> gave the invited talk “Mechanistic Insights into Positive Electrode Materials via First-Principles and Machine-Learning Simulations” at the <a href="https://eppro01.ativ.me/appinfo.php?page=Session&amp;project=MRSFALLLITE26&amp;id=4573554&amp;server=eppro01.ativ.me">2026 MRS Fall Meeting</a> in Boston, in the symposium EN03, Materials for Sodium-Ion Storage. The work is with <a href="/team/yunyeong-choi/">Yunyeong Choi</a> (<span lang="ko">최윤영</span>), and is part of our <a href="/research/batteries/">research on batteries</a>.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/canepa-mrs-fall-talk/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2026-12-01-canepa-mrs-fall-talk-640w.webp 640w, /images/news/2026-12-01-canepa-mrs-fall-talk.webp 1330w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2026-12-01-canepa-mrs-fall-talk.jpg" class="offset offset-left news-thumb" width="1330" height="665" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/khoa-le-joins/">Khoa Le joins the group as a PhD student</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · Nov. 13, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>We welcome <a href="/team/khoa-le/">Khoa Le</a> (<span lang="vi">Lê Anh Khoa</span>) to the group! Khoa is a PhD student in <a href="https://engineering.purdue.edu/ME">Mechanical Engineering</a> at <a href="https://www.purdue.edu">Purdue University</a>, and joins us to explore functional and energy materials with computational methods and simulations. Khoa holds the <a href="https://engineering.purdue.edu/Engr/Academics/Graduate/fellowship-list">John H. Smith Fellowship</a> at Purdue for the 2026–2027 academic year: congratulations!</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/khoa-le-joins/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2026-11-13-khoa-le-joins.webp">
+	
+	<img src="/images/news/2026-11-13-khoa-le-joins.jpg" class="offset offset-left news-thumb" width="400" height="400" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/purdue-me-welcome/">Purdue Mechanical Engineering welcomes Piero Canepa as Associate Professor with tenure</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=lab">Lab news</a> · Nov. 6, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>The <a href="https://engineering.purdue.edu/ME">School of Mechanical Engineering</a> at <a href="https://www.purdue.edu">Purdue University</a> welcomes its new faculty members in a <a href="https://engineering.purdue.edu/ME/News/2026/welcome-our-new-faculty-members">news story</a>, among them <a href="/team/piero-canepa/">Piero Canepa</a>, who joined Purdue in November 2026 as Associate Professor of Mechanical Engineering with tenure.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/purdue-me-welcome/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2026-11-06-purdue-me-new-faculty.webp">
+	
+	<img src="/images/news/2026-11-06-purdue-me-new-faculty.jpg" class="offset offset-left news-thumb" width="1260" height="710" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/first-day-at-purdue/">Our first day at Purdue University</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=lab">Lab news</a> · Nov. 2, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>Today, November 2<sup>nd</sup>, 2026, is our first day at <a href="https://www.purdue.edu">Purdue University</a>, where the Canepa Research Lab is now part of the <a href="https://engineering.purdue.edu/ME">School of Mechanical Engineering</a>, as <a href="/news/moving-to-purdue/">announced in September</a>.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/first-day-at-purdue/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2026-11-02-first-day-at-purdue-voss-sun-800w.webp 800w, /images/news/2026-11-02-first-day-at-purdue-voss-sun-1200w.webp 1200w, /images/news/2026-11-02-first-day-at-purdue-voss-sun.webp 1600w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2026-11-02-first-day-at-purdue-voss-sun.jpg" class="offset offset-left news-thumb" width="1600" height="900" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/ecs-calgary/">Two invited talks and a contributed talk at the 250th ECS Meeting in Calgary</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · Oct. 28, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>The group was at the <a href="https://www.electrochem.org/250">250<sup>th</sup> ECS Meeting</a> of the Electrochemical Society, held on October 25–29, 2026, at the BMO Centre in Calgary, Canada.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/ecs-calgary/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2026-10-28-ecs-calgary-640w.webp 640w, /images/news/2026-10-28-ecs-calgary.webp 1600w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2026-10-28-ecs-calgary.jpg" class="offset offset-left news-thumb" width="1600" height="1200" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/farewell-from-houston/">Farewell from the Texas Center for Superconductivity</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=lab">Lab news</a> · Oct. 22, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On October 22<sup>nd</sup>, 2026, colleagues at the <a href="https://tcsuh.com/">Texas Center for Superconductivity</a> (TcSUH) at the <a href="https://uh.edu">University of Houston</a> gathered to bid farewell to Prof. Piero Canepa and <a href="https://www.engineering.columbia.edu/faculty-staff/directory/yan-yao">Prof. Yan Yao</a>, who are leaving Houston for <a href="https://www.purdue.edu">Purdue University</a> and <a href="https://www.columbia.edu">Columbia University</a>, respectively.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/farewell-from-houston/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2026-10-22-tcsuh-farewell-group-640w.webp 640w, /images/news/2026-10-22-tcsuh-farewell-group.webp 1600w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2026-10-22-tcsuh-farewell-group.jpg" class="offset offset-left news-thumb" width="1600" height="1200" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/moving-to-purdue/">The Canepa Research Lab is moving to Purdue University</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=lab">Lab news</a> · Sept. 19, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>We are thrilled to announce that on November 2<sup>nd</sup>, 2026, the Canepa Research Lab will move from the <a href="https://uh.edu">University of Houston</a> to <a href="https://www.purdue.edu">Purdue University</a>, joining the <a href="https://engineering.purdue.edu/ME">School of Mechanical Engineering</a>! This is an exciting new chapter for the group, and we can’t wait to continue exploring and designing functional materials in our new home.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/moving-to-purdue/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2026-09-19-moving-to-purdue.webp">
+	
+	<img src="/images/news/2026-09-19-moving-to-purdue.jpg" class="offset offset-left news-thumb" width="500" height="333" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/mlip-perspective-chem-mater/">Our perspective on machine learning interatomic potentials for solid-state batteries appears in Chem. Mater.</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Sept. 11, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our perspective “Machine Learning Interatomic Potentials for Modeling Solid-State Batteries” has been published in <a href="https://pubs.acs.org/journal/cmatex"><em>Chemistry of Materials</em></a>, <a href="https://doi.org/10.1021/acs.chemmater.6c01051">DOI: 10.1021/acs.chemmater.6c01051</a>. The work was led by Mgcini Keith Phuthi and Shyue Ping Ong, and brings together researchers from UC San Diego, UC Berkeley, MIT, Lawrence Berkeley National Laboratory, Argonne National Laboratory, the National University of Singapore, the University of Houston, and Purdue University.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/mlip-perspective-chem-mater/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+<img src="/images/misc/logos/logo_esra.svg" class="offset offset-left news-thumb news-thumb-contain" width="414" height="198" alt="" loading="lazy">
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/esra-all-hands/">The ESRA all-hands meeting at Argonne National Laboratory</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=event">Event</a> · Aug. 26, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On August 26<sup>th</sup>, 2026, members of the group joined researchers from across the <a href="https://energystoragera.org">Energy Storage Research Alliance (ESRA)</a> at <a href="https://www.anl.gov">Argonne National Laboratory</a> for the alliance’s all-hands meeting.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/esra-all-hands/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2026-08-26-esra-all-hands-640w.webp 640w, /images/news/2026-08-26-esra-all-hands.webp 1600w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2026-08-26-esra-all-hands.jpg" class="offset offset-left news-thumb" width="1600" height="900" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/arpa-e-magnets/">An ARPA-E award to design ultra-strong magnets</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · June 19, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>We are part of a team that has received an award from the U.S. Department of Energy’s <a href="https://arpa-e.energy.gov">Advanced Research Projects Agency–Energy</a> (ARPA-E), in its MAGNITO program (Magnetic Acceleration Generating New Innovations and Tactical Outcomes), for the project “<a href="https://arpa-e.energy.gov/programs-and-initiatives/search-all-projects/motifs-magnets-ultra-strong-magnets-through-wyckoff-and-lego-design">Motifs to Magnets: Ultra-strong Magnets Through Wyckoff and Lego-like Design</a>”, together with <a href="https://faculty.rpi.edu/prashun-gorai">Prashun Gorai</a> at <a href="https://www.rpi.edu">Rensselaer Polytechnic Institute</a> and <a href="https://profiles.ucr.edu/app/home/profile/bfokwa">Boniface Fokwa</a> at the <a href="https://www.ucr.edu">University of California, Riverside</a>.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/arpa-e-magnets/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2026-06-19-arpa-e-magnets-640w.webp 640w, /images/news/2026-06-19-arpa-e-magnets.webp 1080w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2026-06-19-arpa-e-magnets.jpg" class="offset offset-left news-thumb" width="1080" height="1198" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/hoa-my-nguyen-joins/">Hoa My Nguyễn joins the group to study Zr–Au hydrides</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · June 1, 2026
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>We welcome <a href="/team/hoa-my-nguyen/">Hoa My (Mimi) Nguyễn</a> to the group! Mimi, a senior undergraduate in Chemical Engineering at the <a href="https://www.uh.edu">University of Houston</a>, joins us to work on Zr–Au hydrides, as part of a collaborative project with the <a href="https://www.brgochchemistry.com">Brgoch lab</a> in the Department of Chemistry. Using first-principles calculations, Mimi will study the thermodynamic stability of these hydrides.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/hoa-my-nguyen-joins/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2026-06-01-hoa-my-nguyen-joins.webp">
+	
+	<img src="/images/news/2026-06-01-hoa-my-nguyen-joins.jpg" class="offset offset-left news-thumb" width="400" height="400" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/vanadium-award/">Our sodium-battery paper wins the 2024 IOM3 Vanadium Award</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · Dec. 4, 2025
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our paper “<a href="/papers/park-nat-mater-2025/">Obtaining V<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub> by sodium extraction from single-phase Na<sub>x</sub>V<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub> (1 &lt; x &lt; 3) positive electrode materials</a>”, published in <em>Nature Materials</em>, has received the <a href="https://www.iom3.org/award/vanadium-award-retrospective.html">2024 Vanadium Award (Retrospective)</a> of the <a href="https://www.iom3.org">Institute of Materials, Minerals and Mining</a> (IOM3), among its 2025 Awards and Prizes. The medal was presented at the IOM3 Awards Day ceremony in London on December 4, 2025, by IOM3 President Christine Blackmore.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/vanadium-award/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2025-12-04-vanadium-award.webp">
+	
+	<img src="/images/news/2025-12-04-vanadium-award.jpg" class="offset offset-left news-thumb" width="734" height="651" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/summer-students/">Michael Ho and Folasade Adegoju join the group for the summer</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · June 27, 2025
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>This summer two students join the group. <a href="/team/michael-ho/">Michael Ho</a>, who graduated from high school with high honors, is now an undergraduate student in <a href="https://engineering.tamu.edu/electrical/index.html">electrical engineering</a> at <a href="https://www.tamu.edu">Texas A&amp;M University</a>. <a href="/team/folasade-adegoju/">Folasade Adegoju</a>, from <a href="https://terryhs.lcisd.org">B. F. Terry High School</a>, joins us as a high-school summer student through the American Chemical Society’s <a href="https://www.acs.org/education/students/highschool/seed.html">Project SEED</a>, which gives students from economically disadvantaged backgrounds a paid summer of research in an academic lab.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/summer-students/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2025-06-27-summer-students.webp">
+	
+	<img src="/images/news/2025-06-27-summer-students.jpg" class="offset offset-left news-thumb news-thumb-contain" width="804" height="400" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/research-corporation-grant/">The Research Corporation for Science Advancement funds our research</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · May 27, 2025
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our group received support from <a href="https://rescorp.org">Research Corporation For Science Advancement</a> for a research project titled “Autonomous Discovery of Single-phase High-Entropy Transition Metal Chalcogenides”. This work is in collaboration with <a href="https://www.me.washington.edu/facultyfinder/shijing-sun">Shijing Sun</a> at the <a href="https://www.washington.edu">University of Washington</a> and <a href="https://mse.berkeley.edu/people_new/al-balushi/">Zak Al Balushi</a> at <a href="https://www.berkeley.edu">UC Berkeley</a>. We consider this a significant achievement, particularly during these uncertain times for federal funding.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/research-corporation-grant/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+<img src="/images/misc/logos/logo_rcsa.svg" class="offset offset-left news-thumb news-thumb-contain" width="445" height="133" alt="" loading="lazy">
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/welch-foundation-grant/">The Welch Foundation funds our research</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · May 12, 2025
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our group received support from <a href="https://welch1.org">The Welch Foundation</a> for a research project titled “Exploring Links between Vibrational and Configurational Entropies in Complex Oxides via First-Principles and Machine Learning.” This is a significant achievement, particularly during these uncertain times for federal funding.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/welch-foundation-grant/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2025-05-12-welch-foundation-grant.webp">
+	
+	<img src="/images/news/2025-05-12-welch-foundation-grant.jpg" class="offset offset-left news-thumb news-thumb-contain" width="215" height="184" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/sodium-batteries-science-news/">Our sodium-battery work in Nature Materials is featured in Science</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · March 1, 2025
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our research recently published in <em>Nature Materials</em>, “Obtaining V<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub> by sodium extraction from single-phase Na<sub>x</sub>V<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub> (1 &lt; x &lt; 3) positive electrode materials” (<em>Nat. Mater.</em> 24, 234–242 (2025), <a href="/papers/park-nat-mater-2025/">see the paper</a>), carried out by <a href="/team/ziliang-wang/">Ziliang Wang</a> in our group together with <a href="https://www.lrcs.u-picardie.fr/en/">LRCS in Amiens, France</a>, and <a href="https://www.icmcb-bordeaux.cnrs.fr/">ICMCB, Université de Bordeaux, France</a>, was featured in <em>Science</em>: <a href="https://www.science.org/content/article/move-over-lithium-sodium-batteries-could-one-day-power-green-economy">“Move over lithium: Sodium batteries could one day power a green economy”</a>.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/sodium-batteries-science-news/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2025-03-01-sodium-batteries-science-news-640w.webp 640w, /images/news/2025-03-01-sodium-batteries-science-news.webp 790w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2025-03-01-sodium-batteries-science-news.jpg" class="offset offset-left news-thumb" width="790" height="523" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/sodium-battery-press/">Our new sodium-battery material in Nature Materials makes the news</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Nov. 15, 2024
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our paper “<a href="/papers/park-nat-mater-2025/">Obtaining V<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub> by sodium extraction from single-phase Na<sub>x</sub>V<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub> (1 &lt; x &lt; 3) positive electrode materials</a>”, published in <em>Nature Materials</em> (<a href="https://doi.org/10.1038/s41563-024-02023-7">DOI: 10.1038/s41563-024-02023-7</a>) with our colleagues at <a href="https://www.lrcs.u-picardie.fr/en/">LRCS in Amiens</a> and <a href="https://www.icmcb-bordeaux.cnrs.fr/">ICMCB in Bordeaux</a>, France, has been covered widely in the press, in English and other languages, including through a University of Houston press release. <a href="/team/ziliang-wang/">Ziliang Wang</a> worked on the paper as a member of our group. The new single-phase cathode material raises the operating voltage of a sodium-ion battery from 3.37 V to 3.70 V, increasing its theoretical energy density by about 15%, from 396 to 458 Wh kg<sup>−1</sup>.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/sodium-battery-press/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2024-11-15-sodium-battery-press.webp">
+	
+	<img src="/images/news/2024-11-15-sodium-battery-press.png" class="offset offset-left news-thumb news-thumb-contain" width="409" height="410" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/houston-matters-interview/">Piero Canepa and Yan Yao talk about better batteries on Houston Public Media</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · Sept. 17, 2024
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p><a href="/team/piero-canepa/">Piero Canepa</a> and <a href="https://www.engineering.columbia.edu/faculty-staff/directory/yan-yao">Yan Yao</a>, then of the University of Houston’s Cullen College of Engineering, were interviewed on <a href="https://www.houstonpublicmedia.org/articles/shows/houston-matters/2024/09/17/500147/how-uh-hopes-to-help-build-better-longer-lasting-batteries/"><em>Houston Matters</em></a>, Houston Public Media’s daily talk show on its NPR station, about how UH hopes to help build better, longer-lasting batteries. Listen to the segment:</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/houston-matters-interview/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+<img src="/images/misc/logos/logo_esra.svg" class="offset offset-left news-thumb news-thumb-contain" width="414" height="198" alt="" loading="lazy">
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/pint-of-science-talk/">Piero Canepa gives a Pint of Science talk on sodium batteries in Houston</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · May 15, 2024
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>On May 15<sup>th</sup>, 2024, <a href="/team/piero-canepa/">Piero Canepa</a> gave an invited talk, “Moving Beyond Lithium-ion Batteries: the Rise of the Sodium Rechargeable Battery”, at <a href="https://pintofscience.com">Pint of Science</a> in Houston, at <a href="https://www.trueanomalybrewing.com">True Anomaly Brewing Co.</a> Pint of Science is a festival that brings researchers to pubs and bars to share their work with the public.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/pint-of-science-talk/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2024-05-15-pint-of-science-talk.webp">
+	
+	<img src="/images/news/2024-05-15-pint-of-science-talk.jpg" class="offset offset-left news-thumb news-thumb-contain" width="639" height="480" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/lithium-sodium-ion-exchange-nat-mater/">Our work on lithium and sodium ion exchange in layered oxides appears in Nature Materials</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · April 16, 2024
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our collaborative paper “<a href="/papers/han-nat-mater-2024/">Uncovering the Predictive Pathways of Lithium and Sodium Interchange in Layered Oxides</a>” is out in <em>Nature Materials</em>, with <a href="/team/weihang-xie/">Weihang Xie</a> from our group among its authors.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/lithium-sodium-ion-exchange-nat-mater/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/papers/2024-04-16-han-nat-mater-2024.webp">
+	
+	<img src="/images/papers/2024-04-16-han-nat-mater-2024.png" class="offset offset-left news-thumb" width="480" height="476" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/chem-mater-lectureship/">Our solid-electrolyte paper wins the 2023 Chemistry of Materials Lectureship and Best Paper Award</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · March 17, 2024
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our paper “<a href="/papers/gorai-chem-mater-2021/">Devil is in the Defects: Electronic Conductivity in Solid Electrolytes</a>”, published in <em>Chemistry of Materials</em> in 2021, has received the <a href="https://axial.acs.org/materials-science/chemistry-of-materials-2023-lectureship-and-best-paper-award">2023 Chemistry of Materials Lectureship and Best Paper Award</a>. The award was presented at the Chemistry of Materials Lectureship and Best Paper Award Symposium of the ACS Spring 2024 National Meeting in New Orleans (March 17–21, 2024).</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/chem-mater-lectureship/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2024-03-17-chem-mater-lectureship.webp">
+	
+	<img src="/images/news/2024-03-17-chem-mater-lectureship.jpg" class="offset offset-left news-thumb" width="657" height="661" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/energy-day-festival/">We took part in the Energy Day Festival in Houston</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=event">Event</a> · Oct. 21, 2023
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On October 21<sup>st</sup>, 2023, <a href="/team/piero-canepa/">Piero Canepa</a> and <a href="/team/abhishek-panchal/">Abhishek Panchal</a> volunteered at the <a href="https://energydayfestival.org">Energy Day Festival</a> in Sam Houston Park, Downtown Houston. Organized by the Consumer Energy Education Foundation, Energy Day is a free family festival with hands-on exhibits and demonstrations that teach students and their families about the many forms of energy and spark their interest in science, technology, engineering, and math.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/energy-day-festival/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2023-10-21-energy-day-festival-houston-640w.webp 640w, /images/news/2023-10-21-energy-day-festival-houston.webp 1033w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2023-10-21-energy-day-festival-houston.jpg" class="offset offset-left news-thumb" width="1033" height="562" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/zirconia-free-nasicon-rsc-fellows/">Our zirconia-free NaSICON paper in the Journal of Materials Chemistry A collection celebrating RSC Fellows</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Oct. 18, 2023
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our paper “<a href="/papers/tieu-j-mater-chem-a-2023/">Zirconia-free NaSICON solid electrolyte materials for sodium all-solid-state batteries</a>”, <em>J. Mater. Chem. A</em> 11, 23233–23242 (2023), is part of the Royal Society of Chemistry’s collection “<a href="https://pubs.rsc.org/ta/collection/16474/Celebrating-the-scientific-accomplishments-of-RSC">Celebrating the scientific accomplishments of RSC Fellows</a>” in the <a href="https://pubs.rsc.org/en/journals/journalissues/ta"><em>Journal of Materials Chemistry A</em></a>. <a href="/team/piero-canepa/">Piero Canepa</a> is a Fellow of the Royal Society of Chemistry.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/zirconia-free-nasicon-rsc-fellows/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/papers/2023-10-18-tieu-j-mater-chem-a-2023.webp">
+	
+	<img src="/images/papers/2023-10-18-tieu-j-mater-chem-a-2023.png" class="offset offset-left news-thumb" width="396" height="396" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/piero-acs-rising-star/">Piero Canepa named an ACS Materials Au Rising Star in materials science</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · Dec. 21, 2022
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our group is excited to share with you that <a href="/team/piero-canepa/">Piero</a> has been named <em>ACS Materials Au</em> Rising Star in Materials Science!</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/piero-acs-rising-star/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2022-12-21-piero-acs-rising-star-640w.webp 640w, /images/news/2022-12-21-piero-acs-rising-star.webp 829w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2022-12-21-piero-acs-rising-star.jpg" class="offset offset-left news-thumb" width="829" height="446" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/eshaan-caltech-visit/">Eshaan from Caltech visits our laboratory</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · Dec. 5, 2022
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On December 1<sup>st</sup>  PhD student Eshaan Patheria from the research group of <a href="https://seegroup.caltech.edu">Kim See at Caltech</a> visited our laboratory.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/eshaan-caltech-visit/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2022-12-05-eshaan-caltech-visit.webp">
+	
+	<img src="/images/news/2022-12-05-eshaan-caltech-visit.jpg" class="offset offset-left news-thumb" width="591" height="443" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/iba-bled/">An invited talk at the International Battery Association meeting in Bled</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · Oct. 7, 2022
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p><a href="/team/piero-canepa/">Piero Canepa</a> gave an invited talk, “Millisecond Ion-Transport in Mixed Polyanion Battery Materials”, at the <a href="https://international-battery-association.org">International Battery Association</a> meeting IBA 2022, held on October 2–7, 2022, in Bled, Slovenia.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/iba-bled/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2022-10-07-iba-bled.webp">
+	
+	<img src="/images/news/2022-10-07-iba-bled.jpg" class="offset offset-left news-thumb" width="900" height="676" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/piero-jmca-emerging-investigator/">Piero Canepa featured among the 2022 Emerging Investigators of the Journal of Materials Chemistry A</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · Sept. 16, 2022
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p><a href="/team/piero-canepa/">Piero Canepa</a> has been featured as one of the 2022 Emerging Investigators of the Royal Society of Chemistry’s <a href="https://pubs.rsc.org/en/journals/journalissues/ta"><em>Journal of Materials Chemistry A</em></a> (JMCA). This annual themed collection highlights some of the best research by scientists in the early stages of their independent careers who show the potential to influence future directions in materials chemistry. Piero is profiled in “<a href="https://pubs.rsc.org/ta/article/10/37/19027/791480/Contributors-to-the-Journal-of-Materials-Chemistry">Contributors to the Journal of Materials Chemistry A Emerging Investigators 2022 issue</a>”, <em>J. Mater. Chem. A</em> 10, 19027–19045 (2022), on page 19028.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/piero-jmca-emerging-investigator/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/papers/2022-06-06-wang-j-mater-chem-a-2022b-v2.webp">
+	
+	<img src="/images/papers/2022-06-06-wang-j-mater-chem-a-2022b-v2.png" class="offset offset-left news-thumb" width="294" height="294" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/cav2o4-realized/">Our predicted calcium-battery cathode CaV<sub>2</sub>O<sub>4</sub> is made in the laboratory</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Feb. 28, 2022
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>The group of Prof. Palacín at the Institut de Ciència de Materials de Barcelona, Spain, could reproduce our predictions in <a href="/papers/wang-chem-mater-2021/">Lu W., Wang J., Gautam G. S., Canepa P.; <em>Chem. Mater.</em> 33, 5809–5821 (2021)</a> on CaV<sub>2</sub>O<sub>4</sub> as cathode material for Ca-ion batteries.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/cav2o4-realized/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2022-02-28-cav2o4-realized.webp">
+	
+	<img src="/images/news/2022-02-28-cav2o4-realized.jpg" class="offset offset-left news-thumb" width="300" height="209" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/unsw-indium-alloys-paper/">Our work with UNSW on lithium–indium and lithium–tin alloy electrodes appears in Chem. Mater.</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · July 30, 2021
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Today, July 30<sup>th</sup>, Baltej Singh published the exciting results of our research led by our collaborator <a href="https://research.unsw.edu.au/people/dr-dipan-kundu">Dr. Dipan Kundu</a> in the School of Chemical Engineering at <a href="https://www.unsw.edu.au">UNSW</a>, Australia.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/unsw-indium-alloys-paper/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2021-07-30-unsw-indium-alloys-paper.webp">
+	
+	<img src="/images/news/2021-07-30-unsw-indium-alloys-paper.jpg" class="offset offset-left news-thumb" width="440" height="241" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/ziliang-wang-second-qualifier/">Ziliang Wang passes his second PhD qualifying exam</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · July 15, 2021
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On July 15<sup>th</sup>, Ziliang Wang passed the most important exam towards the fulfillment of his PhD in Materials Science and Engineering at <a href="https://nus.edu.sg">NUS</a>. Big congratulations Ziliang towards your PhD achievements and success in science.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/ziliang-wang-second-qualifier/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2020-12-10-ziliang-wang-first-qualifier.webp">
+	
+	<img src="/images/news/2020-12-10-ziliang-wang-first-qualifier.jpg" class="offset offset-left news-thumb" width="193" height="198" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/piero-rsc-fellow/">Piero Canepa elected a Fellow of the Royal Society of Chemistry</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · May 31, 2021
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p><a href="/team/piero-canepa/">Piero Canepa</a>, Assistant Professor in the <a href="https://cde.nus.edu.sg/mse/">Department of Materials Science and Engineering</a> at the <a href="https://nus.edu.sg">National University of Singapore</a>, has been elected a Fellow of the <a href="https://www.rsc.org">Royal Society of Chemistry</a> (FRSC).</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/piero-rsc-fellow/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2021-05-31-piero-rsc-fellow-640w.webp 640w, /images/news/2021-05-31-piero-rsc-fellow.webp 1200w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2021-05-31-piero-rsc-fellow.jpg" class="offset offset-left news-thumb news-thumb-contain" width="1200" height="627" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/tara-mishra-paper-press/">Tara Mishra’s work on InGaN LEDs gets wide press coverage</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · April 12, 2021
+					
+					by <a class="off" href="/team/tara-mishra/">Tara</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On April 12<sup>th</sup>, 2021, the research work of Tara P. Mishra entitled “Unlocking the Origin of Compositional Fluctuations in InGaN Light Emitting Diodes” and developed by <a href="https://nus.edu.sg">NUS</a> and <a href="https://smart.mit.edu">SMART</a> has received some press in a number of news outlets:</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/tara-mishra-paper-press/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2021-04-12-tara-mishra-paper-press.webp">
+	
+	<img src="/images/news/2021-04-12-tara-mishra-paper-press.jpg" class="offset offset-left news-thumb" width="226" height="226" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/tara-mishra-first-paper/">Tara Mishra publishes his first paper, in Physical Review Materials</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Feb. 5, 2021
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>On February 5<sup>th</sup>, the research work of Tara P. Mishra entitled “Unlocking the Origin of Compositional Fluctuations in InGaN Light Emitting Diodes” was published in <em>Physical Review Materials</em>. Tara developed a powerful methodology to detect the formation of In clusters in high Indium content In<sub>x</sub>Ga<sub>1-x</sub>N LEDs quantum wells (QWs).  His study showed a direct comparison between the computationally predicted and experimentally observed compositional fluctuations.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/tara-mishra-first-paper/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2021-02-05-tara-mishra-first-paper.webp">
+	
+	<img src="/images/news/2021-02-05-tara-mishra-first-paper.png" class="offset offset-left news-thumb" width="227" height="158" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/ziliang-wang-first-qualifier/">Ziliang Wang passes his first PhD qualifying exam</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · Dec. 10, 2020
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On December 10<sup>th</sup>, Ziliang Wang passed his Comprehensive PhD Qualifying Examination (QE II). Big congratulations Ziliang towards your PhD achievements and success in science.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/ziliang-wang-first-qualifier/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2020-12-10-ziliang-wang-first-qualifier.webp">
+	
+	<img src="/images/news/2020-12-10-ziliang-wang-first-qualifier.jpg" class="offset offset-left news-thumb" width="193" height="198" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/jerry-deng-nasicon-paper/">Jerry Deng’s work on NaSICON electrolytes and electrodes appears in Chemistry of Materials</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Sept. 14, 2020
+					
+					by <a class="off" href="/team/jerry-deng/">Jerry</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>On August 27 2020 Dr. Zeyu (Jerry) Deng published his research work on NaSICON electrolytes and electrodes in <em>Chemistry of Materials</em>. The title of the manuscript is “Phase Behavior in Rhombohedral NaSiCON Electrolytes and Electrodes”. Check this out <a href="https://doi.org/10.1021/acs.chemmater.0c02695">here</a>!</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/jerry-deng-nasicon-paper/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2020-09-14-jerry-deng-nasicon-paper.webp">
+	
+	<img src="/images/news/2020-09-14-jerry-deng-nasicon-paper.png" class="offset offset-left news-thumb" width="300" height="166" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/piero-nus-innovator/">Piero Canepa featured as an NUS innovator</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · July 27, 2020
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>On July 28 2020 <a href="/team/piero-canepa/">Piero</a> was named one of four NUS innovators on the NUS web-site as a result of his recently awarded NRF Fellowship together with three other colleagues from NUS. Check this out <a href="https://news.nus.edu.sg/research/four-nus-innovators-awarded-nrf-fellowships">on NUS News</a>!</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/piero-nus-innovator/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2020-07-27-piero-nus-innovator.webp">
+	
+	<img src="/images/news/2020-07-27-piero-nus-innovator.jpg" class="offset offset-left news-thumb" width="510" height="287" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/piero-outstanding-reviewer/">Piero Canepa named an outstanding reviewer for the Journal of Materials Chemistry A</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · May 10, 2020
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p><a href="/team/piero-canepa/">Piero Canepa</a> has been named one of the Outstanding Reviewers for the <a href="https://pubs.rsc.org/en/journals/journalissues/ta"><em>Journal of Materials Chemistry A</em></a> in 2019. The journal’s editors choose these reviewers for the number, timeliness and quality of the reports they completed over the year.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/piero-outstanding-reviewer/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2020-05-10-piero-outstanding-reviewer.webp">
+	
+	<img src="/images/news/2020-05-10-piero-outstanding-reviewer.jpg" class="offset offset-left news-thumb" width="282" height="189" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/hengning-chen-joins/">Hengning Chen to join our group in August</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · May 7, 2020
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>We are very excited to welcome Hengning Chen from the <a href="https://www.ucas.ac.cn">University of Chinese Academy of Sciences (UCAS)</a>, China, in our research group at NUS from August 2020. We wish her best of luck with her graduate studies in MSE at NUS!</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/hengning-chen-joins/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2020-05-07-hengning-chen-joins.webp">
+	
+	<img src="/images/news/2020-05-07-hengning-chen-joins.jpg" class="offset offset-left news-thumb" width="320" height="479" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/nrf-fellowship/">Piero Canepa awarded a National Research Fellowship, Class of 2020</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · Dec. 13, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>The Singapore National Research Foundation (NRF) Fellowship Scheme is a competitive program that seeks to attract, recruit and root outstanding young scientists from around the world to conduct independent research in Singapore.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/nrf-fellowship/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/misc/logos/logo_nrf.webp">
+	
+	<img src="/images/misc/logos/logo_nrf.png" class="offset offset-left news-thumb news-thumb-contain" width="700" height="346" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/nature-materials-cover/">Our review is on the cover of Nature Materials</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Nov. 22, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our review “<a href="/papers/famprikis-nat-mater-2019/">Fundamentals of inorganic solid-state electrolytes for batteries</a>”, published in <em>Nature Materials</em> in August, has been chosen for the cover of the journal’s <a href="https://www.nature.com/nmat/volumes/18/issues/12">December issue</a>. The review, written with colleagues at the University of Bath and LRCS in Amiens, surveys how ions move through inorganic solid electrolytes, their electrochemical and mechanical properties, and the challenges that remain before solid-state batteries become practical.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/nature-materials-cover/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2019-11-22-nature-materials-cover.webp">
+	
+	<img src="/images/news/2019-11-22-nature-materials-cover.jpg" class="offset offset-left news-thumb" width="591" height="779" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/nrf-anr-grant/">Piero Canepa awarded an NRF–ANR joint grant with LRCS, Amiens, France</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · Oct. 22, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p><a href="/team/piero-canepa/">Piero Canepa</a> is awarded the 5<sup>th</sup> NRF-ANR (Singapore-France) Joint Grant Call together with <a href="https://www.christian-masquelier.fr">Prof. Christian Masquelier</a> at <a href="https://www.lrcs.u-picardie.fr">LRCS</a>, Amiens, France.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/nrf-anr-grant/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2019-10-22-nrf-anr-grant.webp">
+	
+	<img src="/images/news/2019-10-22-nrf-anr-grant.png" class="offset offset-left news-thumb news-thumb-contain" width="1530" height="488" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/nature-materials-paper/">Our review of solid electrolytes for batteries appears in Nature Materials</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=paper">Paper</a> · Aug. 19, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Our review “<a href="/papers/famprikis-nat-mater-2019/">Fundamentals of inorganic solid-state electrolytes for batteries</a>” is out in <em>Nature Materials</em>. Written with Theodosios Famprikis, James Dawson, Saiful Islam and Christian Masquelier, of the University of Bath (United Kingdom) and <a href="https://www.lrcs.u-picardie.fr">LRCS</a> in Amiens (France), it describes what is known about the inorganic solid electrolytes at the heart of solid-state batteries: how ions move through them across length scales, their electrochemical and mechanical properties, and how they are processed.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/nature-materials-paper/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2019-08-19-nature-materials-paper.webp">
+	
+	<img src="/images/news/2019-08-19-nature-materials-paper.png" class="offset offset-left news-thumb news-thumb-contain" width="1235" height="613" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/emrs-invited-talk/">Piero Canepa to give an invited talk at the E-MRS Spring Meeting in Nice</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · May 30, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>On Thursday 31 May, <a href="/team/piero-canepa/">Piero Canepa</a> will be presenting some work on multivalent batteries at <a href="https://www.european-mrs.com/meetings/2019-spring-meeting">e-MRS</a> in Nice, France. 
+More details can be found <a href="https://www.european-mrs.com/computations-materials-%E2%80%93-discovery-design-and-role-data-emrs">here</a>. Invited talk AA.14.1.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/emrs-invited-talk/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	
+	
+	
+	<source type="image/webp" srcset="/images/news/2019-05-30-emrs-invited-talk-640w.webp 640w, /images/news/2019-05-30-emrs-invited-talk.webp 717w" sizes="(max-width: 576px) 100vw, 300px">
+	
+	<img src="/images/news/2019-05-30-emrs-invited-talk.png" class="offset offset-left news-thumb" width="717" height="538" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/jerry-deng-joins/">Jerry Deng joins our group from the University of Cambridge</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=people">People</a> · Feb. 13, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>On Wednesday 13 February, Dr. Jerry Deng, from the University of Cambridge has joined our research group at NUS. We are excited to learn new science from Jerry.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/jerry-deng-joins/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2019-02-13-jerry-deng-joins.webp">
+	
+	<img src="/images/news/2019-02-13-jerry-deng-joins.jpg" class="offset offset-left news-thumb" width="408" height="612" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/astar-invited-talk/">Piero Canepa to give an invited talk at A*STAR</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · Jan. 16, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>On Wednesday 16 January, <a href="/team/piero-canepa/">Piero Canepa</a> will be presenting his research work on Mg and multivalent batteries at <a href="https://www.a-star.edu.sg">A*STAR</a> in Singapore.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/astar-invited-talk/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2019-01-16-astar-invited-talk.webp">
+	
+	<img src="/images/news/2019-01-16-astar-invited-talk.png" class="offset offset-left news-thumb" width="512" height="384" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/new-fileserver/">Our new Supermicro fileserver has arrived</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=lab">Lab news</a> · Jan. 4, 2019
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>We are excited to announce the arrival of our new fileserver ORION from <a href="https://www.supermicro.com/products/motherboard/Xeon/C620/X11DPH-T.cfm">SUPERMICRO</a> and with more than 70 TB disk capacity! This will host our data and part of our computational infrastructure to crank out the analysis of our data.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/new-fileserver/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2019-01-04-new-fileserver.webp">
+	
+	<img src="/images/news/2019-01-04-new-fileserver.png" class="offset offset-left news-thumb" width="504" height="377" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/nscc-computer-time/">10 million CPU hours on ASPIRE 1 at NSCC Singapore</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=award">Award or grant</a> · Nov. 30, 2018
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>Today, we were awarded 10M CPU hours on the ASPIRE 1 HPC located at the National Supercomputing Centre <a href="https://www.nscc.sg">NSCC</a>. We hope to deliver the promised science.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/nscc-computer-time/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2018-11-30-nscc-computer-time.webp">
+	
+	<img src="/images/news/2018-11-30-nscc-computer-time.png" class="offset offset-left news-thumb" width="352" height="466" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/astar-job-management-talk/">Advanced job management class at A*STAR</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=talk">Talk</a> · Oct. 31, 2018
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					
+
+<p>Today, <a href="/team/piero-canepa/">Piero Canepa</a> attended a short class on the management of simulations on the National Supercomputing Centre <a href="https://www.nscc.sg">NSCC</a> High performance computer Aspire-1. This class was very useful to identify engineers @NSCC to engage in the future.</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+				
+				
+				
+				
+				
+				
+				<a class="off tint-frame" href="/news/astar-job-management-talk/" tabindex="-1" aria-hidden="true">
+					
+
+
+
+
+
+
+
+
+
+
+<picture>
+	
+	<source type="image/webp" srcset="/images/news/2018-10-31-astar-job-management-talk.webp">
+	
+	<img src="/images/news/2018-10-31-astar-job-management-talk.jpg" class="offset offset-left news-thumb" width="482" height="415" alt="" loading="lazy">
+</picture>
+
+
+				</a>
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+
+	<div class="blog-post tint-hover" hidden>
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<!--<div class="media-body"> -->
+				<h2>
+					<a href="/news/welcome/">Welcome</a>
+				</h2>
+				<p class="news-author"><a class="news-kind" href="/news/archive/?kind=lab">Lab news</a> · Oct. 29, 2018
+					
+					by <a class="off" href="/team/piero-canepa/">Piero</a>
+					
+					
+				</p>
+				<!-- </div> -->
+				<div class="post news-text feedbox">
+					<p>Welcome to the web-site of the Canepa Research Lab. You will find here all about the research group and its work.</p>
+
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				
+
+			</div>
+
+		</div>
+
+	</div>
+
+	
+</div>
+
+<div class="infinite-spinner"></div>
+
+<!-- Infinite scroll -->
+<script async src="/js/infinite-scroll.js?v=2f4ce50008"></script>
+
+
+		<div class="row mt60">
+			<div class="col-md-12 col-12">
+				<div class="footer-bar">
+					<ul class="list-inline">
+						
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/about/">About</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/mission-and-values/">Mission and values</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/sponsors/">Sponsors</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/work-with-industry/">Work with industry</a>
+						</li>
+						
+						
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="/misc/contact/">Contact us</a>
+						</li>
+						
+						
+						<!--
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.eng.nus.edu.sg/mse/">MSE</a>
+						</li>
+						<li class="footernav list-inline-item">
+							<i class="fa"></i> <a class="off" href="https://www.nus.edu.sg">NUS</a>
+						</li>
+						-->
+						<!-- the lab's intranet, a Google Site that needs a sign-in (it was a padlock in the
+						     navbar, which read as a "private" or "secure" sign rather than a link) -->
+						<li class="footernav footernav-text list-inline-item">
+							<a class="off" href="https://intranet.caneparesearch.org/" target="_blank" rel="noopener noreferrer" title="The lab's intranet (sign-in required)">Intranet</a>
+						</li>
+						<!-- social links: one item, so the three icons always wrap together -->
+						<li class="footernav footernav-icons list-inline-item">
+							<a class="off" href="https://github.com/caneparesearch" target="_blank" rel="noopener noreferrer" aria-label="The lab on GitHub" title="The lab on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.youtube.com/channel/UCtl7hY0OlLKp05ch8Njj_GA" target="_blank" rel="noopener noreferrer" aria-label="The lab's talks on YouTube" title="The lab's talks on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+							<a class="off" href="https://www.linkedin.com/in/pieremanuele/" target="_blank" rel="noopener noreferrer" aria-label="Piero Canepa on LinkedIn" title="Piero Canepa on LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+							<a class="off" href="https://x.com/Piero_Canepa" aria-label="Piero Canepa on X (formerly Twitter)" title="Piero Canepa on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<footer class="row footer">
+			<div class="col-lg-12 col-12">
+				<div class="colophon">
+					<p>&copy; 2018–2026 P. Canepa ·
+						Built with <a class="off" href="https://jekyllrb.com" rel="noopener">Jekyll</a>
+					</p>
+					<div class="colophon-meta">
+						<p><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></p>
+					</div>
+					<!-- the lab's place in Purdue, with the university's accessibility and equal access/equal
+					     opportunity statements, as Purdue's own sites end their footers -->
+					<p class="purdue-line">School of Mechanical Engineering, Purdue University, 585 Purdue Mall, West Lafayette, IN 47907 · <a class="off" href="https://www.purdue.edu/accessibility/">Accessibility</a> · <a class="off" href="https://www.purdue.edu/purdue/ea_eou_statement.php">An equal access/equal opportunity university</a></p>
+				</div>
+			</div>
+		</footer>
+	</main>
+	<!-- Asks before Google Analytics is loaded; js/analytics.js shows it until the visitor accepts or
+     declines, and again from "Cookie settings" in the footer. Hidden without JavaScript, when
+     analytics cannot run either. -->
+<section id="cookie-banner" class="cookie-banner" aria-label="Cookie consent" hidden>
+	<div class="cookie-banner-inner">
+		<p class="cookie-banner-text">This website uses Google Analytics cookies to understand how visitors use it, only if you accept. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses this data</a></p>
+		<div class="cookie-banner-actions">
+			<button type="button" class="cookie-banner-button cookie-banner-decline" data-cookie-decline>Decline</button>
+			<button type="button" class="cookie-banner-button cookie-banner-accept" data-cookie-accept>Accept</button>
+		</div>
+	</div>
+</section>
+
+</body>
+
+</html>
