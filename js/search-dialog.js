@@ -5,15 +5,15 @@
 // The down and up arrows move between the field and the results. On the search page itself
 // the icon focuses that page's own field instead. Browsers without <dialog> follow the link.
 //
-// Loaded with `defer`, after js/search-core.js, so the document is fully parsed when this
-// runs (see js/back-to-top.js for why there is no DOMContentLoaded guard).
+// Not loaded with the page: js/search-loader.js adds it, after js/search-core.js, the first time
+// the magnifying glass is pointed at or clicked, and calls window.siteSearchDialog.open(),
+// which this file sets. The loader also handles the clicks (and the search page's own field).
 (function () {
   const SHOWN = 6 // results listed in the overlay; the search page lists them all
 
   const dialog = document.getElementById('search-dialog')
-  const links = document.querySelectorAll('a[data-search-dialog]')
   const core = window.siteSearch
-  if (!dialog || !links.length || !core || typeof dialog.showModal !== 'function') return
+  if (!dialog || !core || typeof dialog.showModal !== 'function') return
 
   const form = dialog.querySelector('form')
   const input = dialog.querySelector('input[name="q"]')
@@ -80,9 +80,13 @@
     // still open when the overlay closes (js/nav-toggle.js animates it shut)
     const toggler = document.querySelector('.navbar-toggler[aria-expanded="true"]')
     if (toggler) toggler.click()
-    input.value = ''
+    // the loader may already have opened the overlay while this file loaded: keep what the
+    // visitor has typed meanwhile, and list its matches
+    if (!dialog.open) {
+      input.value = ''
+      dialog.showModal()
+    }
     render()
-    dialog.showModal()
     input.focus()
     if (!pages) {
       failed = false
@@ -97,21 +101,6 @@
         })
     }
   }
-
-  links.forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      // a new tab or window was asked for: let the link do that
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
-      event.preventDefault()
-      const pageField = document.getElementById('site-search-input')
-      if (pageField) {
-        pageField.focus()
-        pageField.select()
-        return
-      }
-      open()
-    })
-  })
 
   // Chinese, Japanese and Korean are typed through an input method (IME), which composes a
   // character (from pinyin, kana or jamo) before committing it: the box searches only once it is
@@ -176,4 +165,6 @@
       input.focus()
     }
   })
+
+  window.siteSearchDialog = { open: open }
 })()

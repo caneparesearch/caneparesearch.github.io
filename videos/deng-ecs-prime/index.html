@@ -99,7 +99,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=4635f8b20b" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=3fc416f277" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -132,9 +132,9 @@
 <!-- Floating "back to top" button, shown once the page is scrolled past a threshold -->
 <script src="/js/back-to-top.js?v=c9175fe844" defer></script>
 
-<!-- Search overlay opened by the navbar's magnifying glass, with the search page's matching -->
-<script src="/js/search-core.js?v=61d4d56abd" defer></script>
-<script src="/js/search-dialog.js?v=0ee86af17b" defer></script>
+<!-- The navbar's magnifying glass: loads the search overlay's scripts (js/search-core.js,
+     js/search-dialog.js) only when it is first used -->
+<script src="/js/search-loader.js?v=59611ff2a7" defer></script>
 
 <!-- The footer's "Loaded in … s", from the browser's own timing of the page -->
 
@@ -229,7 +229,7 @@
 						
 						<li class="nav-link">
 							
-							<a href="/search/" data-search-dialog aria-label="Search the site" title="Search the site"><i
+							<a href="/search/" data-search-dialog data-search-scripts="/js/search-core.js?v=61d4d56abd /js/search-dialog.js?v=e1fbaacd11" aria-label="Search the site" title="Search the site"><i
 									class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i></a>
 						</li>
 						<li class="nav-link">
@@ -251,45 +251,29 @@
 
 	<main id="main" tabindex="-1" class="container main">
 
-		<!-- 	<div class="blog-post">
-		<div class="row">
-			<div class="col-sm-9 col-12">
-				<h1>
-					
-				</h1>
-			</div>
+		
+<div class="blog-post">
+	<div class="row">
+		<div class="col-md-12">
+			<h1 class="page-title page-title-meta">Phase Behavior in NaSICON Electrolytes and Electrodes</h1>
 		</div>
-	</div> -->
-
-<div class="row">
-	<div class="col-md-12">
-		<h1 class="page-title">ECS PRiME 2020, Hawaii, Honolulu (USA)<br>Phase Behavior in NaSICON Electrolytes and Electrodes</h1>
-		<h2 class="subtitle-label">Author: Zeyu Deng</h2>
 	</div>
-</div>
+	<div class="row">
+		<div class="col-md-12">
+			<p class="news-author">
+				<a class="news-kind" href="/videos/">Video</a> &middot; Oct. 5, 2020
+				by <a class="off" href="/team/jerry-deng/">Zeyu Deng</a>
+			</p>
+			<p class="video-meeting">ECS PRiME 2020, Hawaii, Honolulu (USA)</p>
+		</div>
+	</div>
 
+	<div class="bigspacer"></div>
 
-<!-- <div class="row">
-	<div class="col-md-3 col-12">
-		<div class="glyphbox">
-		
-			<h6>
-				<i class="fa-brands fa-youtube fa-fw"></i> <a class="off" href="https://www.youtube.com/" ></a>
-			</h6>
-
-		
-		
-			<h6>
-				<i class="fa-solid fa-microphone fa-fw"></i> <a class="off" href="/team/" >Zeyu Deng</a>
-			</h6>
-			
-		
-		</div> 
-</div>
--->
-	<div class="col-md-8 col-sm-9 col-12">
-		<div class="post">
-			<!-- Feel free to change the width and height to your desired video size. -->
+	<div class="row">
+		<div class="col-12">
+			<div class="post news-text">
+				<!-- Feel free to change the width and height to your desired video size. -->
 <!-- Plugin to visualize videos taken from https://github.com/nathancy/jekyll-embed-video#full-example -->
 
 <div class="embed-container" style="text-align:center;">
@@ -306,8 +290,13 @@
   <li><a href="/papers/deng-chem-mater-2020/">Phase Behavior in Rhombohedral NaSiCON Electrolytes and Electrodes</a></li>
 </ul>
 
+			</div>
 		</div>
 	</div>
+
+	<div class="bigspacer"></div>
+	<div class="spacer"></div>
+</div>
 
 
 		<div class="row mt60">

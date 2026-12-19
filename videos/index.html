@@ -98,7 +98,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=4635f8b20b" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=3fc416f277" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -131,9 +131,9 @@
 <!-- Floating "back to top" button, shown once the page is scrolled past a threshold -->
 <script src="/js/back-to-top.js?v=c9175fe844" defer></script>
 
-<!-- Search overlay opened by the navbar's magnifying glass, with the search page's matching -->
-<script src="/js/search-core.js?v=61d4d56abd" defer></script>
-<script src="/js/search-dialog.js?v=0ee86af17b" defer></script>
+<!-- The navbar's magnifying glass: loads the search overlay's scripts (js/search-core.js,
+     js/search-dialog.js) only when it is first used -->
+<script src="/js/search-loader.js?v=59611ff2a7" defer></script>
 
 <!-- The footer's "Loaded in … s", from the browser's own timing of the page -->
 
@@ -228,7 +228,7 @@
 						
 						<li class="nav-link">
 							
-							<a href="/search/" data-search-dialog aria-label="Search the site" title="Search the site"><i
+							<a href="/search/" data-search-dialog data-search-scripts="/js/search-core.js?v=61d4d56abd /js/search-dialog.js?v=e1fbaacd11" aria-label="Search the site" title="Search the site"><i
 									class="fa-solid fa-magnifying-glass fa-lg" aria-hidden="true"></i></a>
 						</li>
 						<li class="nav-link">
@@ -252,183 +252,115 @@
 
 		<div class="row">
 	<div class="col-md-12">
-		<h1 class="page-title">Our research videos</h1>
+		<h1 class="page-title">Videos</h1>
 	</div>
 </div>
 
 <div class="row">
 	<div class="col-md-12">
 		<div class="smallhead">
-			<p>This page includes the videos from our group prepared for conferences, seminars and other event presented online.
-			Our YouTube group channel is available <a href="https://www.youtube.com/channel/UCtl7hY0OlLKp05ch8Njj_GA">here.</a></p>
+			<p>Talks we recorded for conferences, seminars and other online events. More are on our <a href="https://www.youtube.com/channel/UCtl7hY0OlLKp05ch8Njj_GA"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube channel</a>.</p>
 		</div>
 	</div>
 </div>
-
-
-<div class="row">
-
-
-
-
-<div class="col-md-4 col-12 paperbox">	
-	<div class="media">
-		<a class="media-body" href="/videos/canepa-ecs-chicago/" aria-hidden="true" tabindex="-1">
-				<img class="media-object" src="https://img.youtube.com/vi/LePR_RabWRk/1.jpg" alt="" loading="lazy">
-		</a>
+<div class="post-list">
 	
-	<div class="media-body">
-		<h2 class="media-heading video-title"><a href="/videos/canepa-ecs-chicago/">239<sup>th</sup> ECS Meeting and the 18th International Meeting on Chemical Sensors, 2021, Chicago, May 30 – June 3: Revisiting the Structure–Property Relationships in NaSICON Electrode</a></h2>
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<h2>
+					<a href="/videos/canepa-ecs-chicago/">Revisiting the Structure–Property Relationships in NaSICON Electrode</a>
+				</h2>
+				<p class="news-author">Video · May 27, 2021 by <a class="off" href="/team/piero-canepa/">Piero Canepa</a></p>
+				<div class="post news-text">
+					<p>239<sup>th</sup> ECS Meeting and the 18th International Meeting on Chemical Sensors, 2021, Chicago, May 30 – June 3</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				<a class="off tint-frame" href="/videos/canepa-ecs-chicago/" tabindex="-1" aria-hidden="true">
+					<img class="offset offset-left news-thumb" src="https://img.youtube.com/vi/LePR_RabWRk/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+				</a>
+			</div>
+		</div>
 	</div>
-	</div>
-</div>
-
-
-
-
-
-<div class="col-md-4 col-12 paperbox">	
-	<div class="media">
-		<a class="media-body" href="/videos/canepa-mrs-seattle/" aria-hidden="true" tabindex="-1">
-				<img class="media-object" src="https://img.youtube.com/vi/mX32BUIKmqY/1.jpg" alt="" loading="lazy">
-		</a>
 	
-	<div class="media-body">
-		<h2 class="media-heading video-title"><a href="/videos/canepa-mrs-seattle/">MRS Spring Seattle, 2021, Invited Talk in the symposium EN09.05 (Metal Anodes and Conversion Cathodes V): Screening Interfaces of Energy Materials Using First-Principles Calculations</a></h2>
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<h2>
+					<a href="/videos/canepa-mrs-seattle/">Screening Interfaces of Energy Materials Using First-Principles Calculations</a>
+				</h2>
+				<p class="news-author">Video · April 20, 2021 by <a class="off" href="/team/piero-canepa/">Piero Canepa</a></p>
+				<div class="post news-text">
+					<p>MRS Spring Seattle, 2021, Invited Talk in the symposium EN09.05 (Metal Anodes and Conversion Cathodes V)</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				<a class="off tint-frame" href="/videos/canepa-mrs-seattle/" tabindex="-1" aria-hidden="true">
+					<img class="offset offset-left news-thumb" src="https://img.youtube.com/vi/mX32BUIKmqY/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+				</a>
+			</div>
+		</div>
 	</div>
-	</div>
-</div>
-
-
-
-
-
-<div class="col-md-4 col-12 paperbox">	
-	<div class="media">
-		<a class="media-body" href="/videos/canepa-ecs-prime/" aria-hidden="true" tabindex="-1">
-				<img class="media-object" src="https://img.youtube.com/vi/haAb-ez0CZc/1.jpg" alt="" loading="lazy">
-		</a>
 	
-	<div class="media-body">
-		<h2 class="media-heading video-title"><a href="/videos/canepa-ecs-prime/">ECS PRiME 2020, Hawaii, Honolulu (USA): Electrochemical Stability and Ionic Transport in Coating Materials for Mg Batteries</a></h2>
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<h2>
+					<a href="/videos/canepa-ecs-prime/">Electrochemical Stability and Ionic Transport in Coating Materials for Mg Batteries</a>
+				</h2>
+				<p class="news-author">Video · Oct. 6, 2020 by <a class="off" href="/team/piero-canepa/">Piero Canepa</a></p>
+				<div class="post news-text">
+					<p>ECS PRiME 2020, Hawaii, Honolulu (USA)</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				<a class="off tint-frame" href="/videos/canepa-ecs-prime/" tabindex="-1" aria-hidden="true">
+					<img class="offset offset-left news-thumb" src="https://img.youtube.com/vi/haAb-ez0CZc/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+				</a>
+			</div>
+		</div>
 	</div>
-	</div>
-</div>
-
-
-
-
-
-<div class="col-md-4 col-12 paperbox">	
-	<div class="media">
-		<a class="media-body" href="/videos/deng-ecs-prime/" aria-hidden="true" tabindex="-1">
-				<img class="media-object" src="https://img.youtube.com/vi/BG6CR7wex_U/1.jpg" alt="" loading="lazy">
-		</a>
 	
-	<div class="media-body">
-		<h2 class="media-heading video-title"><a href="/videos/deng-ecs-prime/">ECS PRiME 2020, Hawaii, Honolulu (USA): Phase Behavior in NaSICON Electrolytes and Electrodes</a></h2>
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<h2>
+					<a href="/videos/deng-ecs-prime/">Phase Behavior in NaSICON Electrolytes and Electrodes</a>
+				</h2>
+				<p class="news-author">Video · Oct. 5, 2020 by <a class="off" href="/team/jerry-deng/">Zeyu Deng</a></p>
+				<div class="post news-text">
+					<p>ECS PRiME 2020, Hawaii, Honolulu (USA)</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				<a class="off tint-frame" href="/videos/deng-ecs-prime/" tabindex="-1" aria-hidden="true">
+					<img class="offset offset-left news-thumb" src="https://img.youtube.com/vi/BG6CR7wex_U/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+				</a>
+			</div>
+		</div>
 	</div>
-	</div>
-</div>
-
-
-
-
-
-<div class="col-md-4 col-12 paperbox">	
-	<div class="media">
-		<a class="media-body" href="/videos/canepa-inrep-tel-aviv/" aria-hidden="true" tabindex="-1">
-				<img class="media-object" src="https://img.youtube.com/vi/7XpUu_UoVGQ/1.jpg" alt="" loading="lazy">
-		</a>
 	
-	<div class="media-body">
-		<h2 class="media-heading video-title"><a href="/videos/canepa-inrep-tel-aviv/">Israel National Research Center for Electrochemical Propulsion, INREP 2020, Tel Aviv, Israel: Peeking at the Electrode Electrolyte Interface in Multivalent Batteries with First Principles Computation</a></h2>
-	</div>
-	</div>
-</div>
-
-
-</div>
-
-<!-- 
-
-<div class="row">
-
-<div class="col-md-4 col-12 paperbox">
-	<div class="media">
-		<a class="pull-right" href="">
-			<img width=100 class="media-object" src="">
-		</a>
-		<div class="media-body">
-			<h2 class="media-heading video-title"><a href=""></a></h2>
+	<div class="blog-post tint-hover">
+		<div class="row align-items-center">
+			<div class="col-lg-9 col-sm-8 col-12 order-sm-2">
+				<h2>
+					<a href="/videos/canepa-inrep-tel-aviv/">Peeking at the Electrode Electrolyte Interface in Multivalent Batteries with First Principles Computation</a>
+				</h2>
+				<p class="news-author">Video · Sept. 20, 2020 by <a class="off" href="/team/piero-canepa/">Piero Canepa</a></p>
+				<div class="post news-text">
+					<p>Israel National Research Center for Electrochemical Propulsion, INREP 2020, Tel Aviv, Israel</p>
+				</div>
+			</div>
+			<div class="col-lg-3 col-sm-4 col-12 news-img order-sm-1">
+				<a class="off tint-frame" href="/videos/canepa-inrep-tel-aviv/" tabindex="-1" aria-hidden="true">
+					<img class="offset offset-left news-thumb" src="https://img.youtube.com/vi/7XpUu_UoVGQ/mqdefault.jpg" width="320" height="180" alt="" loading="lazy">
+				</a>
+			</div>
 		</div>
 	</div>
+	
 </div>
-
-
-
-
-
-<div class="col-md-4 col-12 paperbox">
-	<div class="media">
-		<a class="pull-right" href="">
-			<img width=100 class="media-object" src="">
-		</a>
-		<div class="media-body">
-			<h2 class="media-heading video-title"><a href=""></a></h2>
-		</div>
-	</div>
-</div>
-
-
-
-
-
-<div class="col-md-4 col-12 paperbox">
-	<div class="media">
-		<a class="pull-right" href="">
-			<img width=100 class="media-object" src="">
-		</a>
-		<div class="media-body">
-			<h2 class="media-heading video-title"><a href=""></a></h2>
-		</div>
-	</div>
-</div>
-
-</div>
-
-<div class="row">
-
-<div class="col-md-4 col-12 paperbox">
-	<div class="media">
-		<a class="pull-right" href="">
-			<img width=100 class="media-object" src="">
-		</a>
-		<div class="media-body">
-			<h2 class="media-heading video-title"><a href=""></a></h2>
-		</div>
-	</div>
-</div>
-
-
-
-
-
-<div class="col-md-4 col-12 paperbox">
-	<div class="media">
-		<a class="pull-right" href="">
-			<img width=100 class="media-object" src="">
-		</a>
-		<div class="media-body">
-			<h2 class="media-heading video-title"><a href=""></a></h2>
-		</div>
-	</div>
-</div>
-
-
-
-</div> 
--->
 
 
 		<div class="row mt60">
