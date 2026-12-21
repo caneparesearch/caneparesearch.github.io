@@ -99,7 +99,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=3f43838f4b" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=3c6265843a" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -157,7 +157,7 @@
 	</button>
 	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
 	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
-	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=84b18c8740">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=04bf192a1c">
 		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
 		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
 			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -263,7 +263,12 @@
      in frame-src (see README, Security). -->
 <div class="contact-map">
 	<iframe src="https://maps.google.com/maps?q=Ray%20W.%20Herrick%20Laboratories%2C%20177%20S.%20Russell%20St.%2C%20West%20Lafayette%2C%20IN%2047907&amp;z=15&amp;output=embed" title="Map of the Ray W. Herrick Laboratories, 177 S. Russell St., West Lafayette" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+	<!-- a tag on the pin: the embed centres the map on the address, so the pin's tip is at the
+	     map's centre and the tag sits just above it. It hides once the map is used (dragged,
+	     zoomed), when the pin moves away from it (js/contact-map.js). -->
+	<span class="contact-map-tag" aria-hidden="true"><strong>Ray W. Herrick Laboratories</strong> Room 1008</span>
 </div>
+<script src="/js/contact-map.js?v=9c45a25b95" defer=""></script>
 
 <!-- under the map: the office, where visitors come; the School's mailing address; then email,
      profile and accounts, one icon per line, all the same width (fa-fw) and gap (me-2) from
