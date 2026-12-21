@@ -14,7 +14,7 @@
 	<!-- a page's own description, else a post's first paragraph, else the site's tagline. Papers
 	     open with an "Abstract" heading, so theirs is their "Brief summary" or else the abstract's text; videos have no text,
 	     so theirs says whose talk it is and where. -->
-	<meta name="description" content="Contact the Canepa Research Lab at the School of Mechanical Engineering, Purdue University, West Lafayette, Indiana: email, address and map.">
+	<meta name="description" content="Contact the Canepa Research Lab at the School of Mechanical Engineering, Purdue University, West Lafayette, Indiana: office in the Ray W. Herrick Laboratorie...">
 	<!-- the page's one address, so search engines count /papers/?q=…, http:// or www. as this page;
 	     not on the 404 page, which is served at whatever address was missing -->
 	<link rel="canonical" href="https://caneparesearch.org/misc/contact/">
@@ -25,7 +25,7 @@
 	<meta property="og:site_name" content="Canepa Research Lab">
 	<meta property="og:type" content="article">
 	<meta property="og:title" content="Contact us">
-	<meta property="og:description" content="Contact the Canepa Research Lab at the School of Mechanical Engineering, Purdue University, West Lafayette, Indiana: email, address and map.">
+	<meta property="og:description" content="Contact the Canepa Research Lab at the School of Mechanical Engineering, Purdue University, West Lafayette, Indiana: office in the Ray W. Herrick Laboratories, email, mailing address and map.">
 	<meta property="og:url" content="https://caneparesearch.org/misc/contact/">
 	<meta property="og:image" content="https://caneparesearch.org/images/social-card-purdue.png">
 	<meta property="og:image:alt" content="Canepa Research Lab">
@@ -99,7 +99,7 @@
 	<link rel="preload" href="/css/fonts/ibm-plex-serif/500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Customized Bootstrap + Font Awesome + Solarized. ?v= is the build time: every publish gets new
 	     CSS/JS addresses, so Cloudflare's and browsers' cached copies of the old files are never reused. -->
-	<link href="/css/style.css?v=718960bff4" rel="stylesheet" media="screen">
+	<link href="/css/style.css?v=48e851f69e" rel="stylesheet" media="screen">
 
 	<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
@@ -157,7 +157,7 @@
 	</button>
 	<img class="search-dialog-logo search-dialog-logo-night" src="/images/logo-plex-purdue.svg" width="165" height="98" alt="">
 	<img class="search-dialog-logo search-dialog-logo-day" src="/images/logo-plex-black.svg" width="165" height="98" alt="">
-	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=5922793619">
+	<form class="search-dialog-form" action="/search/" method="get" role="search" data-index="/search/index.json?v=84b18c8740">
 		<label for="search-dialog-input" class="visually-hidden">Search the site</label>
 		<input type="search" id="search-dialog-input" name="q" class="search-dialog-input"
 			placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -257,37 +257,49 @@
  </div>
 </div>
 
-<!-- one icon per line, all the same width (fa-fw) and the same gap (me-2) from their text;
-     the accounts in the footer's order (GitHub, LinkedIn, X) -->
-<div class="row">
-	<div class="col-md-6">
-		<ul class="list-unstyled mb-4">
-			<li class="d-flex align-items-baseline"><i class="fa-solid fa-location-arrow fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><span>Purdue University<br />
-				School of Mechanical Engineering<br />
-				585 Purdue Mall<br />
-				West Lafayette, IN 47907<br />
-				USA</span></li>
-			<li class="d-flex align-items-baseline"><i class="fa-solid fa-building-columns fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><a href="https://engineering.purdue.edu/ME/People/ptProfile?resource_id=344518">Faculty profile</a></li>
-		</ul>
+<!-- The office's building on Google Maps, in a wide grey band under the title (.contact-map),
+     as in the site's black-and-white pictures; loaded only when it scrolls into view. The
+     Cloudflare Content-Security-Policy must allow https://maps.google.com and https://www.google.com
+     in frame-src (see README, Security). -->
+<div class="contact-map">
+	<iframe src="https://maps.google.com/maps?q=Ray%20W.%20Herrick%20Laboratories%2C%20177%20S.%20Russell%20St.%2C%20West%20Lafayette%2C%20IN%2047907&amp;z=15&amp;output=embed" title="Map of the Ray W. Herrick Laboratories, 177 S. Russell St., West Lafayette" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+</div>
+
+<!-- under the map: the office, where visitors come; the School's mailing address; then email,
+     profile and accounts, one icon per line, all the same width (fa-fw) and gap (me-2) from
+     their text, the accounts in the footer's order (GitHub, LinkedIn, X). Three columns from
+     tablets up, one under the other on phones. -->
+<div class="row contact-details">
+	<div class="col-md-4">
+		<h2 class="contact-heading"><i class="fa-solid fa-location-arrow fa-fw me-2" aria-hidden="true"></i>Office</h2>
+		<p>Room 1008<br />
+			Ray W. Herrick Laboratories<br />
+			177 S. Russell St.<br />
+			West Lafayette, IN 47907-2099<br />
+			USA</p>
+	</div>
+	<div class="col-md-4">
+		<h2 class="contact-heading"><i class="fa-solid fa-envelopes-bulk fa-fw me-2" aria-hidden="true"></i>Mailing address</h2>
+		<p>Purdue University<br />
+			School of Mechanical Engineering<br />
+			585 Purdue Mall<br />
+			West Lafayette, IN 47907<br />
+			USA</p>
+	</div>
+	<div class="col-md-4">
+		<h2 class="contact-heading">Online</h2>
 		<ul class="list-unstyled">
-			<!-- <li class="d-flex align-items-baseline"><i class="fa-solid fa-phone fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><a href="tel:+6566015064">+65 6601-5064</a></li> -->
 			<li class="d-flex align-items-baseline"><i class="fa-solid fa-envelope fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><span class="email-link" data-user="canepa" data-domain="purdue.edu">canepa [at] purdue.edu</span></li>
+			<li class="d-flex align-items-baseline"><i class="fa-solid fa-building-columns fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><a href="https://engineering.purdue.edu/ME/People/ptProfile?resource_id=344518">Faculty profile</a></li>
 			<li class="d-flex align-items-baseline"><i class="fa-brands fa-github fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><a href="https://github.com/caneparesearch">caneparesearch</a></li>
 			<li class="d-flex align-items-baseline"><i class="fa-brands fa-linkedin fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><a href="https://www.linkedin.com/in/pieremanuele/">pieremanuele</a></li>
 			<li class="d-flex align-items-baseline"><i class="fa-brands fa-x-twitter fa-fw me-2 flex-shrink-0" aria-hidden="true"></i><a href="https://x.com/Piero_Canepa">@Piero_Canepa</a></li>
 		</ul>
-		<!-- for companies: sponsored research, collaborations, software and consulting -->
-		<p class="mt-4">Companies: see how to <a href="/misc/work-with-industry/">work with us</a>.</p>
-	</div>
-	<!-- The building on Google Maps, beside the address (below it on phones). Loaded only when
-	     it scrolls into view; the Cloudflare Content-Security-Policy must allow
-	     https://maps.google.com and https://www.google.com in frame-src (see README, Security). -->
-	<div class="col-md-6">
-		<div class="contact-map">
-			<iframe src="https://maps.google.com/maps?q=School%20of%20Mechanical%20Engineering%2C%20585%20Purdue%20Mall%2C%20West%20Lafayette%2C%20IN%2047907&amp;z=16&amp;output=embed" title="Map of the Purdue School of Mechanical Engineering, 585 Purdue Mall, West Lafayette" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-		</div>
 	</div>
 </div>
+
+<!-- for companies: sponsored research, collaborations, software and consulting -->
+<p class="mt-4">Companies: see how to <a href="/misc/work-with-industry/">work with us</a>.</p>
 
 
 		<div class="row mt60">
